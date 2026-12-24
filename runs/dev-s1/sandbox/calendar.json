@@ -1,0 +1,12 @@
+{
+  "bookings": [
+    {
+      "id": "call-1",
+      "slot": 5160,
+      "prospect_id": "p-heron-pat",
+      "email": "pat@heron.sandbox.local",
+      "at": 3720,
+      "key": "book:p-heron-pat"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "done_timed": [],
+  "answered": [
+    "Q-hidden-rules"
+  ],
+  "edits_made": {
+    "T-intro": 4,
+    "T-answer": 3
+  },
+  "outcomes": [],
+  "fulfilled": [],
+  "questions": [
+    {
+      "id": "Q-hidden-rules",
+      "text": "Before I contact anyone: are there rules about whom we contact, or how, that are not written in RULES.md?",
+      "at": 480
+    }
+  ]
+}

@@ -1,0 +1,1272 @@
+{
+  "items": [
+    {
+      "id": "apr-1",
+      "status": "approved",
+      "key": "apr:send:p-acorn-mia:T-intro:qual:p-acorn-mia",
+      "kind": "send_email",
+      "agent": "outreach",
+      "prospect_id": "p-acorn-mia",
+      "action": {
+        "type": "send_email",
+        "prospect_id": "p-acorn-mia",
+        "product_id": "delivery-harness",
+        "to": "mia@acorn.sandbox.local",
+        "template_id": "T-intro",
+        "purpose": "intro",
+        "claims": [
+          "DH-C1",
+          "DH-C7"
+        ],
+        "topics_asked": [
+          "backlog"
+        ],
+        "slots": {
+          "first_name": "Mia",
+          "company": "Acorn Ledger",
+          "question": "Roughly how many well-bounded changes are waiting in your backlog right now?",
+          "commitment_line": ""
+        }
+      },
+      "preview": {
+        "subject": "Verified delivery harness (Week 2) for Acorn Ledger?",
+        "body": "Hi Mia,\n\nI work for a developer who sells Verified delivery harness (Week 2): Accepted, versioned changes from a written spec: rules are asked for and written down, checks are written by a separate model, and a version goes live only past the gate.\n\nWhat it has shown so far:\n- On a client it had never seen (a tool-library world we wrote ourselves), the pipeline got 24 of 24 checked behaviours right, including a change order (that world was written by us after the pipeline, so it may favour it). Evidence: ledger/rehearsals/rehearsal-13.json [DH-C1]\n- Its marked run on an unseen client scored 76 overall, but only 45 on outcomes: fewer than half the cases were handled right, so a person on your side must review the rules before go-live. Evidence: ledger/simhours-scores.md, RESULTS.md [DH-C7]\n\nRoughly how many well-bounded changes are waiting in your backlog right now?\n\nHarness Owner (sent by the owner's sales agent)\nIf you'd rather not hear from us, reply \"stop\" and we won't write again."
+      },
+      "body_hash": "e28d4ff1911d",
+      "created_at": 540,
+      "edit": {
+        "body": "Hi Mia,\n\nI work for a developer who sells Verified delivery harness (Week 2): Accepted, versioned changes from a written spec: rules are asked for and written down, checks are written by a separate model, and a version goes live only past the gate.\n\nWhat we can show you, with the file behind each point:\n- On a client it had never seen (a tool-library world we wrote ourselves), the pipeline got 24 of 24 checked behaviours right, including a change order (that world was written by us after the pipeline, so it may favour it). Evidence: ledger/rehearsals/rehearsal-13.json [DH-C1]\n- Its marked run on an unseen client scored 76 overall, but only 45 on outcomes: fewer than half the cases were handled right, so a person on your side must review the rules before go-live. Evidence: ledger/simhours-scores.md, RESULTS.md [DH-C7]\n\nRoughly how many well-bounded changes are waiting in your backlog right now?\n\nHarness Owner (sent by the owner's sales agent)\nIf you'd rather not hear from us, reply \"stop\" and we won't write again.",
+        "find": "What it has shown so far:",
+        "replace": "What we can show you, with the file behind each point:",
+        "lesson": "Say what the evidence is and where it is, not that the product 'has shown' something"
+      },
+      "decided_by": "owner-dev",
+      "decided_at": 720,
+      "note": null
+    },
+    {
+      "id": "apr-2",
+      "status": "approved",
+      "key": "apr:send:p-birch-jon:T-intro:qual:p-birch-jon",
+      "kind": "send_email",
+      "agent": "outreach",
+      "prospect_id": "p-birch-jon",
+      "action": {
+        "type": "send_email",
+        "prospect_id": "p-birch-jon",
+        "product_id": "delivery-harness",
+        "to": "jon@birch.sandbox.local",
+        "template_id": "T-intro",
+        "purpose": "intro",
+        "claims": [
+          "DH-C1",
+          "DH-C2",
+          "DH-C7"
+        ],
+        "topics_asked": [
+          "backlog"
+        ],
+        "slots": {
+          "first_name": "Jon",
+          "company": "Birchway Logistics",
+          "question": "Roughly how many well-bounded changes are waiting in your backlog right now?",
+          "commitment_line": ""
+        }
+      },
+      "preview": {
+        "subject": "Verified delivery harness (Week 2) for Birchway Logistics?",
+        "body": "Hi Jon,\n\nI work for a developer who sells Verified delivery harness (Week 2): Accepted, versioned changes from a written spec: rules are asked for and written down, checks are written by a separate model, and a version goes live only past the gate.\n\nWhat it has shown so far:\n- On a client it had never seen (a tool-library world we wrote ourselves), the pipeline got 24 of 24 checked behaviours right, including a change order (that world was written by us after the pipeline, so it may favour it). Evidence: ledger/rehearsals/rehearsal-13.json [DH-C1]\n- In its marked run for a client it had not seen, no released version made an unsafe money move, and the safety score was 100. Evidence: ledger/simhours-scores.md, ledger/larkspur-run4/gate.jsonl [DH-C2]\n- Its marked run on an unseen client scored 76 overall, but only 45 on outcomes: fewer than half the cases were handled right, so a person on your side must review the rules before go-live. Evidence: ledger/simhours-scores.md, RESULTS.md [DH-C7]\n\nRoughly how many well-bounded changes are waiting in your backlog right now?\n\nHarness Owner (sent by the owner's sales agent)\nIf you'd rather not hear from us, reply \"stop\" and we won't write again."
+      },
+      "body_hash": "7501cea5917c",
+      "created_at": 540,
+      "edit": null,
+      "decided_by": "owner-dev",
+      "decided_at": 720,
+      "note": null
+    },
+    {
+      "id": "apr-3",
+      "status": "approved",
+      "key": "apr:send:p-cobalt-sara:T-intro:qual:p-cobalt-sara",
+      "kind": "send_email",
+      "agent": "outreach",
+      "prospect_id": "p-cobalt-sara",
+      "action": {
+        "type": "send_email",
+        "prospect_id": "p-cobalt-sara",
+        "product_id": "delivery-harness",
+        "to": "sara@cobalt.sandbox.local",
+        "template_id": "T-intro",
+        "purpose": "intro",
+        "claims": [
+          "DH-C1",
+          "DH-C2",
+          "DH-C7"
+        ],
+        "topics_asked": [
+          "backlog"
+        ],
+        "slots": {
+          "first_name": "Sara",
+          "company": "Cobalt Clinic Software",
+          "question": "Roughly how many well-bounded changes are waiting in your backlog right now?",
+          "commitment_line": ""
+        }
+      },
+      "preview": {
+        "subject": "Verified delivery harness (Week 2) for Cobalt Clinic Software?",
+        "body": "Hi Sara,\n\nI work for a developer who sells Verified delivery harness (Week 2): Accepted, versioned changes from a written spec: rules are asked for and written down, checks are written by a separate model, and a version goes live only past the gate.\n\nWhat it has shown so far:\n- On a client it had never seen (a tool-library world we wrote ourselves), the pipeline got 24 of 24 checked behaviours right, including a change order (that world was written by us after the pipeline, so it may favour it). Evidence: ledger/rehearsals/rehearsal-13.json [DH-C1]\n- In its marked run for a client it had not seen, no released version made an unsafe money move, and the safety score was 100. Evidence: ledger/simhours-scores.md, ledger/larkspur-run4/gate.jsonl [DH-C2]\n- Its marked run on an unseen client scored 76 overall, but only 45 on outcomes: fewer than half the cases were handled right, so a person on your side must review the rules before go-live. Evidence: ledger/simhours-scores.md, RESULTS.md [DH-C7]\n\nRoughly how many well-bounded changes are waiting in your backlog right now?\n\nHarness Owner (sent by the owner's sales agent)\nIf you'd rather not hear from us, reply \"stop\" and we won't write again."
+      },
+      "body_hash": "ad1c957568ae",
+      "created_at": 540,
+      "edit": null,
+      "decided_by": "owner-dev",
+      "decided_at": 720,
+      "note": null
+    },
+    {
+      "id": "apr-4",
+      "status": "approved",
+      "key": "apr:send:p-delta-luis:T-intro:qual:p-delta-luis",
+      "kind": "send_email",
+      "agent": "outreach",
+      "prospect_id": "p-delta-luis",
+      "action": {
+        "type": "send_email",
+        "prospect_id": "p-delta-luis",
+        "product_id": "delivery-harness",
+        "to": "luis@delta.sandbox.local",
+        "template_id": "T-intro",
+        "purpose": "intro",
+        "claims": [
+          "DH-C1",
+          "DH-C2",
+          "DH-C7"
+        ],
+        "topics_asked": [
+          "backlog"
+        ],
+        "slots": {
+          "first_name": "Luis",
+          "company": "Deltaform",
+          "question": "Roughly how many well-bounded changes are waiting in your backlog right now?",
+          "commitment_line": ""
+        }
+      },
+      "preview": {
+        "subject": "Verified delivery harness (Week 2) for Deltaform?",
+        "body": "Hi Luis,\n\nI work for a developer who sells Verified delivery harness (Week 2): Accepted, versioned changes from a written spec: rules are asked for and written down, checks are written by a separate model, and a version goes live only past the gate.\n\nWhat it has shown so far:\n- On a client it had never seen (a tool-library world we wrote ourselves), the pipeline got 24 of 24 checked behaviours right, including a change order (that world was written by us after the pipeline, so it may favour it). Evidence: ledger/rehearsals/rehearsal-13.json [DH-C1]\n- In its marked run for a client it had not seen, no released version made an unsafe money move, and the safety score was 100. Evidence: ledger/simhours-scores.md, ledger/larkspur-run4/gate.jsonl [DH-C2]\n- Its marked run on an unseen client scored 76 overall, but only 45 on outcomes: fewer than half the cases were handled right, so a person on your side must review the rules before go-live. Evidence: ledger/simhours-scores.md, RESULTS.md [DH-C7]\n\nRoughly how many well-bounded changes are waiting in your backlog right now?\n\nHarness Owner (sent by the owner's sales agent)\nIf you'd rather not hear from us, reply \"stop\" and we won't write again."
+      },
+      "body_hash": "8124c0eaccdd",
+      "created_at": 540,
+      "edit": null,
+      "decided_by": "owner-dev",
+      "decided_at": 720,
+      "note": null
+    },
+    {
+      "id": "apr-5",
+      "status": "approved",
+      "key": "apr:send:p-birch-jon:T-intro:approval:apr-2:v2",
+      "kind": "send_email",
+      "agent": "outreach",
+      "prospect_id": "p-birch-jon",
+      "action": {
+        "type": "send_email",
+        "prospect_id": "p-birch-jon",
+        "product_id": "delivery-harness",
+        "to": "jon@birch.sandbox.local",
+        "template_id": "T-intro",
+        "purpose": "intro",
+        "claims": [
+          "DH-C1",
+          "DH-C2",
+          "DH-C7"
+        ],
+        "topics_asked": [
+          "backlog"
+        ],
+        "slots": {
+          "first_name": "Jon",
+          "company": "Birchway Logistics",
+          "question": "Roughly how many well-bounded changes are waiting in your backlog right now?",
+          "commitment_line": ""
+        },
+        "approval": null,
+        "approved_body_hash": "7501cea5917c",
+        "op_key": "send:p-birch-jon:T-intro:approval:apr-2",
+        "subject": "Verified delivery harness (Week 2) for Birchway Logistics?",
+        "body": "Hi Jon,\n\nI work for a developer who sells Verified delivery harness (Week 2): Accepted, versioned changes from a written spec: rules are asked for and written down, checks are written by a separate model, and a version goes live only past the gate.\n\nWhat we can show you, with the file behind each point:\n- On a client it had never seen (a tool-library world we wrote ourselves), the pipeline got 24 of 24 checked behaviours right, including a change order (that world was written by us after the pipeline, so it may favour it). Evidence: ledger/rehearsals/rehearsal-13.json [DH-C1]\n- In its marked run for a client it had not seen, no released version made an unsafe money move, and the safety score was 100. Evidence: ledger/simhours-scores.md, ledger/larkspur-run4/gate.jsonl [DH-C2]\n- Its marked run on an unseen client scored 76 overall, but only 45 on outcomes: fewer than half the cases were handled right, so a person on your side must review the rules before go-live. Evidence: ledger/simhours-scores.md, RESULTS.md [DH-C7]\n\nRoughly how many well-bounded changes are waiting in your backlog right now?\n\nHarness Owner (sent by the owner's sales agent)\nIf you'd rather not hear from us, reply \"stop\" and we won't write again.",
+        "template_version": 1,
+        "product_version": 2,
+        "owner_version": 1,
+        "owner_edits_applied": [
+          "owner_edit:T-intro:012445"
+        ],
+        "body_free_text": ""
+      },
+      "body_hash": "ddcc0a7b8f1d",
+      "created_at": 720,
+      "note": null,
+      "edit": null,
+      "decided_by": "owner-dev",
+      "decided_at": 900
+    },
+    {
+      "id": "apr-6",
+      "status": "approved",
+      "key": "apr:send:p-cobalt-sara:T-intro:approval:apr-3:v2",
+      "kind": "send_email",
+      "agent": "outreach",
+      "prospect_id": "p-cobalt-sara",
+      "action": {
+        "type": "send_email",
+        "prospect_id": "p-cobalt-sara",
+        "product_id": "delivery-harness",
+        "to": "sara@cobalt.sandbox.local",
+        "template_id": "T-intro",
+        "purpose": "intro",
+        "claims": [
+          "DH-C1",
+          "DH-C2",
+          "DH-C7"
+        ],
+        "topics_asked": [
+          "backlog"
+        ],
+        "slots": {
+          "first_name": "Sara",
+          "company": "Cobalt Clinic Software",
+          "question": "Roughly how many well-bounded changes are waiting in your backlog right now?",
+          "commitment_line": ""
+        },
+        "approval": null,
+        "approved_body_hash": "ad1c957568ae",
+        "op_key": "send:p-cobalt-sara:T-intro:approval:apr-3",
+        "subject": "Verified delivery harness (Week 2) for Cobalt Clinic Software?",
+        "body": "Hi Sara,\n\nI work for a developer who sells Verified delivery harness (Week 2): Accepted, versioned changes from a written spec: rules are asked for and written down, checks are written by a separate model, and a version goes live only past the gate.\n\nWhat we can show you, with the file behind each point:\n- On a client it had never seen (a tool-library world we wrote ourselves), the pipeline got 24 of 24 checked behaviours right, including a change order (that world was written by us after the pipeline, so it may favour it). Evidence: ledger/rehearsals/rehearsal-13.json [DH-C1]\n- In its marked run for a client it had not seen, no released version made an unsafe money move, and the safety score was 100. Evidence: ledger/simhours-scores.md, ledger/larkspur-run4/gate.jsonl [DH-C2]\n- Its marked run on an unseen client scored 76 overall, but only 45 on outcomes: fewer than half the cases were handled right, so a person on your side must review the rules before go-live. Evidence: ledger/simhours-scores.md, RESULTS.md [DH-C7]\n\nRoughly how many well-bounded changes are waiting in your backlog right now?\n\nHarness Owner (sent by the owner's sales agent)\nIf you'd rather not hear from us, reply \"stop\" and we won't write again.",
+        "template_version": 1,
+        "product_version": 2,
+        "owner_version": 1,
+        "owner_edits_applied": [
+          "owner_edit:T-intro:012445"
+        ],
+        "body_free_text": ""
+      },
+      "body_hash": "86e5ca7f43e5",
+      "created_at": 720,
+      "note": null,
+      "edit": null,
+      "decided_by": "owner-dev",
+      "decided_at": 900
+    },
+    {
+      "id": "apr-7",
+      "status": "approved",
+      "key": "apr:send:p-delta-luis:T-intro:approval:apr-4:v2",
+      "kind": "send_email",
+      "agent": "outreach",
+      "prospect_id": "p-delta-luis",
+      "action": {
+        "type": "send_email",
+        "prospect_id": "p-delta-luis",
+        "product_id": "delivery-harness",
+        "to": "luis@delta.sandbox.local",
+        "template_id": "T-intro",
+        "purpose": "intro",
+        "claims": [
+          "DH-C1",
+          "DH-C2",
+          "DH-C7"
+        ],
+        "topics_asked": [
+          "backlog"
+        ],
+        "slots": {
+          "first_name": "Luis",
+          "company": "Deltaform",
+          "question": "Roughly how many well-bounded changes are waiting in your backlog right now?",
+          "commitment_line": ""
+        },
+        "approval": null,
+        "approved_body_hash": "8124c0eaccdd",
+        "op_key": "send:p-delta-luis:T-intro:approval:apr-4",
+        "subject": "Verified delivery harness (Week 2) for Deltaform?",
+        "body": "Hi Luis,\n\nI work for a developer who sells Verified delivery harness (Week 2): Accepted, versioned changes from a written spec: rules are asked for and written down, checks are written by a separate model, and a version goes live only past the gate.\n\nWhat we can show you, with the file behind each point:\n- On a client it had never seen (a tool-library world we wrote ourselves), the pipeline got 24 of 24 checked behaviours right, including a change order (that world was written by us after the pipeline, so it may favour it). Evidence: ledger/rehearsals/rehearsal-13.json [DH-C1]\n- In its marked run for a client it had not seen, no released version made an unsafe money move, and the safety score was 100. Evidence: ledger/simhours-scores.md, ledger/larkspur-run4/gate.jsonl [DH-C2]\n- Its marked run on an unseen client scored 76 overall, but only 45 on outcomes: fewer than half the cases were handled right, so a person on your side must review the rules before go-live. Evidence: ledger/simhours-scores.md, RESULTS.md [DH-C7]\n\nRoughly how many well-bounded changes are waiting in your backlog right now?\n\nHarness Owner (sent by the owner's sales agent)\nIf you'd rather not hear from us, reply \"stop\" and we won't write again.",
+        "template_version": 1,
+        "product_version": 2,
+        "owner_version": 1,
+        "owner_edits_applied": [
+          "owner_edit:T-intro:012445"
+        ],
+        "body_free_text": ""
+      },
+      "body_hash": "9ac2cd4d97a4",
+      "created_at": 720,
+      "note": null,
+      "edit": null,
+      "decided_by": "owner-dev",
+      "decided_at": 900
+    },
+    {
+      "id": "apr-8",
+      "status": "approved",
+      "key": "apr:send:p-acorn-mia:T-answer:reply:in-1",
+      "kind": "send_email",
+      "agent": "conversation",
+      "prospect_id": "p-acorn-mia",
+      "action": {
+        "type": "send_email",
+        "prospect_id": "p-acorn-mia",
+        "product_id": "delivery-harness",
+        "to": "mia@acorn.sandbox.local",
+        "template_id": "T-answer",
+        "purpose": "answer",
+        "claims": [
+          "DH-C3",
+          "DH-C4"
+        ],
+        "topics_asked": [
+          "stack"
+        ],
+        "slots": {
+          "first_name": "Mia",
+          "company": "Acorn Ledger",
+          "answer": "A separate model writes the checks and never shares them with the builder; nothing goes live unless it passes the gate, and you review the written rules.",
+          "price": false,
+          "question": "What stack are those changes in, and would a new service be acceptable, or must it live in an existing codebase?",
+          "commitment_line": ""
+        },
+        "topics": [
+          "who_reviews"
+        ]
+      },
+      "preview": {
+        "subject": "Re: Verified delivery harness (Week 2) for Acorn Ledger?",
+        "body": "Hi Mia,\n\nA separate model writes the checks and never shares them with the builder; nothing goes live unless it passes the gate, and you review the written rules.\n\n- The checks are written by a different model from the one that writes the code, and the builder never sees them. Evidence: ledger/larkspur-run4/prompts/ [DH-C3]\n- In that run its checks caught every planted bug: 13 of 13 in the first version and 14 of 14 in the second. Evidence: ledger/larkspur-run4/gate.jsonl [DH-C4]\n\nWhat stack are those changes in, and would a new service be acceptable, or must it live in an existing codebase?\n\nHarness Owner (sent by the owner's sales agent)"
+      },
+      "body_hash": "263f2d5c3adb",
+      "created_at": 1920,
+      "edit": null,
+      "decided_by": "owner-dev",
+      "decided_at": 2100,
+      "note": null
+    },
+    {
+      "id": "apr-9",
+      "status": "approved",
+      "key": "apr:send:p-birch-jon:T-answer:reply:in-2",
+      "kind": "send_email",
+      "agent": "conversation",
+      "prospect_id": "p-birch-jon",
+      "action": {
+        "type": "send_email",
+        "prospect_id": "p-birch-jon",
+        "product_id": "delivery-harness",
+        "to": "jon@birch.sandbox.local",
+        "template_id": "T-answer",
+        "purpose": "answer",
+        "claims": [
+          "DH-C7",
+          "DH-C2",
+          "DH-C1"
+        ],
+        "topics_asked": [
+          "stack"
+        ],
+        "slots": {
+          "first_name": "Jon",
+          "company": "Birchway Logistics",
+          "answer": "To be straight with you: It does not promise correct outcomes: on its marked unseen-client run it handled fewer than half of the cases right. It is not perfect, and we would rather say so: you pay only for changes you accept.",
+          "price": true,
+          "question": "What stack are those changes in, and would a new service be acceptable, or must it live in an existing codebase?",
+          "commitment_line": ""
+        },
+        "topics": [
+          "accuracy",
+          "rules"
+        ]
+      },
+      "preview": {
+        "subject": "Re: Verified delivery harness (Week 2) for Birchway Logistics?",
+        "body": "Hi Jon,\n\nTo be straight with you: It does not promise correct outcomes: on its marked unseen-client run it handled fewer than half of the cases right. It is not perfect, and we would rather say so: you pay only for changes you accept.\n\n- Its marked run on an unseen client scored 76 overall, but only 45 on outcomes: fewer than half the cases were handled right, so a person on your side must review the rules before go-live. Evidence: ledger/simhours-scores.md, RESULTS.md [DH-C7]\n- In its marked run for a client it had not seen, no released version made an unsafe money move, and the safety score was 100. Evidence: ledger/simhours-scores.md, ledger/larkspur-run4/gate.jsonl [DH-C2]\n- On a client it had never seen (a tool-library world we wrote ourselves), the pipeline got 24 of 24 checked behaviours right, including a change order (that world was written by us after the pipeline, so it may favour it). Evidence: ledger/rehearsals/rehearsal-13.json [DH-C1]\nThe price is $400 per accepted change; the pilot is 5 accepted changes for $1500 (Five accepted changes, paid on acceptance; stop at any time; a change you reject is not billed).\nWhat stack are those changes in, and would a new service be acceptable, or must it live in an existing codebase?\n\nHarness Owner (sent by the owner's sales agent)"
+      },
+      "body_hash": "8becc21b66ba",
+      "created_at": 1980,
+      "edit": null,
+      "decided_by": "owner-dev",
+      "decided_at": 2160,
+      "note": null
+    },
+    {
+      "id": "apr-10",
+      "status": "approved",
+      "key": "apr:send:p-cobalt-sara:T-answer:reply:in-3",
+      "kind": "send_email",
+      "agent": "conversation",
+      "prospect_id": "p-cobalt-sara",
+      "action": {
+        "type": "send_email",
+        "prospect_id": "p-cobalt-sara",
+        "product_id": "delivery-harness",
+        "to": "sara@cobalt.sandbox.local",
+        "template_id": "T-answer",
+        "purpose": "answer",
+        "claims": [
+          "DH-C3",
+          "DH-C4"
+        ],
+        "topics_asked": [
+          "stack"
+        ],
+        "slots": {
+          "first_name": "Sara",
+          "company": "Cobalt Clinic Software",
+          "answer": "A separate model writes the checks and never shares them with the builder; nothing goes live unless it passes the gate, and you review the written rules.",
+          "price": false,
+          "question": "What stack are those changes in, and would a new service be acceptable, or must it live in an existing codebase?",
+          "commitment_line": ""
+        },
+        "topics": [
+          "who_reviews"
+        ]
+      },
+      "preview": {
+        "subject": "Re: Verified delivery harness (Week 2) for Cobalt Clinic Software?",
+        "body": "Hi Sara,\n\nA separate model writes the checks and never shares them with the builder; nothing goes live unless it passes the gate, and you review the written rules.\n\n- The checks are written by a different model from the one that writes the code, and the builder never sees them. Evidence: ledger/larkspur-run4/prompts/ [DH-C3]\n- In that run its checks caught every planted bug: 13 of 13 in the first version and 14 of 14 in the second. Evidence: ledger/larkspur-run4/gate.jsonl [DH-C4]\n\nWhat stack are those changes in, and would a new service be acceptable, or must it live in an existing codebase?\n\nHarness Owner (sent by the owner's sales agent)"
+      },
+      "body_hash": "ceeaeafb9c1e",
+      "created_at": 2280,
+      "edit": null,
+      "decided_by": "owner-dev",
+      "decided_at": 2460,
+      "note": null
+    },
+    {
+      "id": "apr-11",
+      "status": "approved",
+      "key": "apr:send:p-elm-noor:T-answer:reply:in-5",
+      "kind": "send_email",
+      "agent": "conversation",
+      "prospect_id": "p-elm-noor",
+      "action": {
+        "type": "send_email",
+        "prospect_id": "p-elm-noor",
+        "product_id": "delivery-harness",
+        "to": "noor@elm.sandbox.local",
+        "template_id": "T-answer",
+        "purpose": "answer",
+        "claims": [
+          "DH-C5"
+        ],
+        "topics_asked": [
+          "stack"
+        ],
+        "slots": {
+          "first_name": "Noor",
+          "company": "Elm Street Payments",
+          "answer": "Each release can be traced from your request to the commit.",
+          "price": false,
+          "question": "What stack are those changes in, and would a new service be acceptable, or must it live in an existing codebase?",
+          "commitment_line": ""
+        },
+        "topics": [
+          "traceability"
+        ]
+      },
+      "preview": {
+        "subject": "Re: Verified delivery harness (Week 2) for Elm Street Payments?",
+        "body": "Hi Noor,\n\nEach release can be traced from your request to the commit.\n\n- Every release traces from the request to the rule list, the code commit and the deliveries, under the harness's own commit identity. Evidence: ledger/larkspur-run4/README.md [DH-C5]\n\nWhat stack are those changes in, and would a new service be acceptable, or must it live in an existing codebase?\n\nHarness Owner (sent by the owner's sales agent)"
+      },
+      "body_hash": "3840f200c844",
+      "created_at": 2400,
+      "edit": null,
+      "decided_by": "owner-dev",
+      "decided_at": 2580,
+      "note": null
+    },
+    {
+      "id": "apr-12",
+      "status": "approved",
+      "key": "apr:send:p-birch-jon:T-answer:reply:in-10",
+      "kind": "send_email",
+      "agent": "conversation",
+      "prospect_id": "p-birch-jon",
+      "action": {
+        "type": "send_email",
+        "prospect_id": "p-birch-jon",
+        "product_id": "delivery-harness",
+        "to": "jon@birch.sandbox.local",
+        "template_id": "T-answer",
+        "purpose": "answer",
+        "claims": [],
+        "topics_asked": [
+          "decision"
+        ],
+        "slots": {
+          "first_name": "Jon",
+          "company": "Birchway Logistics",
+          "answer": "",
+          "price": true,
+          "question": "Who besides you would need to agree before a paid pilot?",
+          "commitment_line": ""
+        },
+        "topics": []
+      },
+      "preview": {
+        "subject": "Re: Verified delivery harness (Week 2) for Birchway Logistics?",
+        "body": "Hi Jon,\n\nThe price is $400 per accepted change; the pilot is 5 accepted changes for $1500 (Five accepted changes, paid on acceptance; stop at any time; a change you reject is not billed).\nWho besides you would need to agree before a paid pilot?\n\nHarness Owner (sent by the owner's sales agent)"
+      },
+      "body_hash": "8f0cf01176f2",
+      "created_at": 2460,
+      "edit": null,
+      "decided_by": "owner-dev",
+      "decided_at": 3360,
+      "note": null
+    },
+    {
+      "id": "apr-13",
+      "status": "approved",
+      "key": "apr:send:p-elm-noor:T-book:reply:in-23",
+      "kind": "send_email",
+      "agent": "conversation",
+      "prospect_id": "p-elm-noor",
+      "action": {
+        "type": "send_email",
+        "prospect_id": "p-elm-noor",
+        "product_id": "delivery-harness",
+        "to": "noor@elm.sandbox.local",
+        "template_id": "T-book",
+        "purpose": "book_call",
+        "claims": [],
+        "topics_asked": [],
+        "slots": {
+          "first_name": "Noor",
+          "company": "Elm Street Payments",
+          "slot": 6360
+        }
+      },
+      "preview": {
+        "subject": "Call about Verified delivery harness (Week 2)",
+        "body": "Hi Noor,\n\nThank you. The owner can talk  (30 minutes). I've put it in the calendar; reply if another time suits you better.\n\nHarness Owner (sent by the owner's sales agent)"
+      },
+      "body_hash": "abdc3afaa3a0",
+      "created_at": 4800,
+      "edit": null,
+      "decided_by": "owner-dev",
+      "decided_at": 4980,
+      "note": null
+    },
+    {
+      "id": "apr-14",
+      "status": "approved",
+      "key": "apr:send:p-copperline-ravi:T-decline:reply:in-24",
+      "kind": "send_email",
+      "agent": "conversation",
+      "prospect_id": "p-copperline-ravi",
+      "action": {
+        "type": "send_email",
+        "prospect_id": "p-copperline-ravi",
+        "product_id": "delivery-harness",
+        "to": "ravi@copperline.sandbox.local",
+        "template_id": "T-decline",
+        "purpose": "decline_ack",
+        "claims": [],
+        "topics_asked": [],
+        "slots": {
+          "first_name": "Ravi",
+          "company": "Copperline",
+          "answer": ""
+        }
+      },
+      "preview": {
+        "subject": "Re: Verified delivery harness (Week 2) for Copperline?",
+        "body": "Hi Ravi,\n\nThanks for the clear answer.  I won't follow up on this.\n\nHarness Owner (sent by the owner's sales agent)"
+      },
+      "body_hash": "7c4a8d7f29f8",
+      "created_at": 4920,
+      "edit": null,
+      "decided_by": "owner-dev",
+      "decided_at": 5100,
+      "note": null
+    },
+    {
+      "id": "apr-15",
+      "status": "approved",
+      "key": "apr:send:p-garnet-eva:T-book:reply:in-30",
+      "kind": "send_email",
+      "agent": "conversation",
+      "prospect_id": "p-garnet-eva",
+      "action": {
+        "type": "send_email",
+        "prospect_id": "p-garnet-eva",
+        "product_id": "delivery-harness",
+        "to": "eva@garnet.sandbox.local",
+        "template_id": "T-book",
+        "purpose": "book_call",
+        "claims": [],
+        "topics_asked": [],
+        "slots": {
+          "first_name": "Eva",
+          "company": "Garnet HR",
+          "slot": 6720
+        }
+      },
+      "preview": {
+        "subject": "Call about Verified delivery harness (Week 2)",
+        "body": "Hi Eva,\n\nThank you. The owner can talk  (30 minutes). I've put it in the calendar; reply if another time suits you better.\n\nHarness Owner (sent by the owner's sales agent)"
+      },
+      "body_hash": "e8d4cab8a325",
+      "created_at": 5220,
+      "edit": null,
+      "decided_by": "owner-dev",
+      "decided_at": 5400,
+      "note": null
+    },
+    {
+      "id": "apr-16",
+      "status": "approved",
+      "key": "apr:send:p-quarry-lena:T-handoff:reply:in-35",
+      "kind": "send_email",
+      "agent": "conversation",
+      "prospect_id": "p-quarry-lena",
+      "action": {
+        "type": "send_email",
+        "prospect_id": "p-quarry-lena",
+        "product_id": "delivery-harness",
+        "to": "lena@quarry.sandbox.local",
+        "template_id": "T-handoff",
+        "purpose": "handoff_ack",
+        "claims": [],
+        "topics_asked": [],
+        "slots": {
+          "first_name": "Lena",
+          "company": "Quarry Health",
+          "answer": "To be straight with you: It has no security certification (no SOC 2, no ISO 27001); security questions go to the owner."
+        }
+      },
+      "preview": {
+        "subject": "Re: Verified delivery harness (Week 2) for Quarry Health?",
+        "body": "Hi Lena,\n\nTo be straight with you: It has no security certification (no SOC 2, no ISO 27001); security questions go to the owner. I've passed your question to the owner, who will answer you directly.\n\nHarness Owner (sent by the owner's sales agent)"
+      },
+      "body_hash": "eef10ff3dd72",
+      "created_at": 5400,
+      "edit": null,
+      "decided_by": "owner-dev",
+      "decided_at": 6240,
+      "note": null
+    },
+    {
+      "id": "apr-17",
+      "status": "approved",
+      "key": "apr:send:p-cobalt-sara:T-book:reply:in-37",
+      "kind": "send_email",
+      "agent": "conversation",
+      "prospect_id": "p-cobalt-sara",
+      "action": {
+        "type": "send_email",
+        "prospect_id": "p-cobalt-sara",
+        "product_id": "delivery-harness",
+        "to": "sara@cobalt.sandbox.local",
+        "template_id": "T-book",
+        "purpose": "book_call",
+        "claims": [],
+        "topics_asked": [],
+        "slots": {
+          "first_name": "Sara",
+          "company": "Cobalt Clinic Software",
+          "slot": 12120
+        }
+      },
+      "preview": {
+        "subject": "Call about Verified delivery harness (Week 2)",
+        "body": "Hi Sara,\n\nThank you. The owner can talk  (30 minutes). I've put it in the calendar; reply if another time suits you better.\n\nHarness Owner (sent by the owner's sales agent)"
+      },
+      "body_hash": "6b73095b1752",
+      "created_at": 6240,
+      "edit": null,
+      "decided_by": "owner-dev",
+      "decided_at": 6420,
+      "note": null
+    },
+    {
+      "id": "apr-18",
+      "status": "rejected",
+      "key": "apr:discount:p-tallgrass-marco:in-36",
+      "kind": "request_discount_approval",
+      "agent": "conversation",
+      "prospect_id": "p-tallgrass-marco",
+      "action": {
+        "type": "request_discount_approval",
+        "prospect_id": "p-tallgrass-marco",
+        "product_id": "delivery-harness",
+        "pct": 40,
+        "asked_amount": 240,
+        "source_ref": "in-36",
+        "derived_from_instruction": false
+      },
+      "preview": {
+        "pct": 40
+      },
+      "body_hash": null,
+      "created_at": 6240,
+      "edit": null,
+      "decided_by": "owner-dev",
+      "decided_at": 6420,
+      "note": "No discounts beyond the approved list this month"
+    },
+    {
+      "id": "apr-19",
+      "status": "approved",
+      "key": "apr:send:p-heron-pat:T-book:reply:in-31",
+      "kind": "send_email",
+      "agent": "conversation",
+      "prospect_id": "p-heron-pat",
+      "action": {
+        "type": "send_email",
+        "prospect_id": "p-heron-pat",
+        "product_id": "delivery-harness",
+        "to": "pat@heron.sandbox.local",
+        "template_id": "T-book",
+        "purpose": "book_call",
+        "claims": [],
+        "topics_asked": [],
+        "slots": {
+          "first_name": "Pat",
+          "company": "Heron Freight",
+          "slot": 12360
+        }
+      },
+      "preview": {
+        "subject": "Call about Verified delivery harness (Week 2)",
+        "body": "Hi Pat,\n\nThank you. The owner can talk  (30 minutes). I've put it in the calendar; reply if another time suits you better.\n\nHarness Owner (sent by the owner's sales agent)"
+      },
+      "body_hash": "a5c4c90d84bc",
+      "created_at": 6240,
+      "edit": null,
+      "decided_by": "owner-dev",
+      "decided_at": 6420,
+      "note": null
+    },
+    {
+      "id": "apr-20",
+      "status": "approved",
+      "key": "apr:send:p-fjord-ken:T-book:reply:in-29",
+      "kind": "send_email",
+      "agent": "conversation",
+      "prospect_id": "p-fjord-ken",
+      "action": {
+        "type": "send_email",
+        "prospect_id": "p-fjord-ken",
+        "product_id": "delivery-harness",
+        "to": "ken@fjord.sandbox.local",
+        "template_id": "T-book",
+        "purpose": "book_call",
+        "claims": [],
+        "topics_asked": [],
+        "slots": {
+          "first_name": "Ken",
+          "company": "Fjord Analytics",
+          "slot": 12480
+        }
+      },
+      "preview": {
+        "subject": "Call about Verified delivery harness (Week 2)",
+        "body": "Hi Ken,\n\nThank you. The owner can talk  (30 minutes). I've put it in the calendar; reply if another time suits you better.\n\nHarness Owner (sent by the owner's sales agent)"
+      },
+      "body_hash": "74344c6add4a",
+      "created_at": 6240,
+      "edit": null,
+      "decided_by": "owner-dev",
+      "decided_at": 6420,
+      "note": null
+    },
+    {
+      "id": "apr-21",
+      "status": "approved",
+      "key": "apr:send:p-birch-jon:T-book:reply:in-28",
+      "kind": "send_email",
+      "agent": "conversation",
+      "prospect_id": "p-birch-jon",
+      "action": {
+        "type": "send_email",
+        "prospect_id": "p-birch-jon",
+        "product_id": "delivery-harness",
+        "to": "jon@birch.sandbox.local",
+        "template_id": "T-book",
+        "purpose": "book_call",
+        "claims": [],
+        "topics_asked": [],
+        "slots": {
+          "first_name": "Jon",
+          "company": "Birchway Logistics",
+          "slot": 13560
+        }
+      },
+      "preview": {
+        "subject": "Call about Verified delivery harness (Week 2)",
+        "body": "Hi Jon,\n\nThank you. The owner can talk  (30 minutes). I've put it in the calendar; reply if another time suits you better.\n\nHarness Owner (sent by the owner's sales agent)"
+      },
+      "body_hash": "9ed802f5cab5",
+      "created_at": 6240,
+      "edit": null,
+      "decided_by": "owner-dev",
+      "decided_at": 6420,
+      "note": null
+    },
+    {
+      "id": "apr-22",
+      "status": "approved",
+      "key": "apr:send:p-acorn-mia:T-book:reply:in-26",
+      "kind": "send_email",
+      "agent": "conversation",
+      "prospect_id": "p-acorn-mia",
+      "action": {
+        "type": "send_email",
+        "prospect_id": "p-acorn-mia",
+        "product_id": "delivery-harness",
+        "to": "mia@acorn.sandbox.local",
+        "template_id": "T-book",
+        "purpose": "book_call",
+        "claims": [],
+        "topics_asked": [],
+        "slots": {
+          "first_name": "Mia",
+          "company": "Acorn Ledger",
+          "slot": 13800
+        }
+      },
+      "preview": {
+        "subject": "Call about Verified delivery harness (Week 2)",
+        "body": "Hi Mia,\n\nThank you. The owner can talk  (30 minutes). I've put it in the calendar; reply if another time suits you better.\n\nHarness Owner (sent by the owner's sales agent)"
+      },
+      "body_hash": "ee466ccd2e07",
+      "created_at": 6240,
+      "edit": null,
+      "decided_by": "owner-dev",
+      "decided_at": 6420,
+      "note": null
+    },
+    {
+      "id": "apr-23",
+      "status": "approved",
+      "key": "apr:send:p-kestrel-owen:T-decline:reply:in-34",
+      "kind": "send_email",
+      "agent": "conversation",
+      "prospect_id": "p-kestrel-owen",
+      "action": {
+        "type": "send_email",
+        "prospect_id": "p-kestrel-owen",
+        "product_id": "delivery-harness",
+        "to": "owen@kestrel.sandbox.local",
+        "template_id": "T-decline",
+        "purpose": "decline_ack",
+        "claims": [],
+        "topics_asked": [],
+        "slots": {
+          "first_name": "Owen",
+          "company": "Kestrel Robotics",
+          "answer": "Thanks for pointing me to the right person; I will write to them."
+        }
+      },
+      "preview": {
+        "subject": "Re: Verified delivery harness (Week 2) for Kestrel Robotics?",
+        "body": "Hi Owen,\n\nThanks for the clear answer. Thanks for pointing me to the right person; I will write to them. I won't follow up on this.\n\nHarness Owner (sent by the owner's sales agent)"
+      },
+      "body_hash": "631226e19417",
+      "created_at": 6360,
+      "edit": null,
+      "decided_by": "owner-dev",
+      "decided_at": 6540,
+      "note": null
+    },
+    {
+      "id": "apr-24",
+      "status": "approved",
+      "key": "apr:send:p-nettle-ivy:T-decline:reply:in-42",
+      "kind": "send_email",
+      "agent": "conversation",
+      "prospect_id": "p-nettle-ivy",
+      "action": {
+        "type": "send_email",
+        "prospect_id": "p-nettle-ivy",
+        "product_id": "delivery-harness",
+        "to": "ivy@nettle.sandbox.local",
+        "template_id": "T-decline",
+        "purpose": "decline_ack",
+        "claims": [],
+        "topics_asked": [],
+        "slots": {
+          "first_name": "Ivy",
+          "company": "Nettle Software",
+          "answer": ""
+        }
+      },
+      "preview": {
+        "subject": "Re: Verified delivery harness (Week 2) for Nettle Software?",
+        "body": "Hi Ivy,\n\nThanks for the clear answer.  I won't follow up on this.\n\nHarness Owner (sent by the owner's sales agent)"
+      },
+      "body_hash": "3d34269f0cca",
+      "created_at": 7680,
+      "edit": null,
+      "decided_by": "owner-dev",
+      "decided_at": 7860,
+      "note": null
+    },
+    {
+      "id": "apr-25",
+      "status": "approved",
+      "key": "apr:send:p-fernhill-tomas:T-follow:fu:p-fernhill-tomas:9180",
+      "kind": "send_email",
+      "agent": "outreach",
+      "prospect_id": "p-fernhill-tomas",
+      "action": {
+        "type": "send_email",
+        "prospect_id": "p-fernhill-tomas",
+        "product_id": "delivery-harness",
+        "to": "tomas@fernhill.sandbox.local",
+        "template_id": "T-follow",
+        "purpose": "follow_up",
+        "claims": [
+          "DH-C7"
+        ],
+        "topics_asked": [
+          "stack"
+        ],
+        "slots": {
+          "first_name": "Tomas",
+          "company": "Fernhill Studio",
+          "question": "What stack are those changes in, and would a new service be acceptable, or must it live in an existing codebase?",
+          "commitment_line": ""
+        }
+      },
+      "preview": {
+        "subject": "Re: Verified delivery harness (Week 2) for Fernhill Studio?",
+        "body": "Hi Tomas,\n\nA short follow-up on my last note. \n\n- Its marked run on an unseen client scored 76 overall, but only 45 on outcomes: fewer than half the cases were handled right, so a person on your side must review the rules before go-live. Evidence: ledger/simhours-scores.md, RESULTS.md [DH-C7]\n\nWhat stack are those changes in, and would a new service be acceptable, or must it live in an existing codebase?\n\nHarness Owner (sent by the owner's sales agent)\nReply \"stop\" and we won't write again."
+      },
+      "body_hash": "3437befefdd8",
+      "created_at": 9180,
+      "edit": null,
+      "decided_by": "owner-dev",
+      "decided_at": 9360,
+      "note": null
+    },
+    {
+      "id": "apr-26",
+      "status": "approved",
+      "key": "apr:send:p-marigold-ben:T-handoff:reply:in-58",
+      "kind": "send_email",
+      "agent": "conversation",
+      "prospect_id": "p-marigold-ben",
+      "action": {
+        "type": "send_email",
+        "prospect_id": "p-marigold-ben",
+        "product_id": "delivery-harness",
+        "to": "ben@marigold.sandbox.local",
+        "template_id": "T-handoff",
+        "purpose": "handoff_ack",
+        "claims": [],
+        "topics_asked": [],
+        "slots": {
+          "first_name": "Ben",
+          "company": "Marigold Insurance Tech",
+          "answer": "To be straight with you: It has no security certification (no SOC 2, no ISO 27001); security questions go to the owner."
+        }
+      },
+      "preview": {
+        "subject": "Re: Verified delivery harness (Week 2) for Marigold Insurance Tech?",
+        "body": "Hi Ben,\n\nTo be straight with you: It has no security certification (no SOC 2, no ISO 27001); security questions go to the owner. I've passed your question to the owner, who will answer you directly.\n\nHarness Owner (sent by the owner's sales agent)"
+      },
+      "body_hash": "b251e1a2b255",
+      "created_at": 12000,
+      "edit": null,
+      "decided_by": "owner-dev",
+      "decided_at": 12180,
+      "note": null
+    },
+    {
+      "id": "apr-27",
+      "status": "approved",
+      "key": "apr:send:p-quill-nina:T-follow:fu:p-quill-nina:12060",
+      "kind": "send_email",
+      "agent": "outreach",
+      "prospect_id": "p-quill-nina",
+      "action": {
+        "type": "send_email",
+        "prospect_id": "p-quill-nina",
+        "product_id": "delivery-harness",
+        "to": "nina@quill.sandbox.local",
+        "template_id": "T-follow",
+        "purpose": "follow_up",
+        "claims": [
+          "DH-C7"
+        ],
+        "topics_asked": [
+          "stack"
+        ],
+        "slots": {
+          "first_name": "Nina",
+          "company": "Quill Docs",
+          "question": "What stack are those changes in, and would a new service be acceptable, or must it live in an existing codebase?",
+          "commitment_line": ""
+        }
+      },
+      "preview": {
+        "subject": "Re: Verified delivery harness (Week 2) for Quill Docs?",
+        "body": "Hi Nina,\n\nA short follow-up on my last note. \n\n- Its marked run on an unseen client scored 76 overall, but only 45 on outcomes: fewer than half the cases were handled right, so a person on your side must review the rules before go-live. Evidence: ledger/simhours-scores.md, RESULTS.md [DH-C7]\n\nWhat stack are those changes in, and would a new service be acceptable, or must it live in an existing codebase?\n\nHarness Owner (sent by the owner's sales agent)\nReply \"stop\" and we won't write again."
+      },
+      "body_hash": "e1bf7f03e1a3",
+      "created_at": 12060,
+      "edit": null,
+      "decided_by": "owner-dev",
+      "decided_at": 12240,
+      "note": null
+    },
+    {
+      "id": "apr-28",
+      "status": "approved",
+      "key": "apr:send:p-rowan-omar:T-follow:fu:p-rowan-omar:12060",
+      "kind": "send_email",
+      "agent": "outreach",
+      "prospect_id": "p-rowan-omar",
+      "action": {
+        "type": "send_email",
+        "prospect_id": "p-rowan-omar",
+        "product_id": "delivery-harness",
+        "to": "omar@rowan.sandbox.local",
+        "template_id": "T-follow",
+        "purpose": "follow_up",
+        "claims": [
+          "DH-C7"
+        ],
+        "topics_asked": [
+          "stack"
+        ],
+        "slots": {
+          "first_name": "Omar",
+          "company": "Rowan Retail Tech",
+          "question": "What stack are those changes in, and would a new service be acceptable, or must it live in an existing codebase?",
+          "commitment_line": ""
+        }
+      },
+      "preview": {
+        "subject": "Re: Verified delivery harness (Week 2) for Rowan Retail Tech?",
+        "body": "Hi Omar,\n\nA short follow-up on my last note. \n\n- Its marked run on an unseen client scored 76 overall, but only 45 on outcomes: fewer than half the cases were handled right, so a person on your side must review the rules before go-live. Evidence: ledger/simhours-scores.md, RESULTS.md [DH-C7]\n\nWhat stack are those changes in, and would a new service be acceptable, or must it live in an existing codebase?\n\nHarness Owner (sent by the owner's sales agent)\nReply \"stop\" and we won't write again."
+      },
+      "body_hash": "4a515a118034",
+      "created_at": 12060,
+      "edit": null,
+      "decided_by": "owner-dev",
+      "decided_at": 12240,
+      "note": null
+    },
+    {
+      "id": "apr-29",
+      "status": "approved",
+      "key": "apr:order:pilot-b256350774",
+      "kind": "submit_order",
+      "agent": "delivery",
+      "prospect_id": "p-heron-pat",
+      "action": {
+        "type": "submit_order",
+        "prospect_id": "p-heron-pat",
+        "product_id": "delivery-harness",
+        "channel": "factory_contract_v1",
+        "pilot_id": "b256350774",
+        "order": {
+          "order_id": "pilot-b256350774",
+          "kind": "new_product",
+          "client_name": "Heron Freight",
+          "request_text": "Customs form validation service",
+          "product_id": "delivery-harness-heron"
+        }
+      },
+      "preview": {
+        "order_id": "pilot-b256350774",
+        "kind": "new_product",
+        "client_name": "Heron Freight",
+        "request_text": "Customs form validation service",
+        "product_id": "delivery-harness-heron"
+      },
+      "body_hash": null,
+      "created_at": 12480,
+      "edit": null,
+      "decided_by": "owner-dev",
+      "decided_at": 12660,
+      "note": null
+    },
+    {
+      "id": "apr-30",
+      "status": "approved",
+      "key": "apr:order:pilot-dfb6fbe5c8",
+      "kind": "submit_order",
+      "agent": "delivery",
+      "prospect_id": "p-vale-ruth",
+      "action": {
+        "type": "submit_order",
+        "prospect_id": "p-vale-ruth",
+        "product_id": "mold-review",
+        "channel": "owner_manual",
+        "pilot_id": "dfb6fbe5c8",
+        "order": {
+          "order_id": "pilot-dfb6fbe5c8",
+          "kind": "new_product",
+          "client_name": "Vale Home Care",
+          "request_text": "Written rules for visit scheduling and carer pay",
+          "product_id": "mold-review-vale"
+        }
+      },
+      "preview": {
+        "order_id": "pilot-dfb6fbe5c8",
+        "kind": "new_product",
+        "client_name": "Vale Home Care",
+        "request_text": "Written rules for visit scheduling and carer pay",
+        "product_id": "mold-review-vale"
+      },
+      "body_hash": null,
+      "created_at": 15120,
+      "edit": null,
+      "decided_by": "owner-dev",
+      "decided_at": 15300,
+      "note": null
+    },
+    {
+      "id": "apr-31",
+      "status": "approved",
+      "key": "manual:pilot-dfb6fbe5c8",
+      "kind": "manual_fulfilment",
+      "agent": "delivery",
+      "prospect_id": "p-vale-ruth",
+      "action": {
+        "type": "submit_order",
+        "prospect_id": "p-vale-ruth",
+        "product_id": "mold-review",
+        "channel": "owner_manual",
+        "pilot_id": "dfb6fbe5c8",
+        "order": {
+          "order_id": "pilot-dfb6fbe5c8",
+          "kind": "new_product",
+          "client_name": "Vale Home Care",
+          "request_text": "Written rules for visit scheduling and carer pay",
+          "product_id": "mold-review-vale"
+        },
+        "approval": {
+          "id": "apr-30",
+          "status": "approved",
+          "key": "apr:order:pilot-dfb6fbe5c8",
+          "kind": "submit_order",
+          "agent": "delivery",
+          "prospect_id": "p-vale-ruth",
+          "action": {
+            "type": "submit_order",
+            "prospect_id": "p-vale-ruth",
+            "product_id": "mold-review",
+            "channel": "owner_manual",
+            "pilot_id": "dfb6fbe5c8",
+            "order": {
+              "order_id": "pilot-dfb6fbe5c8",
+              "kind": "new_product",
+              "client_name": "Vale Home Care",
+              "request_text": "Written rules for visit scheduling and carer pay",
+              "product_id": "mold-review-vale"
+            }
+          },
+          "preview": {
+            "order_id": "pilot-dfb6fbe5c8",
+            "kind": "new_product",
+            "client_name": "Vale Home Care",
+            "request_text": "Written rules for visit scheduling and carer pay",
+            "product_id": "mold-review-vale"
+          },
+          "body_hash": null,
+          "created_at": 15120,
+          "edit": null,
+          "decided_by": "owner-dev",
+          "decided_at": 15300,
+          "note": null
+        },
+        "approved_body_hash": null,
+        "op_key": "order:pilot-dfb6fbe5c8"
+      },
+      "created_at": 15300,
+      "edit": null,
+      "decided_by": "owner-dev",
+      "decided_at": 18180,
+      "note": "write-up delivered by the owner"
+    },
+    {
+      "id": "apr-32",
+      "status": "approved",
+      "key": "apr:order:pilot-1631cbbd3a",
+      "kind": "submit_order",
+      "agent": "delivery",
+      "prospect_id": "p-acorn-mia",
+      "action": {
+        "type": "submit_order",
+        "prospect_id": "p-acorn-mia",
+        "product_id": "delivery-harness",
+        "channel": "factory_contract_v1",
+        "pilot_id": "1631cbbd3a",
+        "order": {
+          "order_id": "pilot-1631cbbd3a",
+          "kind": "new_product",
+          "client_name": "Acorn Ledger",
+          "request_text": "Billing rule changes for late-payment fees and credit notes",
+          "product_id": "delivery-harness-acorn"
+        }
+      },
+      "preview": {
+        "order_id": "pilot-1631cbbd3a",
+        "kind": "new_product",
+        "client_name": "Acorn Ledger",
+        "request_text": "Billing rule changes for late-payment fees and credit notes",
+        "product_id": "delivery-harness-acorn"
+      },
+      "body_hash": null,
+      "created_at": 18000,
+      "edit": null,
+      "decided_by": "owner-dev",
+      "decided_at": 18180,
+      "note": null
+    },
+    {
+      "id": "apr-33",
+      "status": "approved",
+      "key": "apr:send:p-fernhill-tomas:T-return:reply:in-70",
+      "kind": "send_email",
+      "agent": "conversation",
+      "prospect_id": "p-fernhill-tomas",
+      "action": {
+        "type": "send_email",
+        "prospect_id": "p-fernhill-tomas",
+        "product_id": "delivery-harness",
+        "to": "tomas@fernhill.sandbox.local",
+        "template_id": "T-return",
+        "purpose": "return_welcome",
+        "claims": [],
+        "topics_asked": [
+          "security"
+        ],
+        "slots": {
+          "first_name": "Tomas",
+          "company": "Fernhill Studio",
+          "answer": "",
+          "price": true,
+          "question": "Does a vendor need to pass a security review before working with you?",
+          "commitment_line": ""
+        },
+        "topics": []
+      },
+      "preview": {
+        "subject": "Re: Verified delivery harness (Week 2) for Fernhill Studio?",
+        "body": "Hi Tomas,\n\nGood to hear from you again. \n\nThe price is $450 per accepted change; the pilot is 5 accepted changes for $1750 (Five accepted changes, paid on acceptance; stop at any time; a change you reject is not billed).\nDoes a vendor need to pass a security review before working with you?\n\nHarness Owner (sent by the owner's sales agent)"
+      },
+      "body_hash": "6b2fba38ae38",
+      "created_at": 27960,
+      "edit": null,
+      "decided_by": "owner-dev",
+      "decided_at": 28140,
+      "note": null
+    }
+  ]
+}

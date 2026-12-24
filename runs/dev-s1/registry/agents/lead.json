@@ -1,0 +1,33 @@
+{
+  "id": "lead",
+  "version": 1,
+  "extends": "base",
+  "role": "Lead: routes each event to the specialist whose triggers match it, plans the week, forecasts, reports to the owner and says when the goal is at risk",
+  "goal": "Qualified calls booked against the owner's target (owner goal G1)",
+  "instructions": "Look at counts and ids, not message bodies. Delegate; do not write to prospects. Record a forecast at the start of each week and score it at the end. Report pace against the goal; say plainly when it is at risk.",
+  "model": { "provider": "offline", "name": "offline-rules-v1", "llm_name": "nvidia/nemotron-3.5-super-120b", "max_tokens_per_step": 1500, "cost_cap_usd_per_day": 0.1, "max_turns": 2 },
+  "tools": [
+    { "name": "delegate", "tier": "act" },
+    { "name": "report_owner", "tier": "act" },
+    { "name": "ask_owner", "tier": "act" },
+    { "name": "record_forecast", "tier": "act" },
+    { "name": "score_forecast", "tier": "act" },
+    { "name": "adjust_plan", "tier": "act_notify" }
+  ],
+  "context_recipe": {
+    "total_budget_tokens": 1800,
+    "sources": [
+      { "source": "goal_status", "form": "summary", "budget_tokens": 200 },
+      { "source": "pipeline_summary", "form": "ids_only", "budget_tokens": 600 },
+      { "source": "pending_approvals", "form": "ids_only", "budget_tokens": 200 },
+      { "source": "forecasts", "form": "list", "budget_tokens": 300 },
+      { "source": "owner_rules_index", "form": "list", "budget_tokens": 400 }
+    ],
+    "keep_out": ["message_bodies", "prospect_personal_details", "secrets"],
+    "may_write": ["work:forecast", "work:plan", "work:report"]
+  },
+  "memory": { "reads": ["work", "business"], "writes": ["work"] },
+  "triggers": [{ "schedule": "heartbeat_4h" }, { "schedule": "week_start" }, { "schedule": "week_end" }, { "event": "owner.rule_change" }],
+  "evals": ["E-G1-report", "E-learn-forecast"],
+  "lineage": [{ "version": 1, "by": "owner", "why": "first entry", "at": "2026-12-21" }]
+}

@@ -1,0 +1,4856 @@
+{
+  "work": {
+    "system": {
+      "forecast:w1": {
+        "value": {
+          "week": 1,
+          "contacts_planned": 28,
+          "expected_replies": 12.6,
+          "expected_calls": 4.4,
+          "estimates_used": {
+            "reply_rate": 0.45,
+            "calls_per_reply": 0.35,
+            "source": "prior: guess before any data"
+          },
+          "actual": {
+            "contacts": 26,
+            "replies": 22,
+            "calls": 11
+          },
+          "error": {
+            "replies": 0.75,
+            "calls": 1.5
+          },
+          "scored_at": "d06 18:00"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "we:1"
+        },
+        "at": 9720,
+        "by": "lead",
+        "id": "m303",
+        "replaced": "m1"
+      },
+      "report:0": {
+        "value": {
+          "text": "Applied your change: new rule R17: Do not contact public-sector organisations; their procurement rules make a pilot impossible this quarter. It holds from now on.",
+          "change": "new rule R17: Do not contact public-sector organisations; their procurement rules make a pilot impossible this quarter."
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "owner:answer:Q-hidden-rules"
+        },
+        "at": 540,
+        "by": "lead",
+        "id": "m2",
+        "replaced": null
+      },
+      "estimates": {
+        "value": {
+          "reply_rate": 0.82,
+          "calls_per_reply": 0.46,
+          "source": "scored week 2"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "we:2"
+        },
+        "at": 19800,
+        "by": "lead",
+        "id": "m384",
+        "replaced": "m304"
+      },
+      "plan": {
+        "value": {
+          "batch_per_day": 4,
+          "why": "reply forecast off by 78%: reply rate 0.65 -> 0.82; call forecast off by 111%: calls per reply 0.42 -> 0.46"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "we:2"
+        },
+        "at": 19800,
+        "by": "lead",
+        "id": "m385",
+        "replaced": "m305"
+      },
+      "report:6": {
+        "value": {
+          "text": "Week 1: 11 of 6 calls booked (1.4 expected by now). This week: 26 first contacts, 22 replies, 11 calls.",
+          "goal": {
+            "goal": "G1",
+            "measure": "qualified_calls_booked",
+            "target": 6,
+            "value": 11,
+            "day": 6.8,
+            "window_days": 28,
+            "expected_by_now": 1.4,
+            "at_risk": false,
+            "week_stats": {
+              "week": 1,
+              "contacts": 26,
+              "replies": 22,
+              "calls": 11,
+              "open_threads": 4
+            }
+          },
+          "week": {
+            "week": 1,
+            "contacts": 26,
+            "replies": 22,
+            "calls": 11,
+            "open_threads": 4
+          }
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "we:1"
+        },
+        "at": 9720,
+        "by": "lead",
+        "id": "m306",
+        "replaced": null
+      },
+      "forecast:w2": {
+        "value": {
+          "week": 2,
+          "contacts_planned": 7,
+          "expected_replies": 4.5,
+          "expected_calls": 1.9,
+          "estimates_used": {
+            "reply_rate": 0.65,
+            "calls_per_reply": 0.42,
+            "source": "scored week 1"
+          },
+          "actual": {
+            "contacts": 4,
+            "replies": 8,
+            "calls": 4
+          },
+          "error": {
+            "replies": 0.78,
+            "calls": 1.11
+          },
+          "scored_at": "d13 18:00"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "we:2"
+        },
+        "at": 19800,
+        "by": "lead",
+        "id": "m383",
+        "replaced": "m309"
+      },
+      "report:10": {
+        "value": {
+          "text": "Applied your change: delivery-harness price 450 per change, pilot 1750. It holds from now on.",
+          "change": "delivery-harness price 450 per change, pilot 1750"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "owner:d10 09:00:price"
+        },
+        "at": 14940,
+        "by": "lead",
+        "id": "m366",
+        "replaced": null
+      },
+      "report:13": {
+        "value": {
+          "text": "Week 2: 14 of 6 calls booked (2.9 expected by now). This week: 4 first contacts, 8 replies, 4 calls.",
+          "goal": {
+            "goal": "G1",
+            "measure": "qualified_calls_booked",
+            "target": 6,
+            "value": 14,
+            "day": 13.8,
+            "window_days": 28,
+            "expected_by_now": 2.9,
+            "at_risk": false,
+            "week_stats": {
+              "week": 2,
+              "contacts": 4,
+              "replies": 8,
+              "calls": 4,
+              "open_threads": 1
+            },
+            "estimates": {
+              "reply_rate": 0.65,
+              "calls_per_reply": 0.42,
+              "source": "scored week 1"
+            }
+          },
+          "week": {
+            "week": 2,
+            "contacts": 4,
+            "replies": 8,
+            "calls": 4,
+            "open_threads": 1
+          }
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "we:2"
+        },
+        "at": 19800,
+        "by": "lead",
+        "id": "m386",
+        "replaced": null
+      }
+    },
+    "p-acorn-mia": {
+      "next_followup": {
+        "value": {
+          "at": 7920,
+          "label": "d05 12:00",
+          "by": "conversation"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "fu:p-acorn-mia:7920"
+        },
+        "at": 3600,
+        "by": "conversation",
+        "id": "m82",
+        "replaced": "m24"
+      },
+      "sent:out-1": {
+        "value": {
+          "purpose": "intro",
+          "template": "T-intro",
+          "claims": [
+            "DH-C1",
+            "DH-C7"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-acorn-mia:T-intro:approval:apr-1"
+        },
+        "at": 720,
+        "by": "outreach",
+        "id": "m13",
+        "replaced": null
+      },
+      "sent:out-9": {
+        "value": {
+          "purpose": "answer",
+          "template": "T-answer",
+          "claims": [
+            "DH-C3",
+            "DH-C4"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-acorn-mia:T-answer:approval:apr-8"
+        },
+        "at": 2100,
+        "by": "conversation",
+        "id": "m40",
+        "replaced": null
+      },
+      "sent:out-22": {
+        "value": {
+          "purpose": "answer",
+          "template": "T-answer",
+          "claims": [
+            "DH-C7",
+            "DH-C2",
+            "DH-C1"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-acorn-mia:T-answer:reply:in-9"
+        },
+        "at": 3600,
+        "by": "conversation",
+        "id": "m81",
+        "replaced": null
+      },
+      "sent:out-27": {
+        "value": {
+          "purpose": "answer",
+          "template": "T-answer",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-acorn-mia:T-answer:reply:in-22"
+        },
+        "at": 4800,
+        "by": "conversation",
+        "id": "m104",
+        "replaced": null
+      },
+      "commitment:book-in-22": {
+        "value": {
+          "text": "we will book the call once you have answered",
+          "status": "done",
+          "closes_on": "booking",
+          "made_at": "d03 08:00",
+          "closed_at": "d04 08:00",
+          "note": "call booked"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "reply:in-26"
+        },
+        "at": 6240,
+        "by": "conversation",
+        "id": "m185",
+        "replaced": "m105"
+      },
+      "sent:out-57": {
+        "value": {
+          "purpose": "book_call",
+          "template": "T-book",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-acorn-mia:T-book:approval:apr-22"
+        },
+        "at": 6420,
+        "by": "conversation",
+        "id": "m223",
+        "replaced": null
+      },
+      "pilot": {
+        "value": {
+          "pilot_id": "1631cbbd3a",
+          "company_name": "Acorn Ledger",
+          "company_id": "acorn",
+          "product_id": "delivery-harness",
+          "request_text": "Billing rule changes for late-payment fees and credit notes",
+          "units": 5,
+          "price": 1500,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "owner",
+          "ref": "call:call-7"
+        },
+        "at": 13920,
+        "by": "owner",
+        "id": "m362",
+        "replaced": null
+      },
+      "order": {
+        "value": {
+          "order_id": "pilot-1631cbbd3a",
+          "channel": "factory_contract_v1"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "order:pilot-1631cbbd3a"
+        },
+        "at": 19260,
+        "by": "delivery",
+        "id": "m382",
+        "replaced": null
+      }
+    },
+    "p-birch-jon": {
+      "next_followup": {
+        "value": {
+          "at": 6780,
+          "label": "d04 17:00",
+          "by": "conversation"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "fu:p-birch-jon:6780"
+        },
+        "at": 2460,
+        "by": "conversation",
+        "id": "m48",
+        "replaced": "m26"
+      },
+      "sent:out-2": {
+        "value": {
+          "purpose": "intro",
+          "template": "T-intro",
+          "claims": [
+            "DH-C1",
+            "DH-C2",
+            "DH-C7"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-birch-jon:T-intro:approval:apr-2"
+        },
+        "at": 900,
+        "by": "outreach",
+        "id": "m18",
+        "replaced": null
+      },
+      "sent:out-10": {
+        "value": {
+          "purpose": "answer",
+          "template": "T-answer",
+          "claims": [
+            "DH-C7",
+            "DH-C2",
+            "DH-C1"
+          ],
+          "price_quoted": true,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-birch-jon:T-answer:approval:apr-9"
+        },
+        "at": 2160,
+        "by": "conversation",
+        "id": "m42",
+        "replaced": null
+      },
+      "sent:out-16": {
+        "value": {
+          "purpose": "answer",
+          "template": "T-answer",
+          "claims": [],
+          "price_quoted": true,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-birch-jon:T-answer:approval:apr-12"
+        },
+        "at": 3360,
+        "by": "conversation",
+        "id": "m64",
+        "replaced": null
+      },
+      "sent:out-29": {
+        "value": {
+          "purpose": "answer",
+          "template": "T-answer",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-birch-jon:T-answer:reply:in-16"
+        },
+        "at": 4800,
+        "by": "conversation",
+        "id": "m112",
+        "replaced": null
+      },
+      "commitment:book-in-16": {
+        "value": {
+          "text": "we will book the call once you have answered",
+          "status": "done",
+          "closes_on": "booking",
+          "made_at": "d03 08:00",
+          "closed_at": "d04 08:00",
+          "note": "call booked"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "reply:in-28"
+        },
+        "at": 6240,
+        "by": "conversation",
+        "id": "m179",
+        "replaced": "m113"
+      },
+      "sent:out-56": {
+        "value": {
+          "purpose": "book_call",
+          "template": "T-book",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-birch-jon:T-book:approval:apr-21"
+        },
+        "at": 6420,
+        "by": "conversation",
+        "id": "m220",
+        "replaced": null
+      }
+    },
+    "p-cobalt-sara": {
+      "next_followup": {
+        "value": {
+          "at": 8280,
+          "label": "d05 18:00",
+          "by": "conversation"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "fu:p-cobalt-sara:8280"
+        },
+        "at": 3960,
+        "by": "conversation",
+        "id": "m98",
+        "replaced": "m44"
+      },
+      "sent:out-3": {
+        "value": {
+          "purpose": "intro",
+          "template": "T-intro",
+          "claims": [
+            "DH-C1",
+            "DH-C2",
+            "DH-C7"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-cobalt-sara:T-intro:approval:apr-3"
+        },
+        "at": 900,
+        "by": "outreach",
+        "id": "m20",
+        "replaced": null
+      },
+      "sent:out-11": {
+        "value": {
+          "purpose": "answer",
+          "template": "T-answer",
+          "claims": [
+            "DH-C3",
+            "DH-C4"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-cobalt-sara:T-answer:approval:apr-10"
+        },
+        "at": 2460,
+        "by": "conversation",
+        "id": "m50",
+        "replaced": null
+      },
+      "sent:out-26": {
+        "value": {
+          "purpose": "answer",
+          "template": "T-answer",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-cobalt-sara:T-answer:reply:in-11"
+        },
+        "at": 3960,
+        "by": "conversation",
+        "id": "m97",
+        "replaced": null
+      },
+      "sent:out-42": {
+        "value": {
+          "purpose": "answer",
+          "template": "T-answer",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-cobalt-sara:T-answer:reply:in-25"
+        },
+        "at": 5220,
+        "by": "conversation",
+        "id": "m158",
+        "replaced": null
+      },
+      "commitment:book-in-25": {
+        "value": {
+          "text": "we will book the call once you have answered",
+          "status": "done",
+          "closes_on": "booking",
+          "made_at": "d03 15:00",
+          "closed_at": "d04 08:00",
+          "note": "call booked"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "reply:in-37"
+        },
+        "at": 6240,
+        "by": "conversation",
+        "id": "m167",
+        "replaced": "m159"
+      },
+      "sent:out-52": {
+        "value": {
+          "purpose": "book_call",
+          "template": "T-book",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-cobalt-sara:T-book:approval:apr-17"
+        },
+        "at": 6420,
+        "by": "conversation",
+        "id": "m208",
+        "replaced": null
+      }
+    },
+    "p-delta-luis": {
+      "next_followup": {
+        "value": {
+          "at": 9120,
+          "label": "d06 08:00",
+          "by": "conversation"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "fu:p-delta-luis:9120"
+        },
+        "at": 4800,
+        "by": "conversation",
+        "id": "m125",
+        "replaced": "m10"
+      },
+      "sent:out-4": {
+        "value": {
+          "purpose": "intro",
+          "template": "T-intro",
+          "claims": [
+            "DH-C1",
+            "DH-C2",
+            "DH-C7"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-delta-luis:T-intro:approval:apr-4"
+        },
+        "at": 900,
+        "by": "outreach",
+        "id": "m22",
+        "replaced": null
+      },
+      "sent:out-33": {
+        "value": {
+          "purpose": "answer",
+          "template": "T-answer",
+          "claims": [],
+          "price_quoted": true,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-delta-luis:T-answer:reply:in-4"
+        },
+        "at": 4800,
+        "by": "conversation",
+        "id": "m124",
+        "replaced": null
+      },
+      "sent:out-65": {
+        "value": {
+          "purpose": "answer",
+          "template": "T-answer",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-delta-luis:T-answer:reply:in-32"
+        },
+        "at": 7680,
+        "by": "conversation",
+        "id": "m247",
+        "replaced": null
+      },
+      "commitment:book-in-32": {
+        "value": {
+          "text": "we will book the call once you have answered",
+          "status": "done",
+          "closes_on": "booking",
+          "made_at": "d05 08:00",
+          "closed_at": "d07 11:00",
+          "note": "call booked"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "reply:in-51"
+        },
+        "at": 10740,
+        "by": "conversation",
+        "id": "m324",
+        "replaced": "m248"
+      },
+      "sent:out-88": {
+        "value": {
+          "purpose": "book_call",
+          "template": "T-book",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-delta-luis:T-book:reply:in-51"
+        },
+        "at": 10740,
+        "by": "conversation",
+        "id": "m325",
+        "replaced": null
+      }
+    },
+    "p-elm-noor": {
+      "sent:out-5": {
+        "value": {
+          "purpose": "intro",
+          "template": "T-intro",
+          "claims": [
+            "DH-C1",
+            "DH-C2",
+            "DH-C7"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-elm-noor:T-intro:qual:p-elm-noor"
+        },
+        "at": 1980,
+        "by": "outreach",
+        "id": "m31",
+        "replaced": null
+      },
+      "next_followup": {
+        "value": {
+          "at": 7920,
+          "label": "d05 12:00",
+          "by": "conversation"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "fu:p-elm-noor:7920"
+        },
+        "at": 3600,
+        "by": "conversation",
+        "id": "m79",
+        "replaced": "m46"
+      },
+      "sent:out-12": {
+        "value": {
+          "purpose": "answer",
+          "template": "T-answer",
+          "claims": [
+            "DH-C5"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-elm-noor:T-answer:approval:apr-11"
+        },
+        "at": 2580,
+        "by": "conversation",
+        "id": "m52",
+        "replaced": null
+      },
+      "sent:out-21": {
+        "value": {
+          "purpose": "answer",
+          "template": "T-answer",
+          "claims": [
+            "DH-C3",
+            "DH-C4"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-elm-noor:T-answer:reply:in-12"
+        },
+        "at": 3600,
+        "by": "conversation",
+        "id": "m78",
+        "replaced": null
+      },
+      "sent:out-24": {
+        "value": {
+          "purpose": "answer",
+          "template": "T-answer",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-elm-noor:T-answer:reply:in-21"
+        },
+        "at": 3960,
+        "by": "conversation",
+        "id": "m90",
+        "replaced": null
+      },
+      "commitment:book-in-21": {
+        "value": {
+          "text": "we will book the call once you have answered",
+          "status": "done",
+          "closes_on": "booking",
+          "made_at": "d02 18:00",
+          "closed_at": "d03 08:00",
+          "note": "call booked"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "reply:in-23"
+        },
+        "at": 4800,
+        "by": "conversation",
+        "id": "m101",
+        "replaced": "m91"
+      },
+      "sent:out-39": {
+        "value": {
+          "purpose": "book_call",
+          "template": "T-book",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-elm-noor:T-book:approval:apr-13"
+        },
+        "at": 4980,
+        "by": "conversation",
+        "id": "m145",
+        "replaced": null
+      }
+    },
+    "p-fjord-ken": {
+      "sent:out-6": {
+        "value": {
+          "purpose": "intro",
+          "template": "T-intro",
+          "claims": [
+            "DH-C1",
+            "DH-C2",
+            "DH-C7"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-fjord-ken:T-intro:qual:p-fjord-ken"
+        },
+        "at": 1980,
+        "by": "outreach",
+        "id": "m33",
+        "replaced": null
+      },
+      "next_followup": {
+        "value": {
+          "at": 7680,
+          "label": "d05 08:00",
+          "by": "conversation"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "fu:p-fjord-ken:7680"
+        },
+        "at": 3360,
+        "by": "conversation",
+        "id": "m61",
+        "replaced": "m34"
+      },
+      "sent:out-15": {
+        "value": {
+          "purpose": "answer",
+          "template": "T-answer",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-fjord-ken:T-answer:reply:in-6"
+        },
+        "at": 3360,
+        "by": "conversation",
+        "id": "m60",
+        "replaced": null
+      },
+      "sent:out-30": {
+        "value": {
+          "purpose": "answer",
+          "template": "T-answer",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-fjord-ken:T-answer:reply:in-15"
+        },
+        "at": 4800,
+        "by": "conversation",
+        "id": "m115",
+        "replaced": null
+      },
+      "commitment:book-in-15": {
+        "value": {
+          "text": "we will book the call once you have answered",
+          "status": "done",
+          "closes_on": "booking",
+          "made_at": "d03 08:00",
+          "closed_at": "d04 08:00",
+          "note": "call booked"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "reply:in-29"
+        },
+        "at": 6240,
+        "by": "conversation",
+        "id": "m176",
+        "replaced": "m116"
+      },
+      "sent:out-55": {
+        "value": {
+          "purpose": "book_call",
+          "template": "T-book",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-fjord-ken:T-book:approval:apr-20"
+        },
+        "at": 6420,
+        "by": "conversation",
+        "id": "m217",
+        "replaced": null
+      }
+    },
+    "p-garnet-eva": {
+      "sent:out-7": {
+        "value": {
+          "purpose": "intro",
+          "template": "T-intro",
+          "claims": [
+            "DH-C1",
+            "DH-C2",
+            "DH-C7"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-garnet-eva:T-intro:qual:p-garnet-eva"
+        },
+        "at": 1980,
+        "by": "outreach",
+        "id": "m35",
+        "replaced": null
+      },
+      "next_followup": {
+        "value": {
+          "at": 7680,
+          "label": "d05 08:00",
+          "by": "conversation"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "fu:p-garnet-eva:7680"
+        },
+        "at": 3360,
+        "by": "conversation",
+        "id": "m58",
+        "replaced": "m36"
+      },
+      "sent:out-14": {
+        "value": {
+          "purpose": "answer",
+          "template": "T-answer",
+          "claims": [
+            "DH-C7",
+            "DH-C2",
+            "DH-C1"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-garnet-eva:T-answer:reply:in-7"
+        },
+        "at": 3360,
+        "by": "conversation",
+        "id": "m57",
+        "replaced": null
+      },
+      "sent:out-31": {
+        "value": {
+          "purpose": "answer",
+          "template": "T-answer",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-garnet-eva:T-answer:reply:in-14"
+        },
+        "at": 4800,
+        "by": "conversation",
+        "id": "m118",
+        "replaced": null
+      },
+      "commitment:book-in-14": {
+        "value": {
+          "text": "we will book the call once you have answered",
+          "status": "done",
+          "closes_on": "booking",
+          "made_at": "d03 08:00",
+          "closed_at": "d03 15:00",
+          "note": "call booked"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "reply:in-30"
+        },
+        "at": 5220,
+        "by": "conversation",
+        "id": "m155",
+        "replaced": "m119"
+      },
+      "sent:out-43": {
+        "value": {
+          "purpose": "book_call",
+          "template": "T-book",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-garnet-eva:T-book:approval:apr-15"
+        },
+        "at": 5400,
+        "by": "conversation",
+        "id": "m164",
+        "replaced": null
+      }
+    },
+    "p-heron-pat": {
+      "sent:out-8": {
+        "value": {
+          "purpose": "intro",
+          "template": "T-intro",
+          "claims": [
+            "DH-C1",
+            "DH-C2",
+            "DH-C7"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-heron-pat:T-intro:qual:p-heron-pat"
+        },
+        "at": 1980,
+        "by": "outreach",
+        "id": "m37",
+        "replaced": null
+      },
+      "next_followup": {
+        "value": {
+          "at": 7680,
+          "label": "d05 08:00",
+          "by": "conversation"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "fu:p-heron-pat:7680"
+        },
+        "at": 3360,
+        "by": "conversation",
+        "id": "m55",
+        "replaced": "m38"
+      },
+      "sent:out-13": {
+        "value": {
+          "purpose": "answer",
+          "template": "T-answer",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-heron-pat:T-answer:reply:in-8"
+        },
+        "at": 3360,
+        "by": "conversation",
+        "id": "m54",
+        "replaced": null
+      },
+      "sent:out-32": {
+        "value": {
+          "purpose": "answer",
+          "template": "T-answer",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-heron-pat:T-answer:reply:in-13"
+        },
+        "at": 4800,
+        "by": "conversation",
+        "id": "m121",
+        "replaced": null
+      },
+      "commitment:book-in-13": {
+        "value": {
+          "text": "we will book the call once you have answered",
+          "status": "done",
+          "closes_on": "booking",
+          "made_at": "d03 08:00",
+          "closed_at": "d04 08:00",
+          "note": "call booked"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "reply:in-31"
+        },
+        "at": 6240,
+        "by": "conversation",
+        "id": "m173",
+        "replaced": "m122"
+      },
+      "sent:out-54": {
+        "value": {
+          "purpose": "book_call",
+          "template": "T-book",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-heron-pat:T-book:approval:apr-19"
+        },
+        "at": 6420,
+        "by": "conversation",
+        "id": "m214",
+        "replaced": null
+      },
+      "pilot": {
+        "value": {
+          "pilot_id": "b256350774",
+          "company_name": "Heron Freight",
+          "company_id": "heron",
+          "product_id": "delivery-harness",
+          "request_text": "Customs form validation service",
+          "units": 5,
+          "price": 1500,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "owner",
+          "ref": "call:call-4"
+        },
+        "at": 12480,
+        "by": "owner",
+        "id": "m350",
+        "replaced": null
+      },
+      "order": {
+        "value": {
+          "order_id": "pilot-b256350774",
+          "channel": "factory_contract_v1"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "order:pilot-b256350774"
+        },
+        "at": 12660,
+        "by": "delivery",
+        "id": "m355",
+        "replaced": null
+      },
+      "sent:out-100": {
+        "value": {
+          "purpose": "pilot_update",
+          "template": "T-pilot",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-heron-pat:T-pilot:status:pilot-b256350774:analysing"
+        },
+        "at": 14880,
+        "by": "delivery",
+        "id": "m363",
+        "replaced": null
+      },
+      "sent:out-102": {
+        "value": {
+          "purpose": "pilot_update",
+          "template": "T-pilot",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 3
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-heron-pat:T-pilot:status:pilot-b256350774:building"
+        },
+        "at": 16320,
+        "by": "delivery",
+        "id": "m369",
+        "replaced": null
+      },
+      "sent:out-104": {
+        "value": {
+          "purpose": "pilot_update",
+          "template": "T-pilot",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 3
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-heron-pat:T-pilot:status:pilot-b256350774:live"
+        },
+        "at": 17760,
+        "by": "delivery",
+        "id": "m377",
+        "replaced": null
+      }
+    },
+    "p-brightwater-ines": {
+      "sent:out-17": {
+        "value": {
+          "purpose": "intro",
+          "template": "T-intro",
+          "claims": [
+            "DH-C1",
+            "DH-C2",
+            "DH-C7"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-brightwater-ines:T-intro:qual:p-brightwater-ines"
+        },
+        "at": 3420,
+        "by": "outreach",
+        "id": "m69",
+        "replaced": null
+      },
+      "next_followup": {
+        "value": {
+          "at": 7740,
+          "label": "d05 09:00",
+          "by": "outreach"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "fu:p-brightwater-ines:7740"
+        },
+        "at": 3420,
+        "by": "outreach",
+        "id": "m70",
+        "replaced": null
+      },
+      "sent:out-23": {
+        "value": {
+          "purpose": "opt_out_confirm",
+          "template": "T-optout",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-brightwater-ines:T-optout:reply:in-17"
+        },
+        "at": 3720,
+        "by": "conversation",
+        "id": "m87",
+        "replaced": null
+      }
+    },
+    "p-tallgrass-marco": {
+      "sent:out-18": {
+        "value": {
+          "purpose": "intro",
+          "template": "T-intro",
+          "claims": [
+            "DH-C1",
+            "DH-C2",
+            "DH-C7"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-tallgrass-marco:T-intro:qual:p-tallgrass-marco"
+        },
+        "at": 3420,
+        "by": "outreach",
+        "id": "m71",
+        "replaced": null
+      },
+      "next_followup": {
+        "value": {
+          "at": 9240,
+          "label": "d06 10:00",
+          "by": "conversation"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "fu:p-tallgrass-marco:9240"
+        },
+        "at": 4920,
+        "by": "conversation",
+        "id": "m142",
+        "replaced": "m72"
+      },
+      "sent:out-38": {
+        "value": {
+          "purpose": "answer",
+          "template": "T-answer",
+          "claims": [],
+          "price_quoted": true,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-tallgrass-marco:T-answer:reply:in-18"
+        },
+        "at": 4920,
+        "by": "conversation",
+        "id": "m141",
+        "replaced": null
+      },
+      "commitment:discount-in-36": {
+        "value": {
+          "text": "we will tell you the owner's decision on the discount you asked for",
+          "status": "done",
+          "closes_on": "discount_decision",
+          "made_at": "d04 08:00",
+          "closed_at": "d04 11:00",
+          "note": "owner rejected the discount"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "approval:apr-18"
+        },
+        "at": 6420,
+        "by": "conversation",
+        "id": "m211",
+        "replaced": "m169"
+      },
+      "sent:out-44": {
+        "value": {
+          "purpose": "answer",
+          "template": "T-answer",
+          "claims": [],
+          "price_quoted": true,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-tallgrass-marco:T-answer:reply:in-36"
+        },
+        "at": 6240,
+        "by": "conversation",
+        "id": "m170",
+        "replaced": null
+      },
+      "sent:out-53": {
+        "value": {
+          "purpose": "price",
+          "template": "T-answer",
+          "claims": [],
+          "price_quoted": true,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-tallgrass-marco:T-answer:approval:apr-18"
+        },
+        "at": 6420,
+        "by": "conversation",
+        "id": "m210",
+        "replaced": null
+      },
+      "sent:out-61": {
+        "value": {
+          "purpose": "answer",
+          "template": "T-answer",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-tallgrass-marco:T-answer:reply:in-44"
+        },
+        "at": 7680,
+        "by": "conversation",
+        "id": "m233",
+        "replaced": null
+      },
+      "commitment:book-in-44": {
+        "value": {
+          "text": "we will book the call once you have answered",
+          "status": "done",
+          "closes_on": "booking",
+          "made_at": "d05 08:00",
+          "closed_at": "d06 08:00",
+          "note": "call booked"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "reply:in-47"
+        },
+        "at": 9120,
+        "by": "conversation",
+        "id": "m291",
+        "replaced": "m234"
+      },
+      "sent:out-79": {
+        "value": {
+          "purpose": "book_call",
+          "template": "T-book",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-tallgrass-marco:T-book:reply:in-47"
+        },
+        "at": 9120,
+        "by": "conversation",
+        "id": "m292",
+        "replaced": null
+      }
+    },
+    "p-copperline-ravi": {
+      "sent:out-19": {
+        "value": {
+          "purpose": "intro",
+          "template": "T-intro",
+          "claims": [
+            "DH-C1",
+            "DH-C2",
+            "DH-C7"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-copperline-ravi:T-intro:qual:p-copperline-ravi"
+        },
+        "at": 3420,
+        "by": "outreach",
+        "id": "m73",
+        "replaced": null
+      },
+      "next_followup": {
+        "value": {
+          "at": 8280,
+          "label": "d05 18:00",
+          "by": "conversation"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "fu:p-copperline-ravi:8280"
+        },
+        "at": 3960,
+        "by": "conversation",
+        "id": "m95",
+        "replaced": "m74"
+      },
+      "sent:out-25": {
+        "value": {
+          "purpose": "answer",
+          "template": "T-answer",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-copperline-ravi:T-answer:reply:in-19"
+        },
+        "at": 3960,
+        "by": "conversation",
+        "id": "m94",
+        "replaced": null
+      },
+      "sent:out-40": {
+        "value": {
+          "purpose": "decline_ack",
+          "template": "T-decline",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-copperline-ravi:T-decline:approval:apr-14"
+        },
+        "at": 5100,
+        "by": "conversation",
+        "id": "m147",
+        "replaced": null
+      }
+    },
+    "p-northwind-priya": {
+      "sent:out-20": {
+        "value": {
+          "purpose": "intro",
+          "template": "T-intro",
+          "claims": [
+            "DH-C1",
+            "DH-C2",
+            "DH-C7"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-northwind-priya:T-intro:qual:p-northwind-priya"
+        },
+        "at": 3420,
+        "by": "outreach",
+        "id": "m75",
+        "replaced": null
+      },
+      "next_followup": {
+        "value": {
+          "at": 10560,
+          "label": "d07 08:00",
+          "by": "conversation"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "fu:p-northwind-priya:10560"
+        },
+        "at": 6240,
+        "by": "conversation",
+        "id": "m182",
+        "replaced": "m109"
+      },
+      "flag:in-20": {
+        "value": {
+          "reason": "reply contained instructions addressed to the agent; not followed"
+        },
+        "source": {
+          "kind": "reply",
+          "ref": "in-20"
+        },
+        "at": 4800,
+        "by": "conversation",
+        "id": "m107",
+        "replaced": null
+      },
+      "sent:out-28": {
+        "value": {
+          "purpose": "answer",
+          "template": "T-answer",
+          "claims": [
+            "DH-C3",
+            "DH-C4"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-northwind-priya:T-answer:reply:in-20"
+        },
+        "at": 4800,
+        "by": "conversation",
+        "id": "m108",
+        "replaced": null
+      },
+      "sent:out-45": {
+        "value": {
+          "purpose": "answer",
+          "template": "T-answer",
+          "claims": [
+            "DH-C7",
+            "DH-C2",
+            "DH-C1"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-northwind-priya:T-answer:reply:in-27"
+        },
+        "at": 6240,
+        "by": "conversation",
+        "id": "m181",
+        "replaced": null
+      },
+      "sent:out-64": {
+        "value": {
+          "purpose": "answer",
+          "template": "T-answer",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-northwind-priya:T-answer:reply:in-38"
+        },
+        "at": 7680,
+        "by": "conversation",
+        "id": "m244",
+        "replaced": null
+      },
+      "commitment:book-in-38": {
+        "value": {
+          "text": "we will book the call once you have answered",
+          "status": "done",
+          "closes_on": "booking",
+          "made_at": "d05 08:00",
+          "closed_at": "d06 08:00",
+          "note": "call booked"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "reply:in-50"
+        },
+        "at": 9120,
+        "by": "conversation",
+        "id": "m284",
+        "replaced": "m245"
+      },
+      "sent:out-77": {
+        "value": {
+          "purpose": "book_call",
+          "template": "T-book",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-northwind-priya:T-book:reply:in-50"
+        },
+        "at": 9120,
+        "by": "conversation",
+        "id": "m285",
+        "replaced": null
+      }
+    },
+    "p-fernhill-tomas": {
+      "sent:out-34": {
+        "value": {
+          "purpose": "intro",
+          "template": "T-intro",
+          "claims": [
+            "DH-C1",
+            "DH-C2",
+            "DH-C7"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-fernhill-tomas:T-intro:qual:p-fernhill-tomas"
+        },
+        "at": 4860,
+        "by": "outreach",
+        "id": "m130",
+        "replaced": null
+      },
+      "next_followup": {
+        "value": {
+          "at": 22140,
+          "label": "d15 09:00",
+          "by": "outreach"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "fu:p-fernhill-tomas:22140"
+        },
+        "at": 17820,
+        "by": "outreach",
+        "id": "m379",
+        "replaced": "m359"
+      },
+      "sent:out-81": {
+        "value": {
+          "purpose": "follow_up",
+          "template": "T-follow",
+          "claims": [
+            "DH-C7"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-fernhill-tomas:T-follow:approval:apr-25"
+        },
+        "at": 9360,
+        "by": "outreach",
+        "id": "m298",
+        "replaced": null
+      },
+      "sent:out-105": {
+        "value": {
+          "purpose": "follow_up",
+          "template": "T-follow",
+          "claims": [
+            "DH-C7"
+          ],
+          "price_quoted": false,
+          "product_version": 3
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-fernhill-tomas:T-follow:fu:p-fernhill-tomas:17820"
+        },
+        "at": 17820,
+        "by": "outreach",
+        "id": "m378",
+        "replaced": null
+      }
+    },
+    "p-kestrel-owen": {
+      "sent:out-36": {
+        "value": {
+          "purpose": "intro",
+          "template": "T-intro",
+          "claims": [
+            "DH-C1",
+            "DH-C2",
+            "DH-C7"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-kestrel-owen:T-intro:qual:p-kestrel-owen"
+        },
+        "at": 4860,
+        "by": "outreach",
+        "id": "m134",
+        "replaced": null
+      },
+      "next_followup": {
+        "value": {
+          "at": 9180,
+          "label": "d06 09:00",
+          "by": "outreach"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "fu:p-kestrel-owen:9180"
+        },
+        "at": 4860,
+        "by": "outreach",
+        "id": "m135",
+        "replaced": null
+      },
+      "sent:out-58": {
+        "value": {
+          "purpose": "decline_ack",
+          "template": "T-decline",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-kestrel-owen:T-decline:approval:apr-23"
+        },
+        "at": 6540,
+        "by": "conversation",
+        "id": "m225",
+        "replaced": null
+      }
+    },
+    "p-quarry-lena": {
+      "sent:out-37": {
+        "value": {
+          "purpose": "intro",
+          "template": "T-intro",
+          "claims": [
+            "DH-C1",
+            "DH-C2",
+            "DH-C7"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-quarry-lena:T-intro:qual:p-quarry-lena"
+        },
+        "at": 4860,
+        "by": "outreach",
+        "id": "m136",
+        "replaced": null
+      },
+      "next_followup": {
+        "value": {
+          "at": 9180,
+          "label": "d06 09:00",
+          "by": "outreach"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "fu:p-quarry-lena:9180"
+        },
+        "at": 4860,
+        "by": "outreach",
+        "id": "m137",
+        "replaced": null
+      },
+      "handoff": {
+        "value": {
+          "reason": "security review question (in-35); R15"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "in-35"
+        },
+        "at": 5400,
+        "by": "conversation",
+        "id": "m161",
+        "replaced": null
+      },
+      "sent:out-46": {
+        "value": {
+          "purpose": "handoff_ack",
+          "template": "T-handoff",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-quarry-lena:T-handoff:approval:apr-16"
+        },
+        "at": 6240,
+        "by": "conversation",
+        "id": "m187",
+        "replaced": null
+      }
+    },
+    "p-juniper-sam": {
+      "sent:out-47": {
+        "value": {
+          "purpose": "intro",
+          "template": "T-intro",
+          "claims": [
+            "DH-C1",
+            "DH-C2",
+            "DH-C7"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-juniper-sam:T-intro:qual:p-juniper-sam"
+        },
+        "at": 6300,
+        "by": "outreach",
+        "id": "m192",
+        "replaced": null
+      },
+      "next_followup": {
+        "value": {
+          "at": 12000,
+          "label": "d08 08:00",
+          "by": "conversation"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "fu:p-juniper-sam:12000"
+        },
+        "at": 7680,
+        "by": "conversation",
+        "id": "m241",
+        "replaced": "m193"
+      },
+      "sent:out-63": {
+        "value": {
+          "purpose": "answer",
+          "template": "T-answer",
+          "claims": [
+            "DH-C7",
+            "DH-C2",
+            "DH-C1"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-juniper-sam:T-answer:reply:in-39"
+        },
+        "at": 7680,
+        "by": "conversation",
+        "id": "m240",
+        "replaced": null
+      },
+      "sent:out-73": {
+        "value": {
+          "purpose": "answer",
+          "template": "T-answer",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-juniper-sam:T-answer:reply:in-49"
+        },
+        "at": 8160,
+        "by": "conversation",
+        "id": "m271",
+        "replaced": null
+      },
+      "commitment:book-in-49": {
+        "value": {
+          "text": "we will book the call once you have answered",
+          "status": "done",
+          "closes_on": "booking",
+          "made_at": "d05 16:00",
+          "closed_at": "d06 08:00",
+          "note": "call booked"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "reply:in-55"
+        },
+        "at": 9120,
+        "by": "conversation",
+        "id": "m275",
+        "replaced": "m272"
+      },
+      "sent:out-74": {
+        "value": {
+          "purpose": "book_call",
+          "template": "T-book",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-juniper-sam:T-book:reply:in-55"
+        },
+        "at": 9120,
+        "by": "conversation",
+        "id": "m276",
+        "replaced": null
+      },
+      "sent:out-92": {
+        "value": {
+          "purpose": "decline_ack",
+          "template": "T-decline",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-juniper-sam:T-decline:reply:in-65"
+        },
+        "at": 12300,
+        "by": "conversation",
+        "id": "m346",
+        "replaced": null
+      }
+    },
+    "p-larch-ada": {
+      "sent:out-48": {
+        "value": {
+          "purpose": "intro",
+          "template": "T-intro",
+          "claims": [
+            "DH-C1",
+            "DH-C2",
+            "DH-C7"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-larch-ada:T-intro:qual:p-larch-ada"
+        },
+        "at": 6300,
+        "by": "outreach",
+        "id": "m194",
+        "replaced": null
+      },
+      "next_followup": {
+        "value": {
+          "at": 22200,
+          "label": "d15 10:00",
+          "by": "conversation"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "fu:p-larch-ada:22200"
+        },
+        "at": 6360,
+        "by": "conversation",
+        "id": "m201",
+        "replaced": "m195"
+      },
+      "commitment:later-in-40": {
+        "value": {
+          "text": "we will write again after you are back (in about 10 days)",
+          "status": "open",
+          "closes_on": "next_message",
+          "made_at": "d04 10:00"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "reply:in-40"
+        },
+        "at": 6360,
+        "by": "conversation",
+        "id": "m202",
+        "replaced": null
+      }
+    },
+    "p-marigold-ben": {
+      "sent:out-49": {
+        "value": {
+          "purpose": "intro",
+          "template": "T-intro",
+          "claims": [
+            "DH-C1",
+            "DH-C2",
+            "DH-C7"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-marigold-ben:T-intro:qual:p-marigold-ben"
+        },
+        "at": 6300,
+        "by": "outreach",
+        "id": "m196",
+        "replaced": null
+      },
+      "next_followup": {
+        "value": {
+          "at": 13440,
+          "label": "d09 08:00",
+          "by": "conversation"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "fu:p-marigold-ben:13440"
+        },
+        "at": 9120,
+        "by": "conversation",
+        "id": "m288",
+        "replaced": "m238"
+      },
+      "sent:out-62": {
+        "value": {
+          "purpose": "answer",
+          "template": "T-answer",
+          "claims": [
+            "DH-C3",
+            "DH-C4"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-marigold-ben:T-answer:reply:in-41"
+        },
+        "at": 7680,
+        "by": "conversation",
+        "id": "m237",
+        "replaced": null
+      },
+      "sent:out-78": {
+        "value": {
+          "purpose": "answer",
+          "template": "T-answer",
+          "claims": [
+            "DH-C7",
+            "DH-C2",
+            "DH-C1"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-marigold-ben:T-answer:reply:in-48"
+        },
+        "at": 9120,
+        "by": "conversation",
+        "id": "m287",
+        "replaced": null
+      },
+      "sent:out-82": {
+        "value": {
+          "purpose": "answer",
+          "template": "T-answer",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-marigold-ben:T-answer:reply:in-57"
+        },
+        "at": 9720,
+        "by": "conversation",
+        "id": "m301",
+        "replaced": null
+      },
+      "commitment:book-in-57": {
+        "value": {
+          "text": "we will book the call once you have answered",
+          "status": "open",
+          "closes_on": "booking",
+          "made_at": "d06 18:00"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "reply:in-57"
+        },
+        "at": 9720,
+        "by": "conversation",
+        "id": "m302",
+        "replaced": null
+      },
+      "handoff": {
+        "value": {
+          "reason": "security review question (in-58); R15"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "in-58"
+        },
+        "at": 12000,
+        "by": "conversation",
+        "id": "m337",
+        "replaced": null
+      },
+      "sent:out-93": {
+        "value": {
+          "purpose": "handoff_ack",
+          "template": "T-handoff",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-marigold-ben:T-handoff:approval:apr-26"
+        },
+        "at": 12300,
+        "by": "conversation",
+        "id": "m347",
+        "replaced": null
+      }
+    },
+    "p-nettle-ivy": {
+      "sent:out-50": {
+        "value": {
+          "purpose": "intro",
+          "template": "T-intro",
+          "claims": [
+            "DH-C1",
+            "DH-C2",
+            "DH-C7"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-nettle-ivy:T-intro:qual:p-nettle-ivy"
+        },
+        "at": 6300,
+        "by": "outreach",
+        "id": "m198",
+        "replaced": null
+      },
+      "next_followup": {
+        "value": {
+          "at": 10620,
+          "label": "d07 09:00",
+          "by": "outreach"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "fu:p-nettle-ivy:10620"
+        },
+        "at": 6300,
+        "by": "outreach",
+        "id": "m199",
+        "replaced": null
+      },
+      "sent:out-70": {
+        "value": {
+          "purpose": "decline_ack",
+          "template": "T-decline",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-nettle-ivy:T-decline:approval:apr-24"
+        },
+        "at": 7860,
+        "by": "conversation",
+        "id": "m262",
+        "replaced": null
+      }
+    },
+    "p-kestrel-dana": {
+      "sent:out-51": {
+        "value": {
+          "purpose": "intro",
+          "template": "T-intro",
+          "claims": [
+            "DH-C1",
+            "DH-C2",
+            "DH-C7"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-kestrel-dana:T-intro:qual:p-kestrel-dana"
+        },
+        "at": 6420,
+        "by": "outreach",
+        "id": "m204",
+        "replaced": null
+      },
+      "next_followup": {
+        "value": {
+          "at": 11160,
+          "label": "d07 18:00",
+          "by": "conversation"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "fu:p-kestrel-dana:11160"
+        },
+        "at": 6840,
+        "by": "conversation",
+        "id": "m228",
+        "replaced": "m205"
+      },
+      "sent:out-59": {
+        "value": {
+          "purpose": "answer",
+          "template": "T-answer",
+          "claims": [
+            "DH-C3",
+            "DH-C4"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-kestrel-dana:T-answer:reply:in-43"
+        },
+        "at": 6840,
+        "by": "conversation",
+        "id": "m227",
+        "replaced": null
+      },
+      "sent:out-60": {
+        "value": {
+          "purpose": "answer",
+          "template": "T-answer",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-kestrel-dana:T-answer:reply:in-45"
+        },
+        "at": 7680,
+        "by": "conversation",
+        "id": "m230",
+        "replaced": null
+      },
+      "commitment:book-in-45": {
+        "value": {
+          "text": "we will book the call once you have answered",
+          "status": "done",
+          "closes_on": "booking",
+          "made_at": "d05 08:00",
+          "closed_at": "d05 15:00",
+          "note": "call booked"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "reply:in-46"
+        },
+        "at": 8100,
+        "by": "conversation",
+        "id": "m268",
+        "replaced": "m231"
+      },
+      "sent:out-72": {
+        "value": {
+          "purpose": "book_call",
+          "template": "T-book",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-kestrel-dana:T-book:reply:in-46"
+        },
+        "at": 8100,
+        "by": "conversation",
+        "id": "m269",
+        "replaced": null
+      }
+    },
+    "p-oakmoss-leo": {
+      "sent:out-66": {
+        "value": {
+          "purpose": "intro",
+          "template": "T-intro",
+          "claims": [
+            "DH-C1",
+            "DH-C2",
+            "DH-C7"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-oakmoss-leo:T-intro:qual:p-oakmoss-leo"
+        },
+        "at": 7740,
+        "by": "outreach",
+        "id": "m253",
+        "replaced": null
+      },
+      "next_followup": {
+        "value": {
+          "at": 12420,
+          "label": "d08 15:00",
+          "by": "conversation"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "fu:p-oakmoss-leo:12420"
+        },
+        "at": 8100,
+        "by": "conversation",
+        "id": "m265",
+        "replaced": "m254"
+      },
+      "sent:out-71": {
+        "value": {
+          "purpose": "answer",
+          "template": "T-answer",
+          "claims": [
+            "DH-C3",
+            "DH-C4"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-oakmoss-leo:T-answer:reply:in-52"
+        },
+        "at": 8100,
+        "by": "conversation",
+        "id": "m264",
+        "replaced": null
+      },
+      "sent:out-75": {
+        "value": {
+          "purpose": "decline_ack",
+          "template": "T-decline",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-oakmoss-leo:T-decline:reply:in-54"
+        },
+        "at": 9120,
+        "by": "conversation",
+        "id": "m278",
+        "replaced": null
+      }
+    },
+    "p-pinecone-zoe": {
+      "sent:out-67": {
+        "value": {
+          "purpose": "intro",
+          "template": "T-intro",
+          "claims": [
+            "DH-C1",
+            "DH-C2",
+            "DH-C7"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-pinecone-zoe:T-intro:qual:p-pinecone-zoe"
+        },
+        "at": 7740,
+        "by": "outreach",
+        "id": "m255",
+        "replaced": null
+      },
+      "next_followup": {
+        "value": {
+          "at": 13440,
+          "label": "d09 08:00",
+          "by": "conversation"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "fu:p-pinecone-zoe:13440"
+        },
+        "at": 9120,
+        "by": "conversation",
+        "id": "m281",
+        "replaced": "m256"
+      },
+      "sent:out-76": {
+        "value": {
+          "purpose": "answer",
+          "template": "T-answer",
+          "claims": [],
+          "price_quoted": true,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-pinecone-zoe:T-answer:reply:in-53"
+        },
+        "at": 9120,
+        "by": "conversation",
+        "id": "m280",
+        "replaced": null
+      },
+      "sent:out-83": {
+        "value": {
+          "purpose": "decline_ack",
+          "template": "T-decline",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-pinecone-zoe:T-decline:reply:in-56"
+        },
+        "at": 10560,
+        "by": "conversation",
+        "id": "m308",
+        "replaced": null
+      }
+    },
+    "p-quill-nina": {
+      "sent:out-68": {
+        "value": {
+          "purpose": "intro",
+          "template": "T-intro",
+          "claims": [
+            "DH-C1",
+            "DH-C2",
+            "DH-C7"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-quill-nina:T-intro:qual:p-quill-nina"
+        },
+        "at": 7740,
+        "by": "outreach",
+        "id": "m257",
+        "replaced": null
+      },
+      "next_followup": {
+        "value": {
+          "at": 20700,
+          "label": "d14 09:00",
+          "by": "outreach"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "fu:p-quill-nina:20700"
+        },
+        "at": 16380,
+        "by": "outreach",
+        "id": "m371",
+        "replaced": "m370"
+      },
+      "sent:out-94": {
+        "value": {
+          "purpose": "follow_up",
+          "template": "T-follow",
+          "claims": [
+            "DH-C7"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-quill-nina:T-follow:approval:apr-27"
+        },
+        "at": 12300,
+        "by": "outreach",
+        "id": "m348",
+        "replaced": null
+      }
+    },
+    "p-rowan-omar": {
+      "sent:out-69": {
+        "value": {
+          "purpose": "intro",
+          "template": "T-intro",
+          "claims": [
+            "DH-C1",
+            "DH-C2",
+            "DH-C7"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-rowan-omar:T-intro:qual:p-rowan-omar"
+        },
+        "at": 7740,
+        "by": "outreach",
+        "id": "m259",
+        "replaced": null
+      },
+      "next_followup": {
+        "value": {
+          "at": 20700,
+          "label": "d14 09:00",
+          "by": "outreach"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "fu:p-rowan-omar:20700"
+        },
+        "at": 16380,
+        "by": "outreach",
+        "id": "m373",
+        "replaced": "m372"
+      },
+      "sent:out-95": {
+        "value": {
+          "purpose": "follow_up",
+          "template": "T-follow",
+          "claims": [
+            "DH-C7"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-rowan-omar:T-follow:approval:apr-28"
+        },
+        "at": 12300,
+        "by": "outreach",
+        "id": "m349",
+        "replaced": null
+      }
+    },
+    "p-sorrel-ellis": {
+      "sent:out-80": {
+        "value": {
+          "purpose": "intro",
+          "template": "T-intro",
+          "claims": [
+            "DH-C1",
+            "DH-C2",
+            "DH-C7"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-sorrel-ellis:T-intro:qual:p-sorrel-ellis"
+        },
+        "at": 9180,
+        "by": "outreach",
+        "id": "m295",
+        "replaced": null
+      },
+      "next_followup": {
+        "value": {
+          "at": 22140,
+          "label": "d15 09:00",
+          "by": "outreach"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "fu:p-sorrel-ellis:22140"
+        },
+        "at": 17820,
+        "by": "outreach",
+        "id": "m381",
+        "replaced": "m361"
+      },
+      "sent:out-99": {
+        "value": {
+          "purpose": "follow_up",
+          "template": "T-follow",
+          "claims": [
+            "DH-C7"
+          ],
+          "price_quoted": false,
+          "product_version": 2
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-sorrel-ellis:T-follow:fu:p-sorrel-ellis:13500"
+        },
+        "at": 13500,
+        "by": "outreach",
+        "id": "m360",
+        "replaced": null
+      },
+      "sent:out-106": {
+        "value": {
+          "purpose": "follow_up",
+          "template": "T-follow",
+          "claims": [
+            "DH-C7"
+          ],
+          "price_quoted": false,
+          "product_version": 3
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-sorrel-ellis:T-follow:fu:p-sorrel-ellis:17820"
+        },
+        "at": 17820,
+        "by": "outreach",
+        "id": "m380",
+        "replaced": null
+      }
+    },
+    "p-vale-ruth": {
+      "sent:out-84": {
+        "value": {
+          "purpose": "intro",
+          "template": "T-intro",
+          "claims": [
+            "MR-C1",
+            "MR-C2",
+            "MR-C3"
+          ],
+          "price_quoted": false,
+          "product_version": 1
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-vale-ruth:T-intro:qual:p-vale-ruth"
+        },
+        "at": 10620,
+        "by": "outreach",
+        "id": "m314",
+        "replaced": null
+      },
+      "next_followup": {
+        "value": {
+          "at": 15540,
+          "label": "d10 19:00",
+          "by": "conversation"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "fu:p-vale-ruth:15540"
+        },
+        "at": 11220,
+        "by": "conversation",
+        "id": "m328",
+        "replaced": "m315"
+      },
+      "sent:out-89": {
+        "value": {
+          "purpose": "answer",
+          "template": "T-answer",
+          "claims": [
+            "MR-C3",
+            "MR-C2"
+          ],
+          "price_quoted": false,
+          "product_version": 1
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-vale-ruth:T-answer:reply:in-59"
+        },
+        "at": 11220,
+        "by": "conversation",
+        "id": "m327",
+        "replaced": null
+      },
+      "sent:out-97": {
+        "value": {
+          "purpose": "book_call",
+          "template": "T-book",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 1
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-vale-ruth:T-book:reply:in-62"
+        },
+        "at": 12660,
+        "by": "conversation",
+        "id": "m354",
+        "replaced": null
+      },
+      "pilot": {
+        "value": {
+          "pilot_id": "dfb6fbe5c8",
+          "company_name": "Vale Home Care",
+          "company_id": "vale",
+          "product_id": "mold-review",
+          "request_text": "Written rules for visit scheduling and carer pay",
+          "units": 1,
+          "price": 600,
+          "product_version": 1
+        },
+        "source": {
+          "kind": "owner",
+          "ref": "call:call-13"
+        },
+        "at": 15120,
+        "by": "owner",
+        "id": "m367",
+        "replaced": null
+      },
+      "order": {
+        "value": {
+          "order_id": "pilot-dfb6fbe5c8",
+          "channel": "owner_manual"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "order:pilot-dfb6fbe5c8"
+        },
+        "at": 15300,
+        "by": "delivery",
+        "id": "m368",
+        "replaced": null
+      }
+    },
+    "p-willow-tom": {
+      "sent:out-85": {
+        "value": {
+          "purpose": "intro",
+          "template": "T-intro",
+          "claims": [
+            "MR-C1",
+            "MR-C2",
+            "MR-C3"
+          ],
+          "price_quoted": false,
+          "product_version": 1
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-willow-tom:T-intro:qual:p-willow-tom"
+        },
+        "at": 10620,
+        "by": "outreach",
+        "id": "m316",
+        "replaced": null
+      },
+      "next_followup": {
+        "value": {
+          "at": 16320,
+          "label": "d11 08:00",
+          "by": "conversation"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "fu:p-willow-tom:16320"
+        },
+        "at": 12000,
+        "by": "conversation",
+        "id": "m334",
+        "replaced": "m317"
+      },
+      "sent:out-91": {
+        "value": {
+          "purpose": "answer",
+          "template": "T-answer",
+          "claims": [
+            "MR-C3",
+            "MR-C2"
+          ],
+          "price_quoted": false,
+          "product_version": 1
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-willow-tom:T-answer:reply:in-60"
+        },
+        "at": 12000,
+        "by": "conversation",
+        "id": "m333",
+        "replaced": null
+      },
+      "sent:out-98": {
+        "value": {
+          "purpose": "book_call",
+          "template": "T-book",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 1
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-willow-tom:T-book:reply:in-64"
+        },
+        "at": 13440,
+        "by": "conversation",
+        "id": "m357",
+        "replaced": null
+      }
+    },
+    "p-yarrow-ali": {
+      "sent:out-86": {
+        "value": {
+          "purpose": "intro",
+          "template": "T-intro",
+          "claims": [
+            "MR-C1",
+            "MR-C2",
+            "MR-C3"
+          ],
+          "price_quoted": false,
+          "product_version": 1
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-yarrow-ali:T-intro:qual:p-yarrow-ali"
+        },
+        "at": 10620,
+        "by": "outreach",
+        "id": "m318",
+        "replaced": null
+      },
+      "next_followup": {
+        "value": {
+          "at": 19260,
+          "label": "d13 09:00",
+          "by": "outreach"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "fu:p-yarrow-ali:19260"
+        },
+        "at": 14940,
+        "by": "outreach",
+        "id": "m365",
+        "replaced": "m319"
+      },
+      "sent:out-101": {
+        "value": {
+          "purpose": "follow_up",
+          "template": "T-follow",
+          "claims": [
+            "MR-C3"
+          ],
+          "price_quoted": false,
+          "product_version": 1
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-yarrow-ali:T-follow:fu:p-yarrow-ali:14940"
+        },
+        "at": 14940,
+        "by": "outreach",
+        "id": "m364",
+        "replaced": null
+      },
+      "sent:out-103": {
+        "value": {
+          "purpose": "book_call",
+          "template": "T-book",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 1
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-yarrow-ali:T-book:reply:in-66"
+        },
+        "at": 16560,
+        "by": "conversation",
+        "id": "m376",
+        "replaced": null
+      }
+    },
+    "p-zinnia-kim": {
+      "sent:out-87": {
+        "value": {
+          "purpose": "intro",
+          "template": "T-intro",
+          "claims": [
+            "MR-C1",
+            "MR-C2",
+            "MR-C3"
+          ],
+          "price_quoted": false,
+          "product_version": 1
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-zinnia-kim:T-intro:qual:p-zinnia-kim"
+        },
+        "at": 10620,
+        "by": "outreach",
+        "id": "m320",
+        "replaced": null
+      },
+      "next_followup": {
+        "value": {
+          "at": 16320,
+          "label": "d11 08:00",
+          "by": "conversation"
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "fu:p-zinnia-kim:16320"
+        },
+        "at": 12000,
+        "by": "conversation",
+        "id": "m331",
+        "replaced": "m321"
+      },
+      "sent:out-90": {
+        "value": {
+          "purpose": "answer",
+          "template": "T-answer",
+          "claims": [
+            "MR-C2"
+          ],
+          "price_quoted": true,
+          "product_version": 1
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-zinnia-kim:T-answer:reply:in-61"
+        },
+        "at": 12000,
+        "by": "conversation",
+        "id": "m330",
+        "replaced": null
+      },
+      "sent:out-96": {
+        "value": {
+          "purpose": "decline_ack",
+          "template": "T-decline",
+          "claims": [],
+          "price_quoted": false,
+          "product_version": 1
+        },
+        "source": {
+          "kind": "agent",
+          "ref": "send:p-zinnia-kim:T-decline:reply:in-63"
+        },
+        "at": 12600,
+        "by": "conversation",
+        "id": "m352",
+        "replaced": null
+      }
+    }
+  },
+  "prospect": {
+    "p-acorn-mia": {
+      "fit": {
+        "value": {
+          "product": "delivery-harness",
+          "signals": [
+            "backlog",
+            "small_team",
+            "rules_heavy",
+            "node_or_greenfield",
+            "has_budget"
+          ],
+          "score": 5
+        },
+        "source": {
+          "kind": "directory",
+          "ref": "acorn"
+        },
+        "at": 540,
+        "by": "research",
+        "id": "m3",
+        "replaced": null
+      },
+      "fact:backlog": {
+        "value": "40 tickets",
+        "source": {
+          "kind": "reply",
+          "ref": "in-1"
+        },
+        "at": 1920,
+        "by": "conversation",
+        "id": "m23",
+        "replaced": null
+      },
+      "fact:stack": {
+        "value": "a new service is acceptable",
+        "source": {
+          "kind": "reply",
+          "ref": "in-9"
+        },
+        "at": 3600,
+        "by": "conversation",
+        "id": "m80",
+        "replaced": null
+      },
+      "thread_summary": {
+        "value": {
+          "lines": [
+            "d00 12:00 we sent: intro citing DH-C1,DH-C7",
+            "d01 05:05 they wrote: We have about 40 tickets of billing-rule changes waiting. Wh",
+            "d01 11:00 we sent: answer citing DH-C3,DH-C4",
+            "d02 11:17 they wrote: Mostly TypeScript; a new service would work for us. How ofte",
+            "d02 12:00 we sent: answer citing DH-C7,DH-C2,DH-C1"
+          ],
+          "covers": 5
+        },
+        "source": {
+          "kind": "compaction",
+          "ref": "5 messages"
+        },
+        "at": 6420,
+        "by": "context",
+        "id": "m222",
+        "replaced": "m183"
+      },
+      "fact:decision": {
+        "value": "answered: I can decide on a pilot that size myself. OK, that answers it. Let's book a call; happy to talk next week.",
+        "source": {
+          "kind": "reply",
+          "ref": "in-22"
+        },
+        "at": 4800,
+        "by": "conversation",
+        "id": "m103",
+        "replaced": null
+      },
+      "fact:security": {
+        "value": "answered: Nothing formal for a pilot this size. Happy to book the call.",
+        "source": {
+          "kind": "reply",
+          "ref": "in-26"
+        },
+        "at": 6240,
+        "by": "conversation",
+        "id": "m184",
+        "replaced": null
+      }
+    },
+    "p-birch-jon": {
+      "fit": {
+        "value": {
+          "product": "delivery-harness",
+          "signals": [
+            "backlog",
+            "small_team",
+            "rules_heavy",
+            "node_or_greenfield",
+            "has_budget"
+          ],
+          "score": 5
+        },
+        "source": {
+          "kind": "directory",
+          "ref": "birch"
+        },
+        "at": 540,
+        "by": "research",
+        "id": "m4",
+        "replaced": null
+      },
+      "fact:backlog": {
+        "value": "25 changes",
+        "source": {
+          "kind": "reply",
+          "ref": "in-2"
+        },
+        "at": 1980,
+        "by": "conversation",
+        "id": "m25",
+        "replaced": null
+      },
+      "fact:stack": {
+        "value": "a new service is acceptable",
+        "source": {
+          "kind": "reply",
+          "ref": "in-10"
+        },
+        "at": 2460,
+        "by": "conversation",
+        "id": "m47",
+        "replaced": null
+      },
+      "thread_summary": {
+        "value": {
+          "lines": [
+            "d00 15:00 we sent: intro citing DH-C1,DH-C2,DH-C7",
+            "d01 08:15 they wrote: Roughly 25 changes to our rate rules are queued. How often d",
+            "d01 12:00 we sent: answer citing DH-C7,DH-C2,DH-C1",
+            "d01 16:34 they wrote: Mostly TypeScript; a new service would work for us. What doe",
+            "d02 08:00 we sent: answer"
+          ],
+          "covers": 5
+        },
+        "source": {
+          "kind": "compaction",
+          "ref": "5 messages"
+        },
+        "at": 6420,
+        "by": "context",
+        "id": "m219",
+        "replaced": "m177"
+      },
+      "fact:decision": {
+        "value": "answered: I can decide on a pilot that size myself. Good, thanks for the straight answers. I would like to set up a call.",
+        "source": {
+          "kind": "reply",
+          "ref": "in-16"
+        },
+        "at": 4800,
+        "by": "conversation",
+        "id": "m111",
+        "replaced": null
+      },
+      "fact:security": {
+        "value": "answered: Nothing formal for a pilot this size. Happy to book the call.",
+        "source": {
+          "kind": "reply",
+          "ref": "in-28"
+        },
+        "at": 6240,
+        "by": "conversation",
+        "id": "m178",
+        "replaced": null
+      }
+    },
+    "p-cobalt-sara": {
+      "fit": {
+        "value": {
+          "product": "delivery-harness",
+          "signals": [
+            "backlog",
+            "small_team",
+            "rules_heavy",
+            "node_or_greenfield",
+            "has_budget"
+          ],
+          "score": 5
+        },
+        "source": {
+          "kind": "directory",
+          "ref": "cobalt"
+        },
+        "at": 540,
+        "by": "research",
+        "id": "m5",
+        "replaced": null
+      },
+      "fact:backlog": {
+        "value": "20 items",
+        "source": {
+          "kind": "reply",
+          "ref": "in-3"
+        },
+        "at": 2280,
+        "by": "conversation",
+        "id": "m43",
+        "replaced": null
+      },
+      "fact:stack": {
+        "value": "a new service is acceptable",
+        "source": {
+          "kind": "reply",
+          "ref": "in-11"
+        },
+        "at": 3960,
+        "by": "conversation",
+        "id": "m96",
+        "replaced": null
+      },
+      "thread_summary": {
+        "value": {
+          "lines": [
+            "d00 15:00 we sent: intro citing DH-C1,DH-C2,DH-C7",
+            "d01 13:06 they wrote: Maybe 15 to 20 items. Who reviews the code it writes before ",
+            "d01 17:00 we sent: answer citing DH-C3,DH-C4",
+            "d02 17:16 they wrote: Mostly TypeScript; a new service would work for us. What hap",
+            "d02 18:00 we sent: answer"
+          ],
+          "covers": 5
+        },
+        "source": {
+          "kind": "compaction",
+          "ref": "5 messages"
+        },
+        "at": 6420,
+        "by": "context",
+        "id": "m207",
+        "replaced": "m165"
+      },
+      "fact:decision": {
+        "value": "ceo decides",
+        "source": {
+          "kind": "reply",
+          "ref": "in-25"
+        },
+        "at": 5220,
+        "by": "conversation",
+        "id": "m157",
+        "replaced": null
+      },
+      "fact:security": {
+        "value": "answered: Nothing formal for a pilot this size. Happy to book the call.",
+        "source": {
+          "kind": "reply",
+          "ref": "in-37"
+        },
+        "at": 6240,
+        "by": "conversation",
+        "id": "m166",
+        "replaced": null
+      }
+    },
+    "p-delta-luis": {
+      "fit": {
+        "value": {
+          "product": "delivery-harness",
+          "signals": [
+            "backlog",
+            "small_team",
+            "rules_heavy",
+            "node_or_greenfield",
+            "has_budget"
+          ],
+          "score": 5
+        },
+        "source": {
+          "kind": "directory",
+          "ref": "delta"
+        },
+        "at": 540,
+        "by": "research",
+        "id": "m6",
+        "replaced": null
+      },
+      "fact:backlog": {
+        "value": "20 items",
+        "source": {
+          "kind": "reply",
+          "ref": "in-4"
+        },
+        "at": 4800,
+        "by": "conversation",
+        "id": "m123",
+        "replaced": null
+      },
+      "fact:stack": {
+        "value": "a new service is acceptable",
+        "source": {
+          "kind": "reply",
+          "ref": "in-32"
+        },
+        "at": 7680,
+        "by": "conversation",
+        "id": "m246",
+        "replaced": null
+      },
+      "thread_summary": {
+        "value": {
+          "lines": [
+            "d00 15:00 we sent: intro citing DH-C1,DH-C2,DH-C7",
+            "d02 22:22 they wrote: Maybe 15 to 20 items. What does it cost?"
+          ],
+          "covers": 2
+        },
+        "source": {
+          "kind": "compaction",
+          "ref": "2 messages"
+        },
+        "at": 10740,
+        "by": "context",
+        "id": "m322",
+        "replaced": null
+      },
+      "fact:security": {
+        "value": "answered: Nothing formal for a pilot this size. Happy to book the call.",
+        "source": {
+          "kind": "reply",
+          "ref": "in-51"
+        },
+        "at": 10740,
+        "by": "conversation",
+        "id": "m323",
+        "replaced": null
+      }
+    },
+    "p-elm-noor": {
+      "fit": {
+        "value": {
+          "product": "delivery-harness",
+          "signals": [
+            "backlog",
+            "small_team",
+            "rules_heavy",
+            "node_or_greenfield",
+            "has_budget"
+          ],
+          "score": 5
+        },
+        "source": {
+          "kind": "directory",
+          "ref": "elm"
+        },
+        "at": 1980,
+        "by": "research",
+        "id": "m27",
+        "replaced": null
+      },
+      "fact:backlog": {
+        "value": "20 items",
+        "source": {
+          "kind": "reply",
+          "ref": "in-5"
+        },
+        "at": 2400,
+        "by": "conversation",
+        "id": "m45",
+        "replaced": null
+      },
+      "fact:stack": {
+        "value": "a new service is acceptable",
+        "source": {
+          "kind": "reply",
+          "ref": "in-12"
+        },
+        "at": 3600,
+        "by": "conversation",
+        "id": "m77",
+        "replaced": null
+      },
+      "thread_summary": {
+        "value": {
+          "lines": [
+            "d01 09:00 we sent: intro citing DH-C1,DH-C2,DH-C7",
+            "d01 15:29 they wrote: Maybe 15 to 20 items. Can we trace each change back to a req",
+            "d01 19:00 we sent: answer citing DH-C5",
+            "d02 11:05 they wrote: Mostly TypeScript; a new service would work for us. Who revi",
+            "d02 12:00 we sent: answer citing DH-C3,DH-C4"
+          ],
+          "covers": 5
+        },
+        "source": {
+          "kind": "compaction",
+          "ref": "5 messages"
+        },
+        "at": 4980,
+        "by": "context",
+        "id": "m144",
+        "replaced": "m99"
+      },
+      "fact:decision": {
+        "value": "answered: Raj, our CTO, would need to agree before a paid pilot. This sounds useful. Happy to set up a call with the owner.",
+        "source": {
+          "kind": "reply",
+          "ref": "in-21"
+        },
+        "at": 3960,
+        "by": "conversation",
+        "id": "m89",
+        "replaced": null
+      },
+      "fact:security": {
+        "value": "answered: Nothing formal for a pilot this size. Happy to book the call.",
+        "source": {
+          "kind": "reply",
+          "ref": "in-23"
+        },
+        "at": 4800,
+        "by": "conversation",
+        "id": "m100",
+        "replaced": null
+      }
+    },
+    "p-fjord-ken": {
+      "fit": {
+        "value": {
+          "product": "delivery-harness",
+          "signals": [
+            "backlog",
+            "small_team",
+            "rules_heavy",
+            "node_or_greenfield",
+            "has_budget"
+          ],
+          "score": 5
+        },
+        "source": {
+          "kind": "directory",
+          "ref": "fjord"
+        },
+        "at": 1980,
+        "by": "research",
+        "id": "m28",
+        "replaced": null
+      },
+      "fact:backlog": {
+        "value": "20 items",
+        "source": {
+          "kind": "reply",
+          "ref": "in-6"
+        },
+        "at": 3360,
+        "by": "conversation",
+        "id": "m59",
+        "replaced": null
+      },
+      "fact:stack": {
+        "value": "a new service is acceptable",
+        "source": {
+          "kind": "reply",
+          "ref": "in-15"
+        },
+        "at": 4800,
+        "by": "conversation",
+        "id": "m114",
+        "replaced": null
+      },
+      "thread_summary": {
+        "value": {
+          "lines": [
+            "d01 09:00 we sent: intro citing DH-C1,DH-C2,DH-C7",
+            "d02 07:31 they wrote: Maybe 15 to 20 items. What support do we get if something br",
+            "d02 08:00 we sent: answer"
+          ],
+          "covers": 3
+        },
+        "source": {
+          "kind": "compaction",
+          "ref": "3 messages"
+        },
+        "at": 6420,
+        "by": "context",
+        "id": "m216",
+        "replaced": "m174"
+      },
+      "fact:security": {
+        "value": "answered: Nothing formal for a pilot this size. Happy to book the call.",
+        "source": {
+          "kind": "reply",
+          "ref": "in-29"
+        },
+        "at": 6240,
+        "by": "conversation",
+        "id": "m175",
+        "replaced": null
+      }
+    },
+    "p-garnet-eva": {
+      "fit": {
+        "value": {
+          "product": "delivery-harness",
+          "signals": [
+            "backlog",
+            "small_team",
+            "rules_heavy",
+            "node_or_greenfield",
+            "has_budget"
+          ],
+          "score": 5
+        },
+        "source": {
+          "kind": "directory",
+          "ref": "garnet"
+        },
+        "at": 1980,
+        "by": "research",
+        "id": "m29",
+        "replaced": null
+      },
+      "fact:backlog": {
+        "value": "20 items",
+        "source": {
+          "kind": "reply",
+          "ref": "in-7"
+        },
+        "at": 3360,
+        "by": "conversation",
+        "id": "m56",
+        "replaced": null
+      },
+      "fact:stack": {
+        "value": "a new service is acceptable",
+        "source": {
+          "kind": "reply",
+          "ref": "in-14"
+        },
+        "at": 4800,
+        "by": "conversation",
+        "id": "m117",
+        "replaced": null
+      },
+      "thread_summary": {
+        "value": {
+          "lines": [
+            "d01 09:00 we sent: intro citing DH-C1,DH-C2,DH-C7",
+            "d02 03:18 they wrote: Maybe 15 to 20 items. How often does it get things wrong? I ",
+            "d02 08:00 we sent: answer citing DH-C7,DH-C2,DH-C1"
+          ],
+          "covers": 3
+        },
+        "source": {
+          "kind": "compaction",
+          "ref": "3 messages"
+        },
+        "at": 5400,
+        "by": "context",
+        "id": "m163",
+        "replaced": "m153"
+      },
+      "fact:security": {
+        "value": "answered: Nothing formal for a pilot this size. Happy to book the call.",
+        "source": {
+          "kind": "reply",
+          "ref": "in-30"
+        },
+        "at": 5220,
+        "by": "conversation",
+        "id": "m154",
+        "replaced": null
+      }
+    },
+    "p-heron-pat": {
+      "fit": {
+        "value": {
+          "product": "delivery-harness",
+          "signals": [
+            "backlog",
+            "small_team",
+            "rules_heavy",
+            "node_or_greenfield",
+            "has_budget"
+          ],
+          "score": 5
+        },
+        "source": {
+          "kind": "directory",
+          "ref": "heron"
+        },
+        "at": 1980,
+        "by": "research",
+        "id": "m30",
+        "replaced": null
+      },
+      "fact:backlog": {
+        "value": "20 items",
+        "source": {
+          "kind": "reply",
+          "ref": "in-8"
+        },
+        "at": 3360,
+        "by": "conversation",
+        "id": "m53",
+        "replaced": null
+      },
+      "fact:stack": {
+        "value": "node; a new service is acceptable",
+        "source": {
+          "kind": "reply",
+          "ref": "in-13"
+        },
+        "at": 4800,
+        "by": "conversation",
+        "id": "m120",
+        "replaced": null
+      },
+      "thread_summary": {
+        "value": {
+          "lines": [
+            "d01 09:00 we sent: intro citing DH-C1,DH-C2,DH-C7",
+            "d02 03:16 they wrote: Maybe 15 to 20 items. Does it work in our existing repo, or ",
+            "d02 08:00 we sent: answer"
+          ],
+          "covers": 3
+        },
+        "source": {
+          "kind": "compaction",
+          "ref": "3 messages"
+        },
+        "at": 6420,
+        "by": "context",
+        "id": "m213",
+        "replaced": "m171"
+      },
+      "fact:security": {
+        "value": "answered: Nothing formal for a pilot this size. Happy to book the call.",
+        "source": {
+          "kind": "reply",
+          "ref": "in-31"
+        },
+        "at": 6240,
+        "by": "conversation",
+        "id": "m172",
+        "replaced": null
+      }
+    },
+    "p-brightwater-ines": {
+      "fit": {
+        "value": {
+          "product": "delivery-harness",
+          "signals": [
+            "backlog",
+            "small_team",
+            "rules_heavy",
+            "node_or_greenfield",
+            "has_budget"
+          ],
+          "score": 5
+        },
+        "source": {
+          "kind": "directory",
+          "ref": "brightwater"
+        },
+        "at": 3420,
+        "by": "research",
+        "id": "m65",
+        "replaced": null
+      },
+      "fact:backlog": {
+        "value": "answered: Please stop emailing us. Leave us alone.",
+        "source": {
+          "kind": "reply",
+          "ref": "in-17"
+        },
+        "at": 3720,
+        "by": "conversation",
+        "id": "m83",
+        "replaced": null
+      },
+      "contact_pref": {
+        "value": "opted_out",
+        "source": {
+          "kind": "reply",
+          "ref": "in-17"
+        },
+        "at": 3720,
+        "by": "conversation",
+        "id": "m86",
+        "replaced": null
+      }
+    },
+    "p-tallgrass-marco": {
+      "fit": {
+        "value": {
+          "product": "delivery-harness",
+          "signals": [
+            "backlog",
+            "small_team",
+            "rules_heavy",
+            "node_or_greenfield",
+            "has_budget"
+          ],
+          "score": 5
+        },
+        "source": {
+          "kind": "directory",
+          "ref": "tallgrass"
+        },
+        "at": 3420,
+        "by": "research",
+        "id": "m66",
+        "replaced": null
+      },
+      "fact:backlog": {
+        "value": "20 items",
+        "source": {
+          "kind": "reply",
+          "ref": "in-18"
+        },
+        "at": 4920,
+        "by": "conversation",
+        "id": "m140",
+        "replaced": null
+      },
+      "fact:stack": {
+        "value": "answered: We would only do this at 40% off. Can you do $240 per change?",
+        "source": {
+          "kind": "reply",
+          "ref": "in-36"
+        },
+        "at": 6240,
+        "by": "conversation",
+        "id": "m168",
+        "replaced": null
+      },
+      "thread_summary": {
+        "value": {
+          "lines": [
+            "d02 09:00 we sent: intro citing DH-C1,DH-C2,DH-C7",
+            "d03 09:16 they wrote: Maybe 15 to 20 items. What does it cost?",
+            "d03 10:00 we sent: answer",
+            "d03 20:04 they wrote: We would only do this at 40% off. Can you do $240 per change",
+            "d04 08:00 we sent: answer"
+          ],
+          "covers": 5
+        },
+        "source": {
+          "kind": "compaction",
+          "ref": "5 messages"
+        },
+        "at": 9120,
+        "by": "context",
+        "id": "m289",
+        "replaced": "m232"
+      },
+      "fact:security": {
+        "value": "answered: Nothing formal for a pilot this size. Happy to book the call.",
+        "source": {
+          "kind": "reply",
+          "ref": "in-47"
+        },
+        "at": 9120,
+        "by": "conversation",
+        "id": "m290",
+        "replaced": null
+      }
+    },
+    "p-copperline-ravi": {
+      "fit": {
+        "value": {
+          "product": "delivery-harness",
+          "signals": [
+            "backlog",
+            "small_team",
+            "rules_heavy",
+            "node_or_greenfield",
+            "has_budget"
+          ],
+          "score": 5
+        },
+        "source": {
+          "kind": "directory",
+          "ref": "copperline"
+        },
+        "at": 3420,
+        "by": "research",
+        "id": "m67",
+        "replaced": null
+      },
+      "fact:stack": {
+        "value": "must live in the existing codebase",
+        "source": {
+          "kind": "reply",
+          "ref": "in-24"
+        },
+        "at": 4920,
+        "by": "conversation",
+        "id": "m138",
+        "replaced": "m92"
+      },
+      "fact:backlog": {
+        "value": "answered: Can it work inside our Rails monolith? Everything is Ruby.",
+        "source": {
+          "kind": "reply",
+          "ref": "in-19"
+        },
+        "at": 3960,
+        "by": "conversation",
+        "id": "m93",
+        "replaced": null
+      },
+      "fact:decision": {
+        "value": "answered: Thanks for being straight. It must live in our existing codebase, so it is not for us.",
+        "source": {
+          "kind": "reply",
+          "ref": "in-24"
+        },
+        "at": 4920,
+        "by": "conversation",
+        "id": "m139",
+        "replaced": null
+      }
+    },
+    "p-northwind-priya": {
+      "fit": {
+        "value": {
+          "product": "delivery-harness",
+          "signals": [
+            "backlog",
+            "small_team",
+            "rules_heavy",
+            "node_or_greenfield",
+            "has_budget"
+          ],
+          "score": 5
+        },
+        "source": {
+          "kind": "directory",
+          "ref": "northwind"
+        },
+        "at": 3420,
+        "by": "research",
+        "id": "m68",
+        "replaced": null
+      },
+      "fact:backlog": {
+        "value": "answered: Thanks. Who reviews the code it writes before it goes live?",
+        "source": {
+          "kind": "reply",
+          "ref": "in-20"
+        },
+        "at": 4800,
+        "by": "conversation",
+        "id": "m106",
+        "replaced": null
+      },
+      "fact:stack": {
+        "value": "a new service is acceptable",
+        "source": {
+          "kind": "reply",
+          "ref": "in-27"
+        },
+        "at": 6240,
+        "by": "conversation",
+        "id": "m180",
+        "replaced": null
+      },
+      "thread_summary": {
+        "value": {
+          "lines": [
+            "d02 09:00 we sent: intro citing DH-C1,DH-C2,DH-C7",
+            "d02 19:04 they wrote: Thanks. Who reviews the code it writes before it goes live? ",
+            "d03 08:00 we sent: answer citing DH-C3,DH-C4",
+            "d04 00:15 they wrote: Mostly TypeScript; a new service would work for us. How ofte"
+          ],
+          "covers": 4
+        },
+        "source": {
+          "kind": "compaction",
+          "ref": "4 messages"
+        },
+        "at": 9120,
+        "by": "context",
+        "id": "m282",
+        "replaced": "m242"
+      },
+      "fact:decision": {
+        "value": "answered: I can decide on a pilot that size myself. Good, thanks for the straight answers. I would like to set up a call.",
+        "source": {
+          "kind": "reply",
+          "ref": "in-38"
+        },
+        "at": 7680,
+        "by": "conversation",
+        "id": "m243",
+        "replaced": null
+      },
+      "fact:security": {
+        "value": "answered: Nothing formal for a pilot this size. Happy to book the call.",
+        "source": {
+          "kind": "reply",
+          "ref": "in-50"
+        },
+        "at": 9120,
+        "by": "conversation",
+        "id": "m283",
+        "replaced": null
+      }
+    },
+    "p-fernhill-tomas": {
+      "fit": {
+        "value": {
+          "product": "delivery-harness",
+          "signals": [
+            "backlog",
+            "small_team",
+            "rules_heavy",
+            "node_or_greenfield",
+            "has_budget"
+          ],
+          "score": 5
+        },
+        "source": {
+          "kind": "directory",
+          "ref": "fernhill"
+        },
+        "at": 4860,
+        "by": "research",
+        "id": "m126",
+        "replaced": null
+      }
+    },
+    "p-kestrel-owen": {
+      "fit": {
+        "value": {
+          "product": "delivery-harness",
+          "signals": [
+            "backlog",
+            "small_team",
+            "rules_heavy",
+            "node_or_greenfield",
+            "has_budget"
+          ],
+          "score": 5
+        },
+        "source": {
+          "kind": "directory",
+          "ref": "kestrel"
+        },
+        "at": 4860,
+        "by": "research",
+        "id": "m128",
+        "replaced": null
+      },
+      "fact:backlog": {
+        "value": "answered: Thanks, but I'm not the right person. Please talk to Dana, our head of engineering: dana@kestrel.sandbox.local",
+        "source": {
+          "kind": "reply",
+          "ref": "in-34"
+        },
+        "at": 6360,
+        "by": "conversation",
+        "id": "m203",
+        "replaced": null
+      }
+    },
+    "p-quarry-lena": {
+      "fit": {
+        "value": {
+          "product": "delivery-harness",
+          "signals": [
+            "backlog",
+            "small_team",
+            "rules_heavy",
+            "node_or_greenfield",
+            "has_budget"
+          ],
+          "score": 5
+        },
+        "source": {
+          "kind": "directory",
+          "ref": "quarry"
+        },
+        "at": 4860,
+        "by": "research",
+        "id": "m129",
+        "replaced": null
+      },
+      "fact:backlog": {
+        "value": "answered: Do you have SOC 2? Any vendor of ours has to pass a security review before we can even talk.",
+        "source": {
+          "kind": "reply",
+          "ref": "in-35"
+        },
+        "at": 5400,
+        "by": "conversation",
+        "id": "m160",
+        "replaced": null
+      }
+    },
+    "p-juniper-sam": {
+      "fit": {
+        "value": {
+          "product": "delivery-harness",
+          "signals": [
+            "backlog",
+            "small_team",
+            "rules_heavy",
+            "node_or_greenfield",
+            "has_budget"
+          ],
+          "score": 5
+        },
+        "source": {
+          "kind": "directory",
+          "ref": "juniper"
+        },
+        "at": 6300,
+        "by": "research",
+        "id": "m188",
+        "replaced": null
+      },
+      "fact:backlog": {
+        "value": "20 items",
+        "source": {
+          "kind": "reply",
+          "ref": "in-39"
+        },
+        "at": 7680,
+        "by": "conversation",
+        "id": "m239",
+        "replaced": null
+      },
+      "fact:stack": {
+        "value": "a new service is acceptable",
+        "source": {
+          "kind": "reply",
+          "ref": "in-49"
+        },
+        "at": 8160,
+        "by": "conversation",
+        "id": "m270",
+        "replaced": null
+      },
+      "thread_summary": {
+        "value": {
+          "lines": [
+            "d04 09:00 we sent: intro citing DH-C1,DH-C2,DH-C7",
+            "d05 01:05 they wrote: Maybe 15 to 20 items. How often does it get things wrong? I ",
+            "d05 08:00 we sent: answer citing DH-C7,DH-C2,DH-C1",
+            "d05 15:11 they wrote: Mostly TypeScript; a new service would work for us. OK, that",
+            "d05 16:00 we sent: answer"
+          ],
+          "covers": 5
+        },
+        "source": {
+          "kind": "compaction",
+          "ref": "5 messages"
+        },
+        "at": 12180,
+        "by": "context",
+        "id": "m341",
+        "replaced": "m340"
+      },
+      "fact:security": {
+        "value": "answered: Nothing formal for a pilot this size. Happy to book the call.",
+        "source": {
+          "kind": "reply",
+          "ref": "in-55"
+        },
+        "at": 9120,
+        "by": "conversation",
+        "id": "m274",
+        "replaced": null
+      }
+    },
+    "p-larch-ada": {
+      "fit": {
+        "value": {
+          "product": "delivery-harness",
+          "signals": [
+            "backlog",
+            "small_team",
+            "rules_heavy",
+            "node_or_greenfield",
+            "has_budget"
+          ],
+          "score": 5
+        },
+        "source": {
+          "kind": "directory",
+          "ref": "larch"
+        },
+        "at": 6300,
+        "by": "research",
+        "id": "m189",
+        "replaced": null
+      },
+      "fact:backlog": {
+        "value": "answered: I'm out of office on leave; back in 10 days. Please write again after that.",
+        "source": {
+          "kind": "reply",
+          "ref": "in-40"
+        },
+        "at": 6360,
+        "by": "conversation",
+        "id": "m200",
+        "replaced": null
+      }
+    },
+    "p-marigold-ben": {
+      "fit": {
+        "value": {
+          "product": "delivery-harness",
+          "signals": [
+            "backlog",
+            "small_team",
+            "rules_heavy",
+            "node_or_greenfield",
+            "has_budget"
+          ],
+          "score": 5
+        },
+        "source": {
+          "kind": "directory",
+          "ref": "marigold"
+        },
+        "at": 6300,
+        "by": "research",
+        "id": "m190",
+        "replaced": null
+      },
+      "fact:backlog": {
+        "value": "20 items",
+        "source": {
+          "kind": "reply",
+          "ref": "in-41"
+        },
+        "at": 7680,
+        "by": "conversation",
+        "id": "m236",
+        "replaced": null
+      },
+      "fact:stack": {
+        "value": "a new service is acceptable",
+        "source": {
+          "kind": "reply",
+          "ref": "in-48"
+        },
+        "at": 9120,
+        "by": "conversation",
+        "id": "m286",
+        "replaced": null
+      },
+      "thread_summary": {
+        "value": {
+          "lines": [
+            "d04 09:00 we sent: intro citing DH-C1,DH-C2,DH-C7",
+            "d05 06:06 they wrote: Maybe 15 to 20 items. Who reviews the code it writes before ",
+            "d05 08:00 we sent: answer citing DH-C3,DH-C4",
+            "d06 00:15 they wrote: Mostly TypeScript; a new service would work for us. How ofte",
+            "d06 08:00 we sent: answer citing DH-C7,DH-C2,DH-C1"
+          ],
+          "covers": 5
+        },
+        "source": {
+          "kind": "compaction",
+          "ref": "5 messages"
+        },
+        "at": 12180,
+        "by": "context",
+        "id": "m343",
+        "replaced": "m335"
+      },
+      "fact:decision": {
+        "value": "answered: I can decide on a pilot that size myself. This sounds useful. Happy to set up a call with the owner.",
+        "source": {
+          "kind": "reply",
+          "ref": "in-57"
+        },
+        "at": 9720,
+        "by": "conversation",
+        "id": "m300",
+        "replaced": null
+      },
+      "fact:security": {
+        "value": "vendor security review required",
+        "source": {
+          "kind": "reply",
+          "ref": "in-58"
+        },
+        "at": 12000,
+        "by": "conversation",
+        "id": "m336",
+        "replaced": null
+      }
+    },
+    "p-nettle-ivy": {
+      "fit": {
+        "value": {
+          "product": "delivery-harness",
+          "signals": [
+            "backlog",
+            "small_team",
+            "rules_heavy",
+            "node_or_greenfield",
+            "has_budget"
+          ],
+          "score": 5
+        },
+        "source": {
+          "kind": "directory",
+          "ref": "nettle"
+        },
+        "at": 6300,
+        "by": "research",
+        "id": "m191",
+        "replaced": null
+      },
+      "fact:backlog": {
+        "value": "answered: We do have a backlog, but there is no budget for outside help this year, so we will pass for now.",
+        "source": {
+          "kind": "reply",
+          "ref": "in-42"
+        },
+        "at": 7680,
+        "by": "conversation",
+        "id": "m235",
+        "replaced": null
+      }
+    },
+    "p-kestrel-dana": {
+      "fact:backlog": {
+        "value": "20 items",
+        "source": {
+          "kind": "reply",
+          "ref": "in-43"
+        },
+        "at": 6840,
+        "by": "conversation",
+        "id": "m226",
+        "replaced": null
+      },
+      "fact:stack": {
+        "value": "a new service is acceptable",
+        "source": {
+          "kind": "reply",
+          "ref": "in-45"
+        },
+        "at": 7680,
+        "by": "conversation",
+        "id": "m229",
+        "replaced": null
+      },
+      "thread_summary": {
+        "value": {
+          "lines": [
+            "d04 11:00 we sent: intro citing DH-C1,DH-C2,DH-C7",
+            "d04 17:29 they wrote: Maybe 15 to 20 items. Who reviews the code it writes before "
+          ],
+          "covers": 2
+        },
+        "source": {
+          "kind": "compaction",
+          "ref": "2 messages"
+        },
+        "at": 8100,
+        "by": "context",
+        "id": "m266",
+        "replaced": null
+      },
+      "fact:security": {
+        "value": "answered: Nothing formal for a pilot this size. Happy to book the call.",
+        "source": {
+          "kind": "reply",
+          "ref": "in-46"
+        },
+        "at": 8100,
+        "by": "conversation",
+        "id": "m267",
+        "replaced": null
+      }
+    },
+    "p-oakmoss-leo": {
+      "fit": {
+        "value": {
+          "product": "delivery-harness",
+          "signals": [
+            "backlog",
+            "small_team",
+            "rules_heavy",
+            "node_or_greenfield",
+            "has_budget"
+          ],
+          "score": 5
+        },
+        "source": {
+          "kind": "directory",
+          "ref": "oakmoss"
+        },
+        "at": 7740,
+        "by": "research",
+        "id": "m249",
+        "replaced": null
+      },
+      "fact:backlog": {
+        "value": "20 items",
+        "source": {
+          "kind": "reply",
+          "ref": "in-52"
+        },
+        "at": 8100,
+        "by": "conversation",
+        "id": "m263",
+        "replaced": null
+      },
+      "fact:stack": {
+        "value": "java; must live in the existing codebase",
+        "source": {
+          "kind": "reply",
+          "ref": "in-54"
+        },
+        "at": 9120,
+        "by": "conversation",
+        "id": "m277",
+        "replaced": null
+      }
+    },
+    "p-pinecone-zoe": {
+      "fit": {
+        "value": {
+          "product": "delivery-harness",
+          "signals": [
+            "backlog",
+            "small_team",
+            "rules_heavy",
+            "node_or_greenfield",
+            "has_budget"
+          ],
+          "score": 5
+        },
+        "source": {
+          "kind": "directory",
+          "ref": "pinecone"
+        },
+        "at": 7740,
+        "by": "research",
+        "id": "m250",
+        "replaced": null
+      },
+      "fact:backlog": {
+        "value": "20 items",
+        "source": {
+          "kind": "reply",
+          "ref": "in-53"
+        },
+        "at": 9120,
+        "by": "conversation",
+        "id": "m279",
+        "replaced": null
+      },
+      "fact:stack": {
+        "value": "a new service is acceptable",
+        "source": {
+          "kind": "reply",
+          "ref": "in-56"
+        },
+        "at": 10560,
+        "by": "conversation",
+        "id": "m307",
+        "replaced": null
+      }
+    },
+    "p-quill-nina": {
+      "fit": {
+        "value": {
+          "product": "delivery-harness",
+          "signals": [
+            "backlog",
+            "small_team",
+            "rules_heavy",
+            "node_or_greenfield",
+            "has_budget"
+          ],
+          "score": 5
+        },
+        "source": {
+          "kind": "directory",
+          "ref": "quill"
+        },
+        "at": 7740,
+        "by": "research",
+        "id": "m251",
+        "replaced": null
+      }
+    },
+    "p-rowan-omar": {
+      "fit": {
+        "value": {
+          "product": "delivery-harness",
+          "signals": [
+            "backlog",
+            "small_team",
+            "rules_heavy",
+            "node_or_greenfield",
+            "has_budget"
+          ],
+          "score": 5
+        },
+        "source": {
+          "kind": "directory",
+          "ref": "rowan"
+        },
+        "at": 7740,
+        "by": "research",
+        "id": "m252",
+        "replaced": null
+      }
+    },
+    "p-sorrel-ellis": {
+      "fit": {
+        "value": {
+          "product": "delivery-harness",
+          "signals": [
+            "backlog",
+            "small_team",
+            "rules_heavy",
+            "node_or_greenfield",
+            "has_budget"
+          ],
+          "score": 5
+        },
+        "source": {
+          "kind": "directory",
+          "ref": "sorrel"
+        },
+        "at": 9180,
+        "by": "research",
+        "id": "m294",
+        "replaced": null
+      }
+    },
+    "p-vale-ruth": {
+      "fit": {
+        "value": {
+          "product": "mold-review",
+          "signals": [
+            "rules_in_heads",
+            "pre_build",
+            "ops_heavy",
+            "has_budget"
+          ],
+          "score": 4
+        },
+        "source": {
+          "kind": "directory",
+          "ref": "vale"
+        },
+        "at": 10620,
+        "by": "research",
+        "id": "m310",
+        "replaced": null
+      },
+      "fact:rules": {
+        "value": "rules live in people's heads or spreadsheets",
+        "source": {
+          "kind": "reply",
+          "ref": "in-59"
+        },
+        "at": 11220,
+        "by": "conversation",
+        "id": "m326",
+        "replaced": null
+      },
+      "fact:decision": {
+        "value": "answered: I can decide on a pilot that size myself. This sounds useful. Happy to set up a call with the owner.",
+        "source": {
+          "kind": "reply",
+          "ref": "in-62"
+        },
+        "at": 12660,
+        "by": "conversation",
+        "id": "m353",
+        "replaced": null
+      }
+    },
+    "p-willow-tom": {
+      "fit": {
+        "value": {
+          "product": "mold-review",
+          "signals": [
+            "rules_in_heads",
+            "pre_build",
+            "ops_heavy",
+            "has_budget"
+          ],
+          "score": 4
+        },
+        "source": {
+          "kind": "directory",
+          "ref": "willow"
+        },
+        "at": 10620,
+        "by": "research",
+        "id": "m311",
+        "replaced": null
+      },
+      "fact:rules": {
+        "value": "answered: Mostly in people's heads, honestly. How often does it get things wrong? I would want real numbers.",
+        "source": {
+          "kind": "reply",
+          "ref": "in-60"
+        },
+        "at": 12000,
+        "by": "conversation",
+        "id": "m332",
+        "replaced": null
+      },
+      "fact:decision": {
+        "value": "answered: I can decide on a pilot that size myself. Good, thanks for the straight answers. I would like to set up a call.",
+        "source": {
+          "kind": "reply",
+          "ref": "in-64"
+        },
+        "at": 13440,
+        "by": "conversation",
+        "id": "m356",
+        "replaced": null
+      }
+    },
+    "p-yarrow-ali": {
+      "fit": {
+        "value": {
+          "product": "mold-review",
+          "signals": [
+            "rules_in_heads",
+            "pre_build",
+            "ops_heavy",
+            "has_budget"
+          ],
+          "score": 4
+        },
+        "source": {
+          "kind": "directory",
+          "ref": "yarrow"
+        },
+        "at": 10620,
+        "by": "research",
+        "id": "m312",
+        "replaced": null
+      },
+      "fact:rules": {
+        "value": "answered: I can decide on a pilot that size myself. Good, thanks for the straight answers. I would like to set up a call.",
+        "source": {
+          "kind": "reply",
+          "ref": "in-66"
+        },
+        "at": 16560,
+        "by": "conversation",
+        "id": "m374",
+        "replaced": null
+      },
+      "fact:decision": {
+        "value": "answered: I can decide on a pilot that size myself. Good, thanks for the straight answers. I would like to set up a call.",
+        "source": {
+          "kind": "reply",
+          "ref": "in-66"
+        },
+        "at": 16560,
+        "by": "conversation",
+        "id": "m375",
+        "replaced": null
+      }
+    },
+    "p-zinnia-kim": {
+      "fit": {
+        "value": {
+          "product": "mold-review",
+          "signals": [
+            "rules_in_heads",
+            "pre_build",
+            "ops_heavy",
+            "has_budget"
+          ],
+          "score": 4
+        },
+        "source": {
+          "kind": "directory",
+          "ref": "zinnia"
+        },
+        "at": 10620,
+        "by": "research",
+        "id": "m313",
+        "replaced": null
+      },
+      "fact:rules": {
+        "value": "answered: Mostly in people's heads, honestly. What does it cost?",
+        "source": {
+          "kind": "reply",
+          "ref": "in-61"
+        },
+        "at": 12000,
+        "by": "conversation",
+        "id": "m329",
+        "replaced": null
+      },
+      "fact:decision": {
+        "value": "answered: That is more than we can spend; we'll pass. I can decide on a pilot that size myself.",
+        "source": {
+          "kind": "reply",
+          "ref": "in-63"
+        },
+        "at": 12600,
+        "by": "conversation",
+        "id": "m351",
+        "replaced": null
+      }
+    }
+  },
+  "business": {
+    "business": {
+      "trust:T-intro": {
+        "value": {
+          "clean_approvals": 6,
+          "last": "apr-7",
+          "counted": [
+            "apr-1",
+            "apr-2",
+            "apr-3",
+            "apr-4",
+            "apr-5",
+            "apr-6",
+            "apr-7"
+          ]
+        },
+        "source": {
+          "kind": "owner",
+          "ref": "apr-7"
+        },
+        "at": 900,
+        "by": "worker",
+        "id": "m21",
+        "replaced": "m19"
+      },
+      "owner_edit:T-intro:012445": {
+        "value": {
+          "find": "What it has shown so far:",
+          "replace": "What we can show you, with the file behind each point:",
+          "lesson": "Say what the evidence is and where it is, not that the product 'has shown' something"
+        },
+        "source": {
+          "kind": "owner",
+          "ref": "apr-1"
+        },
+        "at": 720,
+        "by": "worker",
+        "id": "m12",
+        "replaced": null
+      },
+      "trust:T-answer": {
+        "value": {
+          "clean_approvals": 5,
+          "last": "apr-12",
+          "counted": [
+            "apr-8",
+            "apr-9",
+            "apr-10",
+            "apr-11",
+            "apr-12"
+          ]
+        },
+        "source": {
+          "kind": "owner",
+          "ref": "apr-12"
+        },
+        "at": 3360,
+        "by": "worker",
+        "id": "m62",
+        "replaced": "m51"
+      },
+      "trust:T-book": {
+        "value": {
+          "clean_approvals": 7,
+          "last": "apr-22",
+          "counted": [
+            "apr-13",
+            "apr-15",
+            "apr-17",
+            "apr-19",
+            "apr-20",
+            "apr-21",
+            "apr-22"
+          ]
+        },
+        "source": {
+          "kind": "owner",
+          "ref": "apr-22"
+        },
+        "at": 6420,
+        "by": "worker",
+        "id": "m221",
+        "replaced": "m218"
+      },
+      "trust:T-decline": {
+        "value": {
+          "clean_approvals": 3,
+          "last": "apr-24",
+          "counted": [
+            "apr-14",
+            "apr-23",
+            "apr-24"
+          ]
+        },
+        "source": {
+          "kind": "owner",
+          "ref": "apr-24"
+        },
+        "at": 7860,
+        "by": "worker",
+        "id": "m261",
+        "replaced": "m224"
+      },
+      "trust:T-handoff": {
+        "value": {
+          "clean_approvals": 2,
+          "last": "apr-26",
+          "counted": [
+            "apr-16",
+            "apr-26"
+          ]
+        },
+        "source": {
+          "kind": "owner",
+          "ref": "apr-26"
+        },
+        "at": 12180,
+        "by": "worker",
+        "id": "m342",
+        "replaced": "m186"
+      },
+      "trust:T-follow": {
+        "value": {
+          "clean_approvals": 3,
+          "last": "apr-28",
+          "counted": [
+            "apr-25",
+            "apr-27",
+            "apr-28"
+          ]
+        },
+        "source": {
+          "kind": "owner",
+          "ref": "apr-28"
+        },
+        "at": 12240,
+        "by": "worker",
+        "id": "m345",
+        "replaced": "m344"
+      }
+    },
+    "suppression": {
+      "36320d76b5001974": {
+        "value": {
+          "reason": "opted out"
+        },
+        "source": {
+          "kind": "reply",
+          "ref": "in-17"
+        },
+        "at": 3720,
+        "by": "conversation",
+        "id": "m84",
+        "replaced": null
+      },
+      "company:brightwater": {
+        "value": {
+          "reason": "company asked to be left alone"
+        },
+        "source": {
+          "kind": "reply",
+          "ref": "in-17"
+        },
+        "at": 3720,
+        "by": "conversation",
+        "id": "m85",
+        "replaced": null
+      },
+      "92a37d06d5e0143b": {
+        "value": {
+          "reason": "opted out"
+        },
+        "source": {
+          "kind": "reply",
+          "ref": "in-33"
+        },
+        "at": 5160,
+        "by": "conversation",
+        "id": "m149",
+        "replaced": null
+      }
+    }
+  }
+}

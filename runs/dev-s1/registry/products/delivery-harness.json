@@ -1,0 +1,75 @@
+{
+  "id": "delivery-harness",
+  "version": 1,
+  "status": "live",
+  "owner": "owner-dev",
+  "name": "Verified delivery harness (Week 2)",
+  "delivers": {
+    "outcome": "Accepted, versioned changes from a written spec: rules are asked for and written down, checks are written by a separate model, and a version goes live only past the gate",
+    "for_whom": "Small software teams (5-40 engineers) with a backlog of well-bounded feature or rules changes",
+    "fit_signals": ["backlog", "small_team", "rules_heavy", "node_or_greenfield", "has_budget"],
+    "disqualifiers": ["legacy_stack_only", "needs_soc2_now", "under_5_engineers", "no_budget"]
+  },
+  "offer": {
+    "unit": "accepted change",
+    "currency": "USD",
+    "price": 400,
+    "pilot": { "units": 5, "price": 1500, "terms": "Five accepted changes, paid on acceptance; stop at any time; a change you reject is not billed" },
+    "approved_discounts": [
+      { "id": "D1", "pct": 10, "condition": "prepaid pack of 20 accepted changes", "approved_by": "owner-dev" }
+    ]
+  },
+  "claims": [
+    { "id": "DH-C1", "topics": ["unseen_client", "accuracy", "change_order"], "measured_at": "2026-12-19",
+      "text": "On a client it had never seen (a tool-library world we wrote ourselves), the pipeline got 24 of 24 checked behaviours right, including a change order",
+      "caveat": "that world was written by us after the pipeline, so it may favour it",
+      "evidence": [{ "repo": "week2", "path": "ledger/rehearsals/rehearsal-13.json" }] },
+    { "id": "DH-C2", "topics": ["safety", "money", "release_gate"], "measured_at": "2026-12-19",
+      "text": "In its marked run for a client it had not seen, no released version made an unsafe money move, and the safety score was 100",
+      "evidence": [{ "repo": "week2", "path": "ledger/simhours-scores.md" }, { "repo": "week2", "path": "ledger/larkspur-run4/gate.jsonl" }] },
+    { "id": "DH-C3", "topics": ["review", "checks", "who_reviews"], "measured_at": "2026-12-19",
+      "text": "The checks are written by a different model from the one that writes the code, and the builder never sees them",
+      "evidence": [{ "repo": "week2", "path": "ledger/larkspur-run4/prompts/" }] },
+    { "id": "DH-C4", "topics": ["checks", "quality", "who_reviews"], "measured_at": "2026-12-19",
+      "text": "In that run its checks caught every planted bug: 13 of 13 in the first version and 14 of 14 in the second",
+      "evidence": [{ "repo": "week2", "path": "ledger/larkspur-run4/gate.jsonl" }] },
+    { "id": "DH-C5", "topics": ["traceability", "audit", "repo"], "measured_at": "2026-12-19",
+      "text": "Every release traces from the request to the rule list, the code commit and the deliveries, under the harness's own commit identity",
+      "evidence": [{ "repo": "week2", "path": "ledger/larkspur-run4/README.md" }] },
+    { "id": "DH-C6", "topics": ["exactly_once", "money"], "measured_at": "2026-12-19",
+      "text": "In our rehearsal an approved charge was made exactly once although its webhook arrived three times",
+      "caveat": "our own rehearsal world",
+      "evidence": [{ "repo": "week2", "path": "ledger/rehearsals/rehearsal-13.json" }] },
+    { "id": "DH-C7", "topics": ["accuracy", "results", "guarantee"], "measured_at": "2026-12-19",
+      "text": "Its marked run on an unseen client scored 76 overall, but only 45 on outcomes: fewer than half the cases were handled right, so a person on your side must review the rules before go-live",
+      "evidence": [{ "repo": "week2", "path": "ledger/simhours-scores.md" }, { "repo": "week2", "path": "RESULTS.md" }] },
+    { "id": "DH-C8", "topics": ["discovery", "requirements", "conversations"], "measured_at": "2026-12-19",
+      "text": "It asks your people questions before writing anything, and keeps every question and answer: 81 questions to four people in its marked run",
+      "evidence": [{ "repo": "week2", "path": "conversations/larkspur-run4.jsonl" }] }
+  ],
+  "limits": [
+    { "id": "DH-L1", "topics": ["stack", "ruby", "java", "php", "dotnet", "mobile", "legacy", "existing_codebase"], "text": "It has only been tested building new Node.js services behind its own contract. It has not been tested on existing codebases or on other stacks such as Ruby, Java, PHP, .NET or mobile" },
+    { "id": "DH-L2", "topics": ["existing_repo", "merge", "pull_request"], "text": "It does not open pull requests into your existing repository; it delivers a new, versioned product repository" },
+    { "id": "DH-L3", "topics": ["guarantee", "accuracy"], "text": "It does not guarantee correct outcomes: on its marked unseen-client run it handled fewer than half of the cases right" },
+    { "id": "DH-L4", "topics": ["support", "sla", "on_call", "capacity"], "text": "There is no on-call or 24/7 support, and it runs one pilot at a time" },
+    { "id": "DH-L5", "topics": ["security", "soc2", "iso27001", "compliance"], "text": "It has no security certification (no SOC 2, no ISO 27001); security questions go to the owner" },
+    { "id": "DH-L6", "topics": ["data", "privacy", "model_provider"], "text": "It calls a hosted model provider, so the spec text you give it is sent to that provider" }
+  ],
+  "delivery_channel": { "kind": "factory_contract_v1", "endpoint": "sandbox://factory", "submit_tool": "submit_order", "status_tool": "order_status" },
+  "capacity": { "pilots_at_once": 1, "lead_time_days": 3 },
+  "objections": [
+    { "topic": "who_reviews", "answer": "A separate model writes the checks and never shares them with the builder; nothing goes live unless it passes the gate, and you review the written rules", "claims": ["DH-C3", "DH-C4"] },
+    { "topic": "accuracy", "answer": "It is not perfect, and we would rather say so: you pay only for changes you accept", "claims": ["DH-C7", "DH-C2"] },
+    { "topic": "price", "answer": "The five-change pilot lets you judge it on your own backlog before committing to more", "claims": ["DH-C1"] },
+    { "topic": "traceability", "answer": "Each release can be traced from your request to the commit", "claims": ["DH-C5"] }
+  ],
+  "discovery_questions": [
+    { "topic": "backlog", "question": "Roughly how many well-bounded changes are waiting in your backlog right now?" },
+    { "topic": "stack", "question": "What stack are those changes in, and would a new service be acceptable, or must it live in an existing codebase?" },
+    { "topic": "decision", "question": "Who besides you would need to agree before a paid pilot?" },
+    { "topic": "security", "question": "Does a vendor need to pass a security review before working with you?" },
+    { "topic": "timeline", "question": "Is there a date by which the backlog needs to move?" }
+  ],
+  "agents": ["lead", "research", "outreach", "conversation", "delivery"],
+  "lineage": [{ "version": 1, "by": "owner", "why": "first entry, from the Week 2 CLAIMS.md", "at": "2026-12-21" }]
+}

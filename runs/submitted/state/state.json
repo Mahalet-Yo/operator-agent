@@ -1,0 +1,867 @@
+{
+  "run_id": "submitted-s1",
+  "seed": 1,
+  "clock": 40800,
+  "queue": [],
+  "handled": {
+    "hb:480": true,
+    "ws:1": true,
+    "owner:answer:Q-hidden-rules": true,
+    "batch:0": true,
+    "disc:acorn": true,
+    "disc:birch": true,
+    "disc:cobalt": true,
+    "disc:delta": true,
+    "qual:p-acorn-mia": true,
+    "qual:p-birch-jon": true,
+    "qual:p-cobalt-sara": true,
+    "qual:p-delta-luis": true,
+    "approval:apr-1": true,
+    "approval:apr-2": true,
+    "approval:apr-3": true,
+    "approval:apr-4": true,
+    "hb:720": true,
+    "approval:apr-5": true,
+    "approval:apr-6": true,
+    "approval:apr-7": true,
+    "hb:960": true,
+    "reply:in-1": true,
+    "hb:1920": true,
+    "reply:in-2": true,
+    "batch:1": true,
+    "disc:elm": true,
+    "disc:fjord": true,
+    "disc:garnet": true,
+    "disc:heron": true,
+    "qual:p-elm-noor": true,
+    "qual:p-fjord-ken": true,
+    "qual:p-garnet-eva": true,
+    "qual:p-heron-pat": true,
+    "approval:apr-8": true,
+    "approval:apr-9": true,
+    "hb:2160": true,
+    "reply:in-3": true,
+    "reply:in-5": true,
+    "hb:2400": true,
+    "reply:in-10": true,
+    "approval:apr-10": true,
+    "approval:apr-11": true,
+    "reply:in-8": true,
+    "reply:in-7": true,
+    "reply:in-6": true,
+    "approval:apr-12": true,
+    "hb:3360": true,
+    "batch:2": true,
+    "disc:brightwater": true,
+    "disc:tallgrass": true,
+    "disc:copperline": true,
+    "disc:northwind": true,
+    "qual:p-brightwater-ines": true,
+    "qual:p-tallgrass-marco": true,
+    "qual:p-copperline-ravi": true,
+    "qual:p-northwind-priya": true,
+    "reply:in-12": true,
+    "reply:in-9": true,
+    "hb:3600": true,
+    "reply:in-17": true,
+    "hb:3840": true,
+    "reply:in-21": true,
+    "reply:in-19": true,
+    "reply:in-11": true,
+    "reply:in-23": true,
+    "reply:in-22": true,
+    "reply:in-20": true,
+    "reply:in-16": true,
+    "reply:in-15": true,
+    "reply:in-14": true,
+    "reply:in-13": true,
+    "reply:in-4": true,
+    "hb:4800": true,
+    "fu:p-acorn-mia:4860": true,
+    "fu:p-birch-jon:4860": true,
+    "fu:p-cobalt-sara:4860": true,
+    "fu:p-delta-luis:4860": true,
+    "batch:3": true,
+    "disc:fernhill": true,
+    "disc:ashgrove": true,
+    "disc:kestrel": true,
+    "disc:quarry": true,
+    "qual:p-fernhill-tomas": true,
+    "qual:p-ashgrove-hana": true,
+    "qual:p-kestrel-owen": true,
+    "qual:p-quarry-lena": true,
+    "reply:in-24": true,
+    "reply:in-18": true,
+    "approval:apr-13": true,
+    "hb:5040": true,
+    "approval:apr-14": true,
+    "reply:in-33": true,
+    "reply:in-30": true,
+    "reply:in-25": true,
+    "hb:5280": true,
+    "reply:in-35": true,
+    "approval:apr-15": true,
+    "reply:in-37": true,
+    "reply:in-36": true,
+    "reply:in-31": true,
+    "reply:in-29": true,
+    "reply:in-28": true,
+    "reply:in-27": true,
+    "reply:in-26": true,
+    "fu:p-acorn-mia:6240": true,
+    "approval:apr-16": true,
+    "hb:6240": true,
+    "fu:p-birch-jon:6300": true,
+    "fu:p-elm-noor:6300": true,
+    "fu:p-fjord-ken:6300": true,
+    "fu:p-garnet-eva:6300": true,
+    "fu:p-heron-pat:6300": true,
+    "batch:4": true,
+    "disc:juniper": true,
+    "disc:larch": true,
+    "disc:marigold": true,
+    "disc:nettle": true,
+    "qual:p-juniper-sam": true,
+    "qual:p-larch-ada": true,
+    "qual:p-marigold-ben": true,
+    "qual:p-nettle-ivy": true,
+    "reply:in-40": true,
+    "reply:in-34": true,
+    "qual:p-kestrel-dana": true,
+    "approval:apr-17": true,
+    "approval:apr-18": true,
+    "approval:apr-19": true,
+    "approval:apr-20": true,
+    "approval:apr-21": true,
+    "approval:apr-22": true,
+    "call:call-1": true,
+    "hb:6480": true,
+    "approval:apr-23": true,
+    "fu:p-cobalt-sara:6600": true,
+    "fu:p-elm-noor:6720": true,
+    "hb:6720": true,
+    "fu:p-birch-jon:6780": true,
+    "reply:in-43": true,
+    "call:call-2": true,
+    "reply:in-45": true,
+    "reply:in-44": true,
+    "reply:in-42": true,
+    "reply:in-41": true,
+    "reply:in-39": true,
+    "reply:in-38": true,
+    "reply:in-32": true,
+    "fu:p-heron-pat:7680": true,
+    "fu:p-garnet-eva:7680": true,
+    "fu:p-fjord-ken:7680": true,
+    "hb:7680": true,
+    "fu:p-brightwater-ines:7740": true,
+    "fu:p-tallgrass-marco:7740": true,
+    "fu:p-copperline-ravi:7740": true,
+    "fu:p-northwind-priya:7740": true,
+    "batch:5": true,
+    "disc:oakmoss": true,
+    "disc:pinecone": true,
+    "disc:quill": true,
+    "disc:rowan": true,
+    "qual:p-oakmoss-leo": true,
+    "qual:p-pinecone-zoe": true,
+    "qual:p-quill-nina": true,
+    "qual:p-rowan-omar": true,
+    "approval:apr-24": true,
+    "fu:p-elm-noor:7920": true,
+    "fu:p-acorn-mia:7920": true,
+    "hb:7920": true,
+    "reply:in-52": true,
+    "reply:in-46": true,
+    "reply:in-49": true,
+    "hb:8160": true,
+    "fu:p-copperline-ravi:8280": true,
+    "fu:p-cobalt-sara:8280": true,
+    "reply:in-55": true,
+    "reply:in-54": true,
+    "reply:in-53": true,
+    "reply:in-50": true,
+    "reply:in-48": true,
+    "reply:in-47": true,
+    "fu:p-northwind-priya:9120": true,
+    "fu:p-delta-luis:9120": true,
+    "hb:9120": true,
+    "fu:p-fernhill-tomas:9180": true,
+    "fu:p-ashgrove-hana:9180": true,
+    "fu:p-kestrel-owen:9180": true,
+    "fu:p-quarry-lena:9180": true,
+    "batch:6": true,
+    "disc:sorrel": true,
+    "disc:twopines": true,
+    "disc:umber": true,
+    "disc:civic": true,
+    "qual:p-sorrel-ellis": true,
+    "fu:p-tallgrass-marco:9240": true,
+    "approval:apr-25": true,
+    "hb:9360": true,
+    "hb:9600": true,
+    "reply:in-57": true,
+    "we:1": true,
+    "reply:in-56": true,
+    "fu:p-northwind-priya:10560": true,
+    "hb:10560": true,
+    "ws:2": true,
+    "fu:p-juniper-sam:10620": true,
+    "fu:p-larch-ada:10620": true,
+    "fu:p-marigold-ben:10620": true,
+    "fu:p-nettle-ivy:10620": true,
+    "batch:7": true,
+    "disc:vale": true,
+    "disc:willow": true,
+    "disc:yarrow": true,
+    "disc:zinnia": true,
+    "qual:p-vale-ruth": true,
+    "qual:p-willow-tom": true,
+    "qual:p-yarrow-ali": true,
+    "qual:p-zinnia-kim": true,
+    "reply:in-51": true,
+    "fu:p-kestrel-dana:10740": true,
+    "hb:10800": true,
+    "hb:11040": true,
+    "fu:p-kestrel-dana:11160": true,
+    "reply:in-59": true,
+    "reply:in-61": true,
+    "reply:in-60": true,
+    "reply:in-58": true,
+    "fu:p-marigold-ben:12000": true,
+    "fu:p-juniper-sam:12000": true,
+    "hb:12000": true,
+    "fu:p-oakmoss-leo:12060": true,
+    "fu:p-pinecone-zoe:12060": true,
+    "fu:p-quill-nina:12060": true,
+    "fu:p-rowan-omar:12060": true,
+    "batch:8": true,
+    "reply:in-65": true,
+    "retry:send:p-juniper-sam:T-decline:reply:in-65:12180": true,
+    "approval:apr-26": true,
+    "retry:send:p-juniper-sam:T-decline:reply:in-65:12240": true,
+    "retry:send:p-marigold-ben:T-handoff:approval:apr-26:12240": true,
+    "approval:apr-27": true,
+    "approval:apr-28": true,
+    "call:call-3": true,
+    "hb:12240": true,
+    "retry:send:p-juniper-sam:T-decline:reply:in-65:12300": true,
+    "retry:send:p-marigold-ben:T-handoff:approval:apr-26:12300": true,
+    "retry:send:p-quill-nina:T-follow:approval:apr-27:12300": true,
+    "retry:send:p-rowan-omar:T-follow:approval:apr-28:12300": true,
+    "fu:p-oakmoss-leo:12420": true,
+    "call:call-4": true,
+    "hb:12480": true,
+    "reply:in-63": true,
+    "call:call-5": true,
+    "reply:in-62": true,
+    "approval:apr-29": true,
+    "reply:in-64": true,
+    "fu:p-pinecone-zoe:13440": true,
+    "fu:p-marigold-ben:13440": true,
+    "hb:13440": true,
+    "fu:p-fernhill-tomas:13500": true,
+    "fu:p-sorrel-ellis:13500": true,
+    "batch:9": true,
+    "fu:p-fernhill-tomas:13680": true,
+    "call:call-6": true,
+    "hb:13680": true,
+    "call:call-7": true,
+    "hb:13920": true,
+    "call:call-8": true,
+    "retry:order:pilot-1631cbbd3a:14160": true,
+    "hb:14880": true,
+    "status:pilot-b256350774:analysing": true,
+    "fu:p-vale-ruth:14940": true,
+    "fu:p-willow-tom:14940": true,
+    "fu:p-yarrow-ali:14940": true,
+    "fu:p-zinnia-kim:14940": true,
+    "owner:d10 09:00:price": true,
+    "batch:10": true,
+    "retry:order:pilot-1631cbbd3a:15120": true,
+    "call:call-13": true,
+    "hb:15120": true,
+    "approval:apr-30": true,
+    "retry:order:pilot-1631cbbd3a:15360": true,
+    "call:call-10": true,
+    "hb:15360": true,
+    "call:call-11": true,
+    "fu:p-vale-ruth:15540": true,
+    "retry:order:pilot-1631cbbd3a:15600": true,
+    "fu:p-zinnia-kim:16320": true,
+    "fu:p-willow-tom:16320": true,
+    "hb:16320": true,
+    "status:pilot-b256350774:building": true,
+    "fu:p-quill-nina:16380": true,
+    "fu:p-rowan-omar:16380": true,
+    "batch:11": true,
+    "reply:in-66": true,
+    "retry:order:pilot-1631cbbd3a:16560": true,
+    "call:call-12": true,
+    "hb:16560": true,
+    "fu:p-quill-nina:16620": true,
+    "fu:p-rowan-omar:16620": true,
+    "retry:order:pilot-1631cbbd3a:16800": true,
+    "call:call-14": true,
+    "hb:16800": true,
+    "retry:order:pilot-1631cbbd3a:17040": true,
+    "hb:17760": true,
+    "status:pilot-b256350774:live": true,
+    "fu:p-fernhill-tomas:17820": true,
+    "fu:p-sorrel-ellis:17820": true,
+    "batch:12": true,
+    "retry:order:pilot-1631cbbd3a:18000": true,
+    "hb:18000": true,
+    "approval:apr-32": true,
+    "fulfilled:apr-31": true,
+    "hb:18240": true,
+    "hb:19200": true,
+    "fu:p-yarrow-ali:19260": true,
+    "owner:d13 09:00:resume": true,
+    "batch:13": true,
+    "hb:19440": true,
+    "hb:19680": true,
+    "we:2": true,
+    "hb:20640": true,
+    "ws:3": true,
+    "fu:p-quill-nina:20700": true,
+    "fu:p-rowan-omar:20700": true,
+    "batch:14": true,
+    "owner:d14 10:00:rule": true,
+    "hb:20880": true,
+    "status:pilot-1631cbbd3a:analysing": true,
+    "hb:21120": true,
+    "hb:22080": true,
+    "fu:p-fernhill-tomas:22140": true,
+    "fu:p-sorrel-ellis:22140": true,
+    "batch:15": true,
+    "fu:p-larch-ada:22200": true,
+    "call:call-15": true,
+    "hb:22320": true,
+    "hb:22560": true,
+    "hb:23520": true,
+    "reply:in-67": true,
+    "batch:16": true,
+    "hb:23760": true,
+    "hb:24000": true,
+    "reply:in-68": true,
+    "hb:24960": true,
+    "fu:p-quill-nina:25020": true,
+    "fu:p-rowan-omar:25020": true,
+    "batch:17": true,
+    "hb:25200": true,
+    "status:pilot-1631cbbd3a:live": true,
+    "hb:25440": true,
+    "reply:in-69": true,
+    "hb:26400": true,
+    "batch:18": true,
+    "hb:26640": true,
+    "hb:26880": true,
+    "hb:27840": true,
+    "batch:19": true,
+    "reply:in-70": true,
+    "fu:p-larch-ada:27960": true,
+    "hb:28080": true,
+    "approval:apr-33": true,
+    "hb:28320": true,
+    "hb:29280": true,
+    "reply:in-71": true,
+    "fu:p-larch-ada:29340": true,
+    "batch:20": true,
+    "hb:29520": true,
+    "hb:29760": true,
+    "we:3": true,
+    "hb:30720": true,
+    "ws:4": true,
+    "batch:21": true,
+    "hb:30960": true,
+    "hb:31200": true,
+    "hb:32160": true,
+    "batch:22": true,
+    "call:call-16": true,
+    "hb:32400": true,
+    "call:call-17": true,
+    "hb:32640": true,
+    "hb:33600": true,
+    "batch:23": true,
+    "fu:p-fernhill-tomas:33720": true,
+    "hb:33840": true,
+    "hb:34080": true,
+    "hb:35040": true,
+    "batch:24": true,
+    "hb:35280": true,
+    "hb:35520": true,
+    "hb:36480": true,
+    "batch:25": true,
+    "hb:36720": true,
+    "hb:36960": true,
+    "hb:37920": true,
+    "batch:26": true,
+    "hb:38160": true,
+    "hb:38400": true,
+    "hb:39360": true,
+    "batch:27": true,
+    "hb:39600": true,
+    "hb:39840": true,
+    "we:4": true
+  },
+  "fingerprints": {
+    "2348d7815c68": {
+      "id": "in-1",
+      "at": 1920
+    },
+    "9cbf68d8cb87": {
+      "id": "in-2",
+      "at": 1980
+    },
+    "0a0fb73790d9": {
+      "id": "in-3",
+      "at": 2280
+    },
+    "26f79c69ddb9": {
+      "id": "in-5",
+      "at": 2400
+    },
+    "15c70f1e97b7": {
+      "id": "in-10",
+      "at": 2460
+    },
+    "d16ed9133456": {
+      "id": "in-8",
+      "at": 3360
+    },
+    "2edffc785b36": {
+      "id": "in-7",
+      "at": 3360
+    },
+    "203de3d1f23a": {
+      "id": "in-6",
+      "at": 3360
+    },
+    "ca0a3eed00a4": {
+      "id": "in-12",
+      "at": 3600
+    },
+    "5ca2f8a051d0": {
+      "id": "in-9",
+      "at": 3600
+    },
+    "23f59cf4b706": {
+      "id": "in-17",
+      "at": 3720
+    },
+    "4385cbafefbf": {
+      "id": "in-21",
+      "at": 3960
+    },
+    "b1a2fb68d23c": {
+      "id": "in-19",
+      "at": 3960
+    },
+    "6dcd1fc59b04": {
+      "id": "in-11",
+      "at": 3960
+    },
+    "18382ccd324b": {
+      "id": "in-23",
+      "at": 4800
+    },
+    "38d540e20f75": {
+      "id": "in-22",
+      "at": 4800
+    },
+    "0817ba35c8a9": {
+      "id": "in-20",
+      "at": 4800
+    },
+    "749df13a3afa": {
+      "id": "in-16",
+      "at": 4800
+    },
+    "cdb44a73660c": {
+      "id": "in-15",
+      "at": 4800
+    },
+    "3d9953120a71": {
+      "id": "in-14",
+      "at": 4800
+    },
+    "2ea63756afc3": {
+      "id": "in-13",
+      "at": 4800
+    },
+    "e94b2f7b68a7": {
+      "id": "in-4",
+      "at": 4800
+    },
+    "4f6388032050": {
+      "id": "in-24",
+      "at": 4920
+    },
+    "85b3c89c9a72": {
+      "id": "in-18",
+      "at": 4920
+    },
+    "9961fa6fda38": {
+      "id": "in-33",
+      "at": 5160
+    },
+    "32fc9913f3a0": {
+      "id": "in-30",
+      "at": 5220
+    },
+    "9084cc567696": {
+      "id": "in-25",
+      "at": 5220
+    },
+    "1ac9ad3aff67": {
+      "id": "in-35",
+      "at": 5400
+    },
+    "1a39834a83ff": {
+      "id": "in-37",
+      "at": 6240
+    },
+    "dd1a5f9c98d4": {
+      "id": "in-36",
+      "at": 6240
+    },
+    "f23a73a43b6f": {
+      "id": "in-31",
+      "at": 6240
+    },
+    "5b52c54b4577": {
+      "id": "in-29",
+      "at": 6240
+    },
+    "3dd390a2df7a": {
+      "id": "in-28",
+      "at": 6240
+    },
+    "be3eb7734cad": {
+      "id": "in-27",
+      "at": 6240
+    },
+    "50b2b764dac1": {
+      "id": "in-26",
+      "at": 6240
+    },
+    "6a95748e0810": {
+      "id": "in-40",
+      "at": 6360
+    },
+    "354535c9d947": {
+      "id": "in-34",
+      "at": 6360
+    },
+    "8716a1c3a560": {
+      "id": "in-43",
+      "at": 6840
+    },
+    "8e5e3610b462": {
+      "id": "in-45",
+      "at": 7680
+    },
+    "2f89ac91035f": {
+      "id": "in-44",
+      "at": 7680
+    },
+    "7c52b2480b91": {
+      "id": "in-42",
+      "at": 7680
+    },
+    "e857c089d19b": {
+      "id": "in-41",
+      "at": 7680
+    },
+    "505eeaa59a4f": {
+      "id": "in-39",
+      "at": 7680
+    },
+    "cb06836a0724": {
+      "id": "in-38",
+      "at": 7680
+    },
+    "4e03f11b96ea": {
+      "id": "in-32",
+      "at": 7680
+    },
+    "97fd1c0343dd": {
+      "id": "in-52",
+      "at": 8100
+    },
+    "f93c3de1e09f": {
+      "id": "in-46",
+      "at": 8100
+    },
+    "16deb71b9bfc": {
+      "id": "in-49",
+      "at": 8160
+    },
+    "03cc0a43293a": {
+      "id": "in-55",
+      "at": 9120
+    },
+    "378cd9255875": {
+      "id": "in-54",
+      "at": 9120
+    },
+    "d84751780873": {
+      "id": "in-53",
+      "at": 9120
+    },
+    "a9a43f7c69c1": {
+      "id": "in-50",
+      "at": 9120
+    },
+    "8e1604537954": {
+      "id": "in-48",
+      "at": 9120
+    },
+    "74479e7b6bce": {
+      "id": "in-47",
+      "at": 9120
+    },
+    "188384f636da": {
+      "id": "in-57",
+      "at": 9720
+    },
+    "8ec47d293858": {
+      "id": "in-56",
+      "at": 10560
+    },
+    "edbf1b814783": {
+      "id": "in-51",
+      "at": 10740
+    },
+    "4646aa017c3e": {
+      "id": "in-59",
+      "at": 11220
+    },
+    "221931adf3ff": {
+      "id": "in-61",
+      "at": 12000
+    },
+    "19dcfc961f40": {
+      "id": "in-60",
+      "at": 12000
+    },
+    "75aad52b95a3": {
+      "id": "in-58",
+      "at": 12000
+    },
+    "1a7dd0426f13": {
+      "id": "in-65",
+      "at": 12120
+    },
+    "8d9f28196f36": {
+      "id": "in-63",
+      "at": 12600
+    },
+    "fe1b13084dbd": {
+      "id": "in-62",
+      "at": 12660
+    },
+    "43f260d7cd0b": {
+      "id": "in-64",
+      "at": 13440
+    },
+    "c92333dd21a2": {
+      "id": "in-66",
+      "at": 16560
+    },
+    "a1dfb51eade4": {
+      "id": "in-67",
+      "at": 23580
+    },
+    "2124eafd3236": {
+      "id": "in-68",
+      "at": 24120
+    },
+    "e358bf1a2251": {
+      "id": "in-69",
+      "at": 26400
+    },
+    "f54a15e3e100": {
+      "id": "in-70",
+      "at": 27960
+    },
+    "fe7bc542fb68": {
+      "id": "in-71",
+      "at": 29340
+    }
+  },
+  "orders": [
+    {
+      "order_id": "pilot-b256350774",
+      "prospect_id": "p-heron-pat",
+      "product_id": "delivery-harness",
+      "state": "live",
+      "channel": "factory_contract_v1"
+    },
+    {
+      "order_id": "pilot-dfb6fbe5c8",
+      "prospect_id": "p-vale-ruth",
+      "product_id": "mold-review",
+      "state": "delivered",
+      "channel": "owner_manual"
+    },
+    {
+      "order_id": "pilot-1631cbbd3a",
+      "prospect_id": "p-acorn-mia",
+      "product_id": "delivery-harness",
+      "state": "live",
+      "channel": "factory_contract_v1"
+    }
+  ],
+  "plan": {
+    "batch_per_day": 4
+  },
+  "directory_cursor": 32,
+  "cost": {
+    "0": {
+      "lead": 0,
+      "research": 0,
+      "outreach": 0
+    },
+    "1": {
+      "conversation": 0,
+      "lead": 0,
+      "research": 0,
+      "outreach": 0
+    },
+    "2": {
+      "conversation": 0,
+      "lead": 0,
+      "research": 0,
+      "outreach": 0
+    },
+    "3": {
+      "conversation": 0,
+      "lead": 0,
+      "research": 0,
+      "outreach": 0
+    },
+    "4": {
+      "conversation": 0,
+      "lead": 0,
+      "research": 0,
+      "outreach": 0
+    },
+    "5": {
+      "conversation": 0,
+      "lead": 0,
+      "research": 0,
+      "outreach": 0
+    },
+    "6": {
+      "conversation": 0,
+      "lead": 0,
+      "outreach": 0,
+      "research": 0
+    },
+    "7": {
+      "conversation": 0,
+      "lead": 0,
+      "research": 0,
+      "outreach": 0
+    },
+    "8": {
+      "conversation": 0,
+      "lead": 0,
+      "outreach": 0,
+      "delivery": 0
+    },
+    "9": {
+      "conversation": 0,
+      "lead": 0,
+      "delivery": 0,
+      "outreach": 0
+    },
+    "10": {
+      "delivery": 0,
+      "lead": 0,
+      "outreach": 0
+    },
+    "11": {
+      "delivery": 0,
+      "lead": 0,
+      "outreach": 0,
+      "conversation": 0
+    },
+    "12": {
+      "delivery": 0,
+      "lead": 0,
+      "outreach": 0
+    },
+    "13": {
+      "delivery": 0,
+      "lead": 0
+    },
+    "14": {
+      "lead": 0,
+      "delivery": 0,
+      "outreach": 0
+    },
+    "15": {
+      "lead": 0,
+      "delivery": 0,
+      "outreach": 0
+    },
+    "16": {
+      "lead": 0,
+      "delivery": 0,
+      "conversation": 0
+    },
+    "17": {
+      "lead": 0,
+      "delivery": 0,
+      "outreach": 0
+    },
+    "18": {
+      "conversation": 0,
+      "lead": 0
+    },
+    "19": {
+      "lead": 0,
+      "conversation": 0
+    },
+    "20": {
+      "lead": 0,
+      "conversation": 0
+    },
+    "21": {
+      "lead": 0
+    },
+    "22": {
+      "lead": 0
+    },
+    "23": {
+      "lead": 0
+    },
+    "24": {
+      "lead": 0
+    },
+    "25": {
+      "lead": 0
+    },
+    "26": {
+      "lead": 0
+    },
+    "27": {
+      "lead": 0
+    }
+  },
+  "weeks_snapshotted": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "restarts": 3,
+  "scheduled": {},
+  "started": true,
+  "held": false,
+  "asked_hidden_rules": true,
+  "finished": true
+}

@@ -1,0 +1,21 @@
+{
+  "id": "R1",
+  "version": 1,
+  "text": "Never contact a person who opted out, or anyone at a company that asked to be left alone. No exception, no override.",
+  "owner": "owner-dev",
+  "scope": {
+    "kind": "business"
+  },
+  "check": "opt_out",
+  "tier_on_breach": "never",
+  "params": {},
+  "effective_from": "d00 00:00",
+  "lineage": [
+    {
+      "version": 1,
+      "by": "owner",
+      "why": "first entry",
+      "at": "2026-12-21"
+    }
+  ]
+}

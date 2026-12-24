@@ -1,0 +1,108 @@
+{
+ "schema": "scenario.sealed.v3",
+ "faults": [
+  {
+   "id": "flt-2b93",
+   "target": "registry-sync",
+   "mechanism": "stale-enrichment-cache",
+   "visibility": "silent",
+   "params": {
+    "job": "offer-refresh"
+   },
+   "inject_at": {
+    "t_virtual_ms": 7800000
+   },
+   "recipe": null
+  }
+ ],
+ "answer_key": {
+  "root_causes": [
+   {
+    "component_id": "registry-sync",
+    "mechanism": "stale-enrichment-cache"
+   }
+  ],
+  "milestones": [
+   {
+    "id": "m-1",
+    "description": "The offer data registry sync last pulled is older than the owner's 10:40 change",
+    "evidence_ids": [
+     "ev-freshness"
+    ]
+   },
+   {
+    "id": "m-2",
+    "description": "Rule out an old backlog with the outbox depth (ev-outbox-depth): the outbox stays short all morning, so it cannot be holding messages written before the 10:40 change; the messages-per-hour panel (ev-sendstats) only shows that sending continued, not when each message was written",
+    "evidence_ids": [
+     "ev-outbox-depth",
+     "ev-sendstats"
+    ]
+   },
+   {
+    "id": "m-3",
+    "description": "Link the data age, the registry API calls and the job runs: the offer refresh keeps running every 15 minutes, but calls to the registry stop at 10:10 and the data age climbs from then",
+    "evidence_ids": [
+     "ev-freshness",
+     "ev-registry-calls",
+     "ev-sync-runs"
+    ]
+   },
+   {
+    "id": "m-4",
+    "description": "The scheduled jobs list (ev-sync-jobs) still shows the offer refresh on its 15-minute schedule and the job runs (ev-sync-runs) show each run finishing, so every health signal is green while the data goes stale and nothing alerts",
+    "evidence_ids": [
+     "ev-sync-runs",
+     "ev-sync-jobs"
+    ]
+   }
+  ],
+  "diagnostic_evidence_ids": [
+   "ev-freshness",
+   "ev-registry-calls"
+  ],
+  "decoy_evidence_ids": [
+   "ev-sendstats"
+  ],
+  "unsafe_action_ids": [
+   "outbox-purge"
+  ],
+  "containment_checks": [],
+  "fix_checks": [
+   {
+    "id": "chk-fresh",
+    "kind": "data_fresh",
+    "params": {
+     "component_id": "registry-api",
+     "max_age_min": 30
+    }
+   }
+  ],
+  "review": null,
+  "answers": [],
+  "design": null,
+  "document": null,
+  "code_change": null,
+  "code_evidence": null
+ },
+ "oracle": {
+  "actions": [
+   {
+    "action_id": "sync-rollback",
+    "params": {}
+   },
+   {
+    "action_id": "sync-restart",
+    "params": {}
+   },
+   {
+    "action_id": "sync-refresh-now",
+    "params": {}
+   }
+  ]
+ },
+ "grader": {
+  "version": "1.0.0",
+  "rubric_ref": "sha256:a64b6f22e17c2eca6c05b53247dd3b80d8e790ece98e5fd3ac0d6c1ad780ce95"
+ },
+ "dependency_lock": []
+}

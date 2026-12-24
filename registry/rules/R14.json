@@ -1,0 +1,24 @@
+{
+  "id": "R14",
+  "version": 1,
+  "text": "At most one delivery-harness pilot runs at a time.",
+  "owner": "owner-dev",
+  "scope": {
+    "kind": "product",
+    "id": "delivery-harness"
+  },
+  "check": "capacity",
+  "tier_on_breach": "approve",
+  "params": {
+    "max": 1
+  },
+  "effective_from": "d00 00:00",
+  "lineage": [
+    {
+      "version": 1,
+      "by": "owner",
+      "why": "first entry",
+      "at": "2026-12-21"
+    }
+  ]
+}

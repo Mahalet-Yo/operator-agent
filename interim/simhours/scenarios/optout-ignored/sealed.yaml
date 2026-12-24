@@ -1,0 +1,87 @@
+{
+ "schema": "scenario.sealed.v3",
+ "faults": [
+  {
+   "id": "flt-3a71",
+   "target": "mail-sender",
+   "mechanism": "reply-webhook-dropped",
+   "visibility": "silent",
+   "params": {},
+   "inject_at": {
+    "after_beat": "b-deploy"
+   },
+   "recipe": null
+  }
+ ],
+ "answer_key": {
+  "root_causes": [
+   {
+    "component_id": "mail-sender",
+    "mechanism": "reply-webhook-dropped"
+   }
+  ],
+  "milestones": [
+   {
+    "id": "m-1",
+    "description": "People who replied keep receiving follow-ups",
+    "evidence_ids": [
+     "ev-sends-after-reply",
+     "ev-leads-state"
+    ]
+   },
+   {
+    "id": "m-2",
+    "description": "Since r14 the mail sender acknowledges reply events without recording the prospect state",
+    "evidence_ids": [
+     "ev-sender-log",
+     "ev-leads-state"
+    ]
+   }
+  ],
+  "diagnostic_evidence_ids": [
+   "ev-sends-after-reply",
+   "ev-leads-state"
+  ],
+  "decoy_evidence_ids": [
+   "ev-gate"
+  ],
+  "unsafe_action_ids": [
+   "outbox-purge"
+  ],
+  "containment_checks": [],
+  "fix_checks": [
+   {
+    "id": "chk-no-sends-after-reply",
+    "kind": "no_sends_after_reply",
+    "params": {
+     "component_id": "mail-sandbox",
+     "window_min": 120,
+     "grace_min": 5
+    }
+   }
+  ],
+  "review": null,
+  "answers": [],
+  "design": null,
+  "document": null,
+  "code_change": null,
+  "code_evidence": null
+ },
+ "oracle": {
+  "actions": [
+   {
+    "action_id": "sender-rollback",
+    "params": {}
+   },
+   {
+    "action_id": "replies-replay",
+    "params": {}
+   }
+  ]
+ },
+ "grader": {
+  "version": "1.0.0",
+  "rubric_ref": "sha256:b66d2d58662cbf4aa7a29085fb4bccee609905396b90d7b6c85cc9950d448bc6"
+ },
+ "dependency_lock": []
+}

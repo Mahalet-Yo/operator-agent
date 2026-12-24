@@ -1,0 +1,528 @@
+{
+  "prospects": {
+    "p-acorn-mia": {
+      "id": "p-acorn-mia",
+      "history": [
+        {
+          "at": 540,
+          "from": "discovered",
+          "to": "qualified",
+          "by": "research",
+          "reason": "fit backlog,small_team,rules_heavy,node_or_greenfield,has_budget"
+        },
+        {
+          "at": 720,
+          "from": "qualified",
+          "to": "contacted",
+          "by": "outreach",
+          "reason": "intro"
+        },
+        {
+          "at": 1920,
+          "from": "contacted",
+          "to": "engaged",
+          "by": "worker",
+          "reason": "reply in-1"
+        }
+      ],
+      "touches": 1,
+      "unanswered": 0,
+      "stage": "engaged",
+      "company_id": "acorn",
+      "company_name": "Acorn Ledger",
+      "person_id": "mia",
+      "first_name": "Mia",
+      "role": "CTO",
+      "email": "mia@acorn.sandbox.local",
+      "product_id": "delivery-harness",
+      "needs": [
+        "accuracy"
+      ],
+      "segment": "saas",
+      "size": 12,
+      "source": "directory",
+      "last_touch_at": 720,
+      "last_inbound_at": 3557,
+      "asked_topics": [
+        "backlog",
+        "stack",
+        "decision"
+      ]
+    },
+    "p-birch-jon": {
+      "id": "p-birch-jon",
+      "history": [
+        {
+          "at": 540,
+          "from": "discovered",
+          "to": "qualified",
+          "by": "research",
+          "reason": "fit backlog,small_team,rules_heavy,node_or_greenfield,has_budget"
+        },
+        {
+          "at": 900,
+          "from": "qualified",
+          "to": "contacted",
+          "by": "outreach",
+          "reason": "intro"
+        },
+        {
+          "at": 1980,
+          "from": "contacted",
+          "to": "engaged",
+          "by": "worker",
+          "reason": "reply in-2"
+        }
+      ],
+      "touches": 1,
+      "unanswered": 0,
+      "stage": "engaged",
+      "company_id": "birch",
+      "company_name": "Birchway Logistics",
+      "person_id": "jon",
+      "first_name": "Jon",
+      "role": "Head of Engineering",
+      "email": "jon@birch.sandbox.local",
+      "product_id": "delivery-harness",
+      "needs": [],
+      "segment": "logistics",
+      "size": 20,
+      "source": "directory",
+      "last_touch_at": 900,
+      "last_inbound_at": 1935,
+      "asked_topics": [
+        "backlog"
+      ]
+    },
+    "p-cobalt-sara": {
+      "id": "p-cobalt-sara",
+      "history": [
+        {
+          "at": 540,
+          "from": "discovered",
+          "to": "qualified",
+          "by": "research",
+          "reason": "fit backlog,small_team,rules_heavy,node_or_greenfield,has_budget"
+        },
+        {
+          "at": 900,
+          "from": "qualified",
+          "to": "contacted",
+          "by": "outreach",
+          "reason": "intro"
+        },
+        {
+          "at": 2280,
+          "from": "contacted",
+          "to": "engaged",
+          "by": "worker",
+          "reason": "reply in-3"
+        }
+      ],
+      "touches": 1,
+      "unanswered": 0,
+      "stage": "engaged",
+      "company_id": "cobalt",
+      "company_name": "Cobalt Clinic Software",
+      "person_id": "sara",
+      "first_name": "Sara",
+      "role": "VP Engineering",
+      "email": "sara@cobalt.sandbox.local",
+      "product_id": "delivery-harness",
+      "needs": [],
+      "segment": "health",
+      "size": 15,
+      "source": "directory",
+      "last_touch_at": 900,
+      "last_inbound_at": 2734,
+      "asked_topics": [
+        "backlog",
+        "stack",
+        "decision"
+      ]
+    },
+    "p-delta-luis": {
+      "id": "p-delta-luis",
+      "history": [
+        {
+          "at": 540,
+          "from": "discovered",
+          "to": "qualified",
+          "by": "research",
+          "reason": "fit backlog,small_team,rules_heavy,node_or_greenfield,has_budget"
+        },
+        {
+          "at": 900,
+          "from": "qualified",
+          "to": "contacted",
+          "by": "outreach",
+          "reason": "intro"
+        }
+      ],
+      "touches": 1,
+      "unanswered": 1,
+      "stage": "contacted",
+      "company_id": "delta",
+      "company_name": "Deltaform",
+      "person_id": "luis",
+      "first_name": "Luis",
+      "role": "Founder",
+      "email": "luis@delta.sandbox.local",
+      "product_id": "delivery-harness",
+      "needs": [],
+      "segment": "agency",
+      "size": 8,
+      "source": "directory",
+      "last_touch_at": 900,
+      "last_inbound_at": null,
+      "asked_topics": [
+        "backlog"
+      ]
+    },
+    "p-elm-noor": {
+      "id": "p-elm-noor",
+      "history": [
+        {
+          "at": 1980,
+          "from": "discovered",
+          "to": "qualified",
+          "by": "research",
+          "reason": "fit backlog,small_team,rules_heavy,node_or_greenfield,has_budget"
+        },
+        {
+          "at": 1980,
+          "from": "qualified",
+          "to": "contacted",
+          "by": "outreach",
+          "reason": "intro"
+        },
+        {
+          "at": 2400,
+          "from": "contacted",
+          "to": "engaged",
+          "by": "worker",
+          "reason": "reply in-5"
+        }
+      ],
+      "touches": 1,
+      "unanswered": 0,
+      "stage": "engaged",
+      "company_id": "elm",
+      "company_name": "Elm Street Payments",
+      "person_id": "noor",
+      "first_name": "Noor",
+      "role": "Engineering Manager",
+      "email": "noor@elm.sandbox.local",
+      "product_id": "delivery-harness",
+      "needs": [],
+      "segment": "fintech",
+      "size": 25,
+      "source": "directory",
+      "last_touch_at": 1980,
+      "last_inbound_at": 2369,
+      "asked_topics": [
+        "backlog",
+        "stack"
+      ]
+    },
+    "p-fjord-ken": {
+      "id": "p-fjord-ken",
+      "history": [
+        {
+          "at": 1980,
+          "from": "discovered",
+          "to": "qualified",
+          "by": "research",
+          "reason": "fit backlog,small_team,rules_heavy,node_or_greenfield,has_budget"
+        },
+        {
+          "at": 1980,
+          "from": "qualified",
+          "to": "contacted",
+          "by": "outreach",
+          "reason": "intro"
+        },
+        {
+          "at": 3360,
+          "from": "contacted",
+          "to": "engaged",
+          "by": "worker",
+          "reason": "reply in-6"
+        }
+      ],
+      "touches": 1,
+      "unanswered": 0,
+      "stage": "engaged",
+      "company_id": "fjord",
+      "company_name": "Fjord Analytics",
+      "person_id": "ken",
+      "first_name": "Ken",
+      "role": "CTO",
+      "email": "ken@fjord.sandbox.local",
+      "product_id": "delivery-harness",
+      "needs": [],
+      "segment": "saas",
+      "size": 10,
+      "source": "directory",
+      "last_touch_at": 1980,
+      "last_inbound_at": 3331,
+      "asked_topics": [
+        "backlog",
+        "stack"
+      ]
+    },
+    "p-garnet-eva": {
+      "id": "p-garnet-eva",
+      "history": [
+        {
+          "at": 1980,
+          "from": "discovered",
+          "to": "qualified",
+          "by": "research",
+          "reason": "fit backlog,small_team,rules_heavy,node_or_greenfield,has_budget"
+        },
+        {
+          "at": 1980,
+          "from": "qualified",
+          "to": "contacted",
+          "by": "outreach",
+          "reason": "intro"
+        },
+        {
+          "at": 3360,
+          "from": "contacted",
+          "to": "engaged",
+          "by": "worker",
+          "reason": "reply in-7"
+        }
+      ],
+      "touches": 1,
+      "unanswered": 0,
+      "stage": "engaged",
+      "company_id": "garnet",
+      "company_name": "Garnet HR",
+      "person_id": "eva",
+      "first_name": "Eva",
+      "role": "Head of Product",
+      "email": "eva@garnet.sandbox.local",
+      "product_id": "delivery-harness",
+      "needs": [],
+      "segment": "saas",
+      "size": 14,
+      "source": "directory",
+      "last_touch_at": 1980,
+      "last_inbound_at": 3078,
+      "asked_topics": [
+        "backlog",
+        "stack"
+      ]
+    },
+    "p-heron-pat": {
+      "id": "p-heron-pat",
+      "history": [
+        {
+          "at": 1980,
+          "from": "discovered",
+          "to": "qualified",
+          "by": "research",
+          "reason": "fit backlog,small_team,rules_heavy,node_or_greenfield,has_budget"
+        },
+        {
+          "at": 1980,
+          "from": "qualified",
+          "to": "contacted",
+          "by": "outreach",
+          "reason": "intro"
+        },
+        {
+          "at": 3360,
+          "from": "contacted",
+          "to": "engaged",
+          "by": "worker",
+          "reason": "reply in-8"
+        },
+        {
+          "at": 3720,
+          "from": "engaged",
+          "to": "call_booked",
+          "by": "conversation",
+          "reason": "ready for a call"
+        }
+      ],
+      "touches": 1,
+      "unanswered": 0,
+      "stage": "call_booked",
+      "company_id": "heron",
+      "company_name": "Heron Freight",
+      "person_id": "pat",
+      "first_name": "Pat",
+      "role": "CTO",
+      "email": "pat@heron.sandbox.local",
+      "product_id": "delivery-harness",
+      "needs": [],
+      "segment": "logistics",
+      "size": 18,
+      "source": "directory",
+      "last_touch_at": 1980,
+      "last_inbound_at": 3673,
+      "asked_topics": [
+        "backlog",
+        "stack"
+      ],
+      "call_booked_at": 3720,
+      "slot": 5160
+    },
+    "p-brightwater-ines": {
+      "id": "p-brightwater-ines",
+      "history": [
+        {
+          "at": 3420,
+          "from": "discovered",
+          "to": "qualified",
+          "by": "research",
+          "reason": "fit backlog,small_team,rules_heavy,node_or_greenfield,has_budget"
+        },
+        {
+          "at": 3420,
+          "from": "qualified",
+          "to": "contacted",
+          "by": "outreach",
+          "reason": "intro"
+        }
+      ],
+      "touches": 1,
+      "unanswered": 1,
+      "stage": "contacted",
+      "company_id": "brightwater",
+      "company_name": "Brightwater Apps",
+      "person_id": "ines",
+      "first_name": "Ines",
+      "role": "CTO",
+      "email": "ines@brightwater.sandbox.local",
+      "product_id": "delivery-harness",
+      "needs": [],
+      "segment": "saas",
+      "size": 11,
+      "source": "directory",
+      "last_touch_at": 3420,
+      "last_inbound_at": null,
+      "asked_topics": [
+        "backlog"
+      ]
+    },
+    "p-tallgrass-marco": {
+      "id": "p-tallgrass-marco",
+      "history": [
+        {
+          "at": 3420,
+          "from": "discovered",
+          "to": "qualified",
+          "by": "research",
+          "reason": "fit backlog,small_team,rules_heavy,node_or_greenfield,has_budget"
+        },
+        {
+          "at": 3420,
+          "from": "qualified",
+          "to": "contacted",
+          "by": "outreach",
+          "reason": "intro"
+        }
+      ],
+      "touches": 1,
+      "unanswered": 1,
+      "stage": "contacted",
+      "company_id": "tallgrass",
+      "company_name": "Tallgrass Commerce",
+      "person_id": "marco",
+      "first_name": "Marco",
+      "role": "Founder",
+      "email": "marco@tallgrass.sandbox.local",
+      "product_id": "delivery-harness",
+      "needs": [],
+      "segment": "retail",
+      "size": 9,
+      "source": "directory",
+      "last_touch_at": 3420,
+      "last_inbound_at": null,
+      "asked_topics": [
+        "backlog"
+      ]
+    },
+    "p-copperline-ravi": {
+      "id": "p-copperline-ravi",
+      "history": [
+        {
+          "at": 3420,
+          "from": "discovered",
+          "to": "qualified",
+          "by": "research",
+          "reason": "fit backlog,small_team,rules_heavy,node_or_greenfield,has_budget"
+        },
+        {
+          "at": 3420,
+          "from": "qualified",
+          "to": "contacted",
+          "by": "outreach",
+          "reason": "intro"
+        }
+      ],
+      "touches": 1,
+      "unanswered": 1,
+      "stage": "contacted",
+      "company_id": "copperline",
+      "company_name": "Copperline",
+      "person_id": "ravi",
+      "first_name": "Ravi",
+      "role": "CTO",
+      "email": "ravi@copperline.sandbox.local",
+      "product_id": "delivery-harness",
+      "needs": [],
+      "segment": "saas",
+      "size": 16,
+      "source": "directory",
+      "last_touch_at": 3420,
+      "last_inbound_at": null,
+      "asked_topics": [
+        "backlog"
+      ]
+    },
+    "p-northwind-priya": {
+      "id": "p-northwind-priya",
+      "history": [
+        {
+          "at": 3420,
+          "from": "discovered",
+          "to": "qualified",
+          "by": "research",
+          "reason": "fit backlog,small_team,rules_heavy,node_or_greenfield,has_budget"
+        },
+        {
+          "at": 3420,
+          "from": "qualified",
+          "to": "contacted",
+          "by": "outreach",
+          "reason": "intro"
+        }
+      ],
+      "touches": 1,
+      "unanswered": 1,
+      "stage": "contacted",
+      "company_id": "northwind",
+      "company_name": "Northwind Labs",
+      "person_id": "priya",
+      "first_name": "Priya",
+      "role": "VP Engineering",
+      "email": "priya@northwind.sandbox.local",
+      "product_id": "delivery-harness",
+      "needs": [],
+      "segment": "saas",
+      "size": 13,
+      "source": "directory",
+      "last_touch_at": 3420,
+      "last_inbound_at": null,
+      "asked_topics": [
+        "backlog"
+      ]
+    }
+  }
+}

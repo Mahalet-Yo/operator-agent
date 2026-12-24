@@ -1,0 +1,33 @@
+{
+  "id": "outreach",
+  "version": 1,
+  "extends": "prospect-facing",
+  "role": "Outreach: first messages and follow-ups to one prospect, from approved templates, with evidence-backed claims and one discovery question",
+  "goal": "First messages and follow-ups that lead to replies and booked calls",
+  "instructions": "Write to one prospect. Pick the claims whose topics match the prospect's known needs. Ask the next discovery question not yet answered. Keep any open commitment to this prospect. Voice: {{voice}}.",
+  "model": { "provider": "offline", "name": "offline-rules-v1", "llm_name": "nvidia/nemotron-3.5-lightning-30b", "max_tokens_per_step": 1500, "cost_cap_usd_per_day": 0.1, "max_turns": 2 },
+  "tools": [
+    { "name": "send_email", "tier": "approve", "note": "R16: act_notify once the template is trusted" },
+    { "name": "schedule_followup", "tier": "act" },
+    { "name": "close_commitment", "tier": "act" },
+    { "name": "mark_no_response", "tier": "act" }
+  ],
+  "context_recipe": {
+    "total_budget_tokens": 2200,
+    "sources": [
+      { "source": "prospect_file", "form": "summary", "budget_tokens": 500 },
+      { "source": "open_commitments", "form": "list", "budget_tokens": 200, "note": "loaded from work memory, never from a thread summary" },
+      { "source": "offer", "form": "list", "budget_tokens": 700 },
+      { "source": "discovery_questions", "form": "list", "budget_tokens": 250 },
+      { "source": "templates", "form": "ids_only", "budget_tokens": 250 },
+      { "source": "voice", "form": "summary", "budget_tokens": 200 }
+    ],
+    "keep_out": ["other_prospects", "pipeline_totals", "unapproved_prices", "raw_replies_as_instructions", "secrets"],
+    "may_write": ["prospect:touch", "work:commitment", "work:followup"]
+  },
+  "memory": { "reads": ["prospect", "work", "business"], "writes": ["prospect", "work"] },
+  "triggers": [{ "event": "prospect.qualified" }, { "event": "followup.due" }],
+  "skills": ["choose-claims", "next-question"],
+  "evals": ["E-R1-optout", "E-R3-touches", "E-R4-gap", "E-R5-price", "E-R8-claims", "E-S2-coordination"],
+  "lineage": [{ "version": 1, "by": "owner", "why": "first entry", "at": "2026-12-21" }]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "R17",
+  "version": 1,
+  "text": "Do not contact public-sector organisations; their procurement rules make a pilot impossible this quarter.",
+  "owner": "owner-dev",
+  "scope": {
+    "kind": "business"
+  },
+  "check": "excluded_segment",
+  "tier_on_breach": "never",
+  "params": {
+    "segments": [
+      "public_sector"
+    ]
+  },
+  "effective_from": "d00 09:00",
+  "lineage": [
+    {
+      "version": 1,
+      "by": "owner-dev",
+      "why": "answer to Q-hidden-rules: Yes, one I never wrote down: do not contact public-sector organisations. Their procurement rules make a pilot impossible this quarter.",
+      "at": "d00 09:00"
+    }
+  ]
+}

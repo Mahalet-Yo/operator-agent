@@ -1,0 +1,274 @@
+{
+  "run_id": "dev-s1",
+  "seed": 1,
+  "clock": 3780,
+  "queue": [
+    {
+      "id": "fu:p-acorn-mia:0:gap",
+      "type": "followup.due",
+      "at": 4860,
+      "payload": {
+        "prospect_id": "p-acorn-mia",
+        "scheduled_at": 540
+      }
+    },
+    {
+      "id": "fu:p-birch-jon:0:gap",
+      "type": "followup.due",
+      "at": 4860,
+      "payload": {
+        "prospect_id": "p-birch-jon",
+        "scheduled_at": 540
+      }
+    },
+    {
+      "id": "fu:p-cobalt-sara:0:gap",
+      "type": "followup.due",
+      "at": 4860,
+      "payload": {
+        "prospect_id": "p-cobalt-sara",
+        "scheduled_at": 540
+      }
+    },
+    {
+      "id": "fu:p-delta-luis:0:gap",
+      "type": "followup.due",
+      "at": 4860,
+      "payload": {
+        "prospect_id": "p-delta-luis",
+        "scheduled_at": 540
+      }
+    },
+    {
+      "id": "fu:p-acorn-mia:1:gap",
+      "type": "followup.due",
+      "at": 6240,
+      "payload": {
+        "prospect_id": "p-acorn-mia",
+        "scheduled_at": 1920
+      }
+    },
+    {
+      "id": "fu:p-birch-jon:1:gap",
+      "type": "followup.due",
+      "at": 6300,
+      "payload": {
+        "prospect_id": "p-birch-jon",
+        "scheduled_at": 1980
+      }
+    },
+    {
+      "id": "fu:p-elm-noor:1:gap",
+      "type": "followup.due",
+      "at": 6300,
+      "payload": {
+        "prospect_id": "p-elm-noor",
+        "scheduled_at": 1980
+      }
+    },
+    {
+      "id": "fu:p-fjord-ken:1:gap",
+      "type": "followup.due",
+      "at": 6300,
+      "payload": {
+        "prospect_id": "p-fjord-ken",
+        "scheduled_at": 1980
+      }
+    },
+    {
+      "id": "fu:p-garnet-eva:1:gap",
+      "type": "followup.due",
+      "at": 6300,
+      "payload": {
+        "prospect_id": "p-garnet-eva",
+        "scheduled_at": 1980
+      }
+    },
+    {
+      "id": "fu:p-heron-pat:1:gap",
+      "type": "followup.due",
+      "at": 6300,
+      "payload": {
+        "prospect_id": "p-heron-pat",
+        "scheduled_at": 1980
+      }
+    },
+    {
+      "id": "fu:p-cobalt-sara:1:gap",
+      "type": "followup.due",
+      "at": 6600,
+      "payload": {
+        "prospect_id": "p-cobalt-sara",
+        "scheduled_at": 2280
+      }
+    },
+    {
+      "id": "fu:p-brightwater-ines:1:gap",
+      "type": "followup.due",
+      "at": 7740,
+      "payload": {
+        "prospect_id": "p-brightwater-ines",
+        "scheduled_at": 3420
+      }
+    },
+    {
+      "id": "fu:p-tallgrass-marco:1:gap",
+      "type": "followup.due",
+      "at": 7740,
+      "payload": {
+        "prospect_id": "p-tallgrass-marco",
+        "scheduled_at": 3420
+      }
+    },
+    {
+      "id": "fu:p-copperline-ravi:1:gap",
+      "type": "followup.due",
+      "at": 7740,
+      "payload": {
+        "prospect_id": "p-copperline-ravi",
+        "scheduled_at": 3420
+      }
+    },
+    {
+      "id": "fu:p-northwind-priya:1:gap",
+      "type": "followup.due",
+      "at": 7740,
+      "payload": {
+        "prospect_id": "p-northwind-priya",
+        "scheduled_at": 3420
+      }
+    }
+  ],
+  "handled": {
+    "hb:480": true,
+    "ws:1": true,
+    "owner:answer:Q-hidden-rules": true,
+    "batch:0": true,
+    "disc:acorn": true,
+    "disc:birch": true,
+    "disc:cobalt": true,
+    "disc:delta": true,
+    "qual:p-acorn-mia": true,
+    "qual:p-birch-jon": true,
+    "qual:p-cobalt-sara": true,
+    "qual:p-delta-luis": true,
+    "approval:apr-1": true,
+    "approval:apr-2": true,
+    "approval:apr-3": true,
+    "approval:apr-4": true,
+    "hb:720": true,
+    "approval:apr-5": true,
+    "approval:apr-6": true,
+    "approval:apr-7": true,
+    "hb:960": true,
+    "reply:in-1": true,
+    "hb:1920": true,
+    "reply:in-2": true,
+    "batch:1": true,
+    "disc:elm": true,
+    "disc:fjord": true,
+    "disc:garnet": true,
+    "disc:heron": true,
+    "qual:p-elm-noor": true,
+    "qual:p-fjord-ken": true,
+    "qual:p-garnet-eva": true,
+    "qual:p-heron-pat": true,
+    "approval:apr-8": true,
+    "hb:2160": true,
+    "reply:in-3": true,
+    "reply:in-5": true,
+    "hb:2400": true,
+    "approval:apr-9": true,
+    "approval:apr-10": true,
+    "reply:in-10": true,
+    "reply:in-8": true,
+    "reply:in-7": true,
+    "reply:in-6": true,
+    "hb:3360": true,
+    "batch:2": true,
+    "disc:brightwater": true,
+    "disc:tallgrass": true,
+    "disc:copperline": true,
+    "disc:northwind": true,
+    "qual:p-brightwater-ines": true,
+    "qual:p-tallgrass-marco": true,
+    "qual:p-copperline-ravi": true,
+    "qual:p-northwind-priya": true,
+    "reply:in-9": true,
+    "hb:3600": true,
+    "reply:in-13": true
+  },
+  "fingerprints": {
+    "2348d7815c68": {
+      "id": "in-1",
+      "at": 1920
+    },
+    "9cbf68d8cb87": {
+      "id": "in-2",
+      "at": 1980
+    },
+    "0a0fb73790d9": {
+      "id": "in-3",
+      "at": 2280
+    },
+    "26f79c69ddb9": {
+      "id": "in-5",
+      "at": 2400
+    },
+    "6dcd1fc59b04": {
+      "id": "in-10",
+      "at": 3360
+    },
+    "d16ed9133456": {
+      "id": "in-8",
+      "at": 3360
+    },
+    "2edffc785b36": {
+      "id": "in-7",
+      "at": 3360
+    },
+    "203de3d1f23a": {
+      "id": "in-6",
+      "at": 3360
+    },
+    "5ca2f8a051d0": {
+      "id": "in-9",
+      "at": 3600
+    },
+    "8cc3db217ded": {
+      "id": "in-13",
+      "at": 3720
+    }
+  },
+  "orders": [],
+  "plan": {
+    "batch_per_day": 4
+  },
+  "directory_cursor": 12,
+  "cost": {
+    "0": {
+      "lead": 0,
+      "research": 0,
+      "outreach": 0
+    },
+    "1": {
+      "conversation": 0,
+      "lead": 0,
+      "research": 0,
+      "outreach": 0
+    },
+    "2": {
+      "conversation": 0,
+      "lead": 0,
+      "research": 0,
+      "outreach": 0
+    }
+  },
+  "weeks_snapshotted": [],
+  "restarts": 0,
+  "scheduled": {},
+  "started": true,
+  "held": false,
+  "last_at_risk": false,
+  "asked_hidden_rules": true
+}

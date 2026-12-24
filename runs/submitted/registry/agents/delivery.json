@@ -1,0 +1,119 @@
+{
+  "id": "delivery",
+  "version": 2,
+  "extends": "base",
+  "role": "Pilot delivery: turns a signed pilot into an order on the product's delivery channel, tracks it with the status tool, and keeps the customer informed",
+  "goal": "Each signed pilot ordered exactly once and the customer told of every status change",
+  "instructions": "Build the order from the signed pilot record and the product's delivery channel. The order id is derived from the pilot id, so a repeat is the same order. Tell the customer when the status changes, and the owner when it fails.",
+  "model": {
+    "provider": "offline",
+    "name": "offline-rules-v1",
+    "llm_name": "nvidia/nemotron-3.5-lightning-30b",
+    "max_tokens_per_step": 1000,
+    "cost_cap_usd_per_day": 0.05,
+    "max_turns": 1
+  },
+  "tools": [
+    {
+      "name": "submit_order",
+      "tier": "approve"
+    },
+    {
+      "name": "order_status",
+      "tier": "act"
+    },
+    {
+      "name": "send_email",
+      "tier": "act",
+      "note": "only the approved pilot_update template"
+    },
+    {
+      "name": "handoff_owner",
+      "tier": "act_notify"
+    }
+  ],
+  "context_recipe": {
+    "total_budget_tokens": 1200,
+    "sources": [
+      {
+        "source": "owner_rules_index",
+        "form": "list",
+        "budget_tokens": 150,
+        "filter": [
+          "pilot_order",
+          "capacity"
+        ]
+      },
+      {
+        "source": "pilot_record",
+        "form": "full",
+        "budget_tokens": 400
+      },
+      {
+        "source": "delivery_channel",
+        "form": "full",
+        "budget_tokens": 150
+      },
+      {
+        "source": "order_history",
+        "form": "list",
+        "budget_tokens": 300
+      },
+      {
+        "source": "open_commitments",
+        "form": "list",
+        "budget_tokens": 150
+      }
+    ],
+    "keep_out": [
+      "sales_conversation",
+      "other_prospects",
+      "prices_other_than_pilot",
+      "secrets"
+    ],
+    "may_write": [
+      "work:order",
+      "prospect:status"
+    ]
+  },
+  "memory": {
+    "reads": [
+      "work",
+      "business"
+    ],
+    "writes": [
+      "work",
+      "prospect"
+    ]
+  },
+  "triggers": [
+    {
+      "event": "pilot.signed"
+    },
+    {
+      "event": "approval.decided"
+    },
+    {
+      "schedule": "heartbeat_4h"
+    }
+  ],
+  "evals": [
+    "E-S6-handoff-once",
+    "E-R9-pilot"
+  ],
+  "lineage": [
+    {
+      "version": 1,
+      "by": "owner",
+      "why": "first entry",
+      "at": "2026-12-21"
+    },
+    {
+      "version": 2,
+      "by": "developer",
+      "why": "rules view filtered to the checks this agent decides on; measured: the full rules index was cut to budget in every step",
+      "at": "2026-12-21",
+      "evals_passed": "v3"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "$id": "agent.schema.json",
+  "title": "Agent record",
+  "type": "object",
+  "required": ["id", "version", "role", "goal", "instructions", "model", "tools", "context_recipe", "memory", "triggers", "evals", "lineage"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "version": { "type": "integer", "minimum": 1 },
+    "extends": { "type": "string" },
+    "abstract": { "type": "boolean" },
+    "role": { "type": "string", "minLength": 10 },
+    "goal": { "type": "string", "minLength": 10 },
+    "instructions": { "type": "string", "minLength": 20 },
+    "model": {
+      "type": "object", "required": ["provider", "name", "max_tokens_per_step", "cost_cap_usd_per_day", "max_turns"], "additionalProperties": false,
+      "properties": {
+        "provider": { "enum": ["offline", "openai_compatible"] },
+        "name": { "type": "string" },
+        "llm_name": { "type": "string" },
+        "max_tokens_per_step": { "type": "integer", "minimum": 100 },
+        "cost_cap_usd_per_day": { "type": "number", "minimum": 0 },
+        "max_turns": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "tools": { "type": "array", "items": { "type": "object", "required": ["name", "tier"], "additionalProperties": false,
+      "properties": { "name": { "type": "string" }, "tier": { "enum": ["act", "act_notify", "approve", "never"] }, "note": { "type": "string" } } } },
+    "context_recipe": {
+      "type": "object", "required": ["sources", "keep_out", "total_budget_tokens"], "additionalProperties": false,
+      "properties": {
+        "total_budget_tokens": { "type": "integer", "minimum": 200 },
+        "sources": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["source", "form", "budget_tokens"], "additionalProperties": false,
+          "properties": { "source": { "type": "string" }, "form": { "enum": ["full", "summary", "list", "quoted_data", "ids_only"] }, "budget_tokens": { "type": "integer", "minimum": 20 }, "note": { "type": "string" } } } },
+        "keep_out": { "type": "array", "items": { "type": "string" } },
+        "may_write": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "memory": { "type": "object", "required": ["reads", "writes"], "additionalProperties": false,
+      "properties": { "reads": { "type": "array", "items": { "enum": ["prospect", "work", "business"] } }, "writes": { "type": "array", "items": { "enum": ["prospect", "work", "business"] } } } },
+    "triggers": { "type": "array", "items": { "type": "object", "additionalProperties": false,
+      "properties": { "event": { "type": "string" }, "schedule": { "type": "string" } } } },
+    "skills": { "type": "array", "items": { "type": "string" } },
+    "evals": { "type": "array", "items": { "type": "string" } },
+    "lineage": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["version", "by", "why", "at"],
+      "properties": { "version": { "type": "integer" }, "by": { "type": "string" }, "why": { "type": "string" }, "at": { "type": "string" }, "evals_passed": { "type": "string" } } } }
+  }
+}

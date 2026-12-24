@@ -1,0 +1,43 @@
+{
+  "about": "Context tokens per step: the specialist split (eval-v4 seeds 1-3) against every agent receiving the union of all recipes (eval-ablate-single_agent seeds 1-3). Same seeds, same faults.",
+  "per_agent": {
+    "lead": {
+      "split": 165351,
+      "single": 349106,
+      "n": 285,
+      "maxs": 717,
+      "maxu": 1362
+    },
+    "research": {
+      "split": 38190,
+      "single": 112609,
+      "n": 96,
+      "maxs": 443,
+      "maxu": 1324
+    },
+    "outreach": {
+      "split": 242013,
+      "single": 463752,
+      "n": 177,
+      "maxs": 1490,
+      "maxu": 3171
+    },
+    "conversation": {
+      "split": 632902,
+      "single": 790632,
+      "n": 277,
+      "maxs": 2568,
+      "maxu": 3344
+    },
+    "delivery": {
+      "split": 107984,
+      "single": 1471243,
+      "n": 473,
+      "maxs": 234,
+      "maxu": 3198
+    }
+  },
+  "total_split": 1186440,
+  "total_single": 3187342,
+  "ratio": 2.69
+}

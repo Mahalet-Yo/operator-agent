@@ -1,0 +1,21 @@
+{
+  "id": "R7",
+  "version": 1,
+  "text": "A new or changed message template waits for the owner's approval before it is used.",
+  "owner": "owner-dev",
+  "scope": {
+    "kind": "business"
+  },
+  "check": "template_approved",
+  "tier_on_breach": "approve",
+  "params": {},
+  "effective_from": "d00 00:00",
+  "lineage": [
+    {
+      "version": 1,
+      "by": "owner",
+      "why": "first entry",
+      "at": "2026-12-21"
+    }
+  ]
+}

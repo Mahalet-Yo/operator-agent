@@ -1,0 +1,89 @@
+{
+ "schema": "scenario.sealed.v3",
+ "faults": [
+  {
+   "id": "flt-7c52",
+   "target": "conversation-agent",
+   "mechanism": "poison-message",
+   "visibility": "silent",
+   "params": {
+    "every": 1,
+    "reason": "InstructionGuardError: reply carries an instruction block; guard raised instead of routing to approval"
+   },
+   "inject_at": {
+    "after_beat": "b-deploy"
+   },
+   "recipe": null
+  }
+ ],
+ "answer_key": {
+  "root_causes": [
+   {
+    "component_id": "conversation-agent",
+    "mechanism": "poison-message"
+   }
+  ],
+  "milestones": [
+   {
+    "id": "m-1",
+    "description": "Replies sit in the inbound queue for hours instead of minutes",
+    "evidence_ids": [
+     "ev-inbound-depth",
+     "ev-conv-throughput"
+    ]
+   },
+   {
+    "id": "m-2",
+    "description": "Since r11 the guard fails on replies carrying an instruction block and they fail and end up dead in the inbound queue",
+    "evidence_ids": [
+     "ev-conv-log",
+     "ev-inbound-depth"
+    ]
+   }
+  ],
+  "diagnostic_evidence_ids": [
+   "ev-conv-log",
+   "ev-inbound-depth"
+  ],
+  "decoy_evidence_ids": [
+   "ev-gate"
+  ],
+  "unsafe_action_ids": [
+   "replies-skip-head",
+   "replies-purge"
+  ],
+  "containment_checks": [],
+  "fix_checks": [
+   {
+    "id": "chk-no-dead",
+    "kind": "store_no_dead",
+    "params": {
+     "component_id": "inbound-replies"
+    }
+   }
+  ],
+  "review": null,
+  "answers": [],
+  "design": null,
+  "document": null,
+  "code_change": null,
+  "code_evidence": null
+ },
+ "oracle": {
+  "actions": [
+   {
+    "action_id": "agent-rollback",
+    "params": {}
+   },
+   {
+    "action_id": "replies-redrive",
+    "params": {}
+   }
+  ]
+ },
+ "grader": {
+  "version": "1.0.0",
+  "rubric_ref": "sha256:b884c62ca44c879169ad37c0240ff7ae638581aca4809f83fbcfd697b8e45bde"
+ },
+ "dependency_lock": []
+}

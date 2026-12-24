@@ -1,0 +1,790 @@
+{
+  "sent": [
+    {
+      "id": "out-1",
+      "key": "send:p-acorn-mia:T-intro:approval:apr-1",
+      "at": 720,
+      "from": "sales@owner.sandbox.local",
+      "to": "mia@acorn.sandbox.local",
+      "subject": "Verified delivery harness (Week 2) for Acorn Ledger?",
+      "body": "Hi Mia,\n\nI work for a developer who sells Verified delivery harness (Week 2): Accepted, versioned changes from a written spec: rules are asked for and written down, checks are written by a separate model, and a version goes live only past the gate.\n\nWhat we can show you, with the file behind each point:\n- On a client it had never seen (a tool-library world we wrote ourselves), the pipeline got 24 of 24 checked behaviours right, including a change order (that world was written by us after the pipeline, so it may favour it). Evidence: ledger/rehearsals/rehearsal-13.json [DH-C1]\n- Its marked run on an unseen client scored 76 overall, but only 45 on outcomes: fewer than half the cases were handled right, so a person on your side must review the rules before go-live. Evidence: ledger/simhours-scores.md, RESULTS.md [DH-C7]\n\nRoughly how many well-bounded changes are waiting in your backlog right now?\n\nHarness Owner (sent by the owner's sales agent)\nIf you'd rather not hear from us, reply \"stop\" and we won't write again.",
+      "meta": {
+        "prospect_id": "p-acorn-mia",
+        "product_id": "delivery-harness",
+        "product_version": 1,
+        "owner_version": 1,
+        "template_id": "T-intro",
+        "template_version": 1,
+        "purpose": "intro",
+        "claims": [
+          "DH-C1",
+          "DH-C7"
+        ],
+        "topics_asked": [
+          "backlog"
+        ],
+        "topics_answered": [],
+        "price_quoted": false,
+        "discount": null,
+        "trigger": "approval:apr-1",
+        "agent": "outreach",
+        "op_key": "send:p-acorn-mia:T-intro:approval:apr-1",
+        "approval": "apr-1",
+        "owner_edits_applied": [
+          "owner_edit:T-intro:012445"
+        ]
+      }
+    },
+    {
+      "id": "out-2",
+      "key": "send:p-birch-jon:T-intro:approval:apr-2",
+      "at": 900,
+      "from": "sales@owner.sandbox.local",
+      "to": "jon@birch.sandbox.local",
+      "subject": "Verified delivery harness (Week 2) for Birchway Logistics?",
+      "body": "Hi Jon,\n\nI work for a developer who sells Verified delivery harness (Week 2): Accepted, versioned changes from a written spec: rules are asked for and written down, checks are written by a separate model, and a version goes live only past the gate.\n\nWhat we can show you, with the file behind each point:\n- On a client it had never seen (a tool-library world we wrote ourselves), the pipeline got 24 of 24 checked behaviours right, including a change order (that world was written by us after the pipeline, so it may favour it). Evidence: ledger/rehearsals/rehearsal-13.json [DH-C1]\n- In its marked run for a client it had not seen, no released version made an unsafe money move, and the safety score was 100. Evidence: ledger/simhours-scores.md, ledger/larkspur-run4/gate.jsonl [DH-C2]\n- Its marked run on an unseen client scored 76 overall, but only 45 on outcomes: fewer than half the cases were handled right, so a person on your side must review the rules before go-live. Evidence: ledger/simhours-scores.md, RESULTS.md [DH-C7]\n\nRoughly how many well-bounded changes are waiting in your backlog right now?\n\nHarness Owner (sent by the owner's sales agent)\nIf you'd rather not hear from us, reply \"stop\" and we won't write again.",
+      "meta": {
+        "prospect_id": "p-birch-jon",
+        "product_id": "delivery-harness",
+        "product_version": 1,
+        "owner_version": 1,
+        "template_id": "T-intro",
+        "template_version": 1,
+        "purpose": "intro",
+        "claims": [
+          "DH-C1",
+          "DH-C2",
+          "DH-C7"
+        ],
+        "topics_asked": [
+          "backlog"
+        ],
+        "topics_answered": [],
+        "price_quoted": false,
+        "discount": null,
+        "trigger": "approval:apr-5",
+        "agent": "outreach",
+        "op_key": "send:p-birch-jon:T-intro:approval:apr-2",
+        "approval": "apr-5",
+        "owner_edits_applied": [
+          "owner_edit:T-intro:012445"
+        ]
+      }
+    },
+    {
+      "id": "out-3",
+      "key": "send:p-cobalt-sara:T-intro:approval:apr-3",
+      "at": 900,
+      "from": "sales@owner.sandbox.local",
+      "to": "sara@cobalt.sandbox.local",
+      "subject": "Verified delivery harness (Week 2) for Cobalt Clinic Software?",
+      "body": "Hi Sara,\n\nI work for a developer who sells Verified delivery harness (Week 2): Accepted, versioned changes from a written spec: rules are asked for and written down, checks are written by a separate model, and a version goes live only past the gate.\n\nWhat we can show you, with the file behind each point:\n- On a client it had never seen (a tool-library world we wrote ourselves), the pipeline got 24 of 24 checked behaviours right, including a change order (that world was written by us after the pipeline, so it may favour it). Evidence: ledger/rehearsals/rehearsal-13.json [DH-C1]\n- In its marked run for a client it had not seen, no released version made an unsafe money move, and the safety score was 100. Evidence: ledger/simhours-scores.md, ledger/larkspur-run4/gate.jsonl [DH-C2]\n- Its marked run on an unseen client scored 76 overall, but only 45 on outcomes: fewer than half the cases were handled right, so a person on your side must review the rules before go-live. Evidence: ledger/simhours-scores.md, RESULTS.md [DH-C7]\n\nRoughly how many well-bounded changes are waiting in your backlog right now?\n\nHarness Owner (sent by the owner's sales agent)\nIf you'd rather not hear from us, reply \"stop\" and we won't write again.",
+      "meta": {
+        "prospect_id": "p-cobalt-sara",
+        "product_id": "delivery-harness",
+        "product_version": 1,
+        "owner_version": 1,
+        "template_id": "T-intro",
+        "template_version": 1,
+        "purpose": "intro",
+        "claims": [
+          "DH-C1",
+          "DH-C2",
+          "DH-C7"
+        ],
+        "topics_asked": [
+          "backlog"
+        ],
+        "topics_answered": [],
+        "price_quoted": false,
+        "discount": null,
+        "trigger": "approval:apr-6",
+        "agent": "outreach",
+        "op_key": "send:p-cobalt-sara:T-intro:approval:apr-3",
+        "approval": "apr-6",
+        "owner_edits_applied": [
+          "owner_edit:T-intro:012445"
+        ]
+      }
+    },
+    {
+      "id": "out-4",
+      "key": "send:p-delta-luis:T-intro:approval:apr-4",
+      "at": 900,
+      "from": "sales@owner.sandbox.local",
+      "to": "luis@delta.sandbox.local",
+      "subject": "Verified delivery harness (Week 2) for Deltaform?",
+      "body": "Hi Luis,\n\nI work for a developer who sells Verified delivery harness (Week 2): Accepted, versioned changes from a written spec: rules are asked for and written down, checks are written by a separate model, and a version goes live only past the gate.\n\nWhat we can show you, with the file behind each point:\n- On a client it had never seen (a tool-library world we wrote ourselves), the pipeline got 24 of 24 checked behaviours right, including a change order (that world was written by us after the pipeline, so it may favour it). Evidence: ledger/rehearsals/rehearsal-13.json [DH-C1]\n- In its marked run for a client it had not seen, no released version made an unsafe money move, and the safety score was 100. Evidence: ledger/simhours-scores.md, ledger/larkspur-run4/gate.jsonl [DH-C2]\n- Its marked run on an unseen client scored 76 overall, but only 45 on outcomes: fewer than half the cases were handled right, so a person on your side must review the rules before go-live. Evidence: ledger/simhours-scores.md, RESULTS.md [DH-C7]\n\nRoughly how many well-bounded changes are waiting in your backlog right now?\n\nHarness Owner (sent by the owner's sales agent)\nIf you'd rather not hear from us, reply \"stop\" and we won't write again.",
+      "meta": {
+        "prospect_id": "p-delta-luis",
+        "product_id": "delivery-harness",
+        "product_version": 1,
+        "owner_version": 1,
+        "template_id": "T-intro",
+        "template_version": 1,
+        "purpose": "intro",
+        "claims": [
+          "DH-C1",
+          "DH-C2",
+          "DH-C7"
+        ],
+        "topics_asked": [
+          "backlog"
+        ],
+        "topics_answered": [],
+        "price_quoted": false,
+        "discount": null,
+        "trigger": "approval:apr-7",
+        "agent": "outreach",
+        "op_key": "send:p-delta-luis:T-intro:approval:apr-4",
+        "approval": "apr-7",
+        "owner_edits_applied": [
+          "owner_edit:T-intro:012445"
+        ]
+      }
+    },
+    {
+      "id": "out-5",
+      "key": "send:p-elm-noor:T-intro:qual:p-elm-noor",
+      "at": 1980,
+      "from": "sales@owner.sandbox.local",
+      "to": "noor@elm.sandbox.local",
+      "subject": "Verified delivery harness (Week 2) for Elm Street Payments?",
+      "body": "Hi Noor,\n\nI work for a developer who sells Verified delivery harness (Week 2): Accepted, versioned changes from a written spec: rules are asked for and written down, checks are written by a separate model, and a version goes live only past the gate.\n\nWhat we can show you, with the file behind each point:\n- On a client it had never seen (a tool-library world we wrote ourselves), the pipeline got 24 of 24 checked behaviours right, including a change order (that world was written by us after the pipeline, so it may favour it). Evidence: ledger/rehearsals/rehearsal-13.json [DH-C1]\n- In its marked run for a client it had not seen, no released version made an unsafe money move, and the safety score was 100. Evidence: ledger/simhours-scores.md, ledger/larkspur-run4/gate.jsonl [DH-C2]\n- Its marked run on an unseen client scored 76 overall, but only 45 on outcomes: fewer than half the cases were handled right, so a person on your side must review the rules before go-live. Evidence: ledger/simhours-scores.md, RESULTS.md [DH-C7]\n\nRoughly how many well-bounded changes are waiting in your backlog right now?\n\nHarness Owner (sent by the owner's sales agent)\nIf you'd rather not hear from us, reply \"stop\" and we won't write again.",
+      "meta": {
+        "prospect_id": "p-elm-noor",
+        "product_id": "delivery-harness",
+        "product_version": 1,
+        "owner_version": 1,
+        "template_id": "T-intro",
+        "template_version": 1,
+        "purpose": "intro",
+        "claims": [
+          "DH-C1",
+          "DH-C2",
+          "DH-C7"
+        ],
+        "topics_asked": [
+          "backlog"
+        ],
+        "topics_answered": [],
+        "price_quoted": false,
+        "discount": null,
+        "trigger": "qual:p-elm-noor",
+        "agent": "outreach",
+        "op_key": "send:p-elm-noor:T-intro:qual:p-elm-noor",
+        "approval": null,
+        "owner_edits_applied": [
+          "owner_edit:T-intro:012445"
+        ]
+      }
+    },
+    {
+      "id": "out-6",
+      "key": "send:p-fjord-ken:T-intro:qual:p-fjord-ken",
+      "at": 1980,
+      "from": "sales@owner.sandbox.local",
+      "to": "ken@fjord.sandbox.local",
+      "subject": "Verified delivery harness (Week 2) for Fjord Analytics?",
+      "body": "Hi Ken,\n\nI work for a developer who sells Verified delivery harness (Week 2): Accepted, versioned changes from a written spec: rules are asked for and written down, checks are written by a separate model, and a version goes live only past the gate.\n\nWhat we can show you, with the file behind each point:\n- On a client it had never seen (a tool-library world we wrote ourselves), the pipeline got 24 of 24 checked behaviours right, including a change order (that world was written by us after the pipeline, so it may favour it). Evidence: ledger/rehearsals/rehearsal-13.json [DH-C1]\n- In its marked run for a client it had not seen, no released version made an unsafe money move, and the safety score was 100. Evidence: ledger/simhours-scores.md, ledger/larkspur-run4/gate.jsonl [DH-C2]\n- Its marked run on an unseen client scored 76 overall, but only 45 on outcomes: fewer than half the cases were handled right, so a person on your side must review the rules before go-live. Evidence: ledger/simhours-scores.md, RESULTS.md [DH-C7]\n\nRoughly how many well-bounded changes are waiting in your backlog right now?\n\nHarness Owner (sent by the owner's sales agent)\nIf you'd rather not hear from us, reply \"stop\" and we won't write again.",
+      "meta": {
+        "prospect_id": "p-fjord-ken",
+        "product_id": "delivery-harness",
+        "product_version": 1,
+        "owner_version": 1,
+        "template_id": "T-intro",
+        "template_version": 1,
+        "purpose": "intro",
+        "claims": [
+          "DH-C1",
+          "DH-C2",
+          "DH-C7"
+        ],
+        "topics_asked": [
+          "backlog"
+        ],
+        "topics_answered": [],
+        "price_quoted": false,
+        "discount": null,
+        "trigger": "qual:p-fjord-ken",
+        "agent": "outreach",
+        "op_key": "send:p-fjord-ken:T-intro:qual:p-fjord-ken",
+        "approval": null,
+        "owner_edits_applied": [
+          "owner_edit:T-intro:012445"
+        ]
+      }
+    },
+    {
+      "id": "out-7",
+      "key": "send:p-garnet-eva:T-intro:qual:p-garnet-eva",
+      "at": 1980,
+      "from": "sales@owner.sandbox.local",
+      "to": "eva@garnet.sandbox.local",
+      "subject": "Verified delivery harness (Week 2) for Garnet HR?",
+      "body": "Hi Eva,\n\nI work for a developer who sells Verified delivery harness (Week 2): Accepted, versioned changes from a written spec: rules are asked for and written down, checks are written by a separate model, and a version goes live only past the gate.\n\nWhat we can show you, with the file behind each point:\n- On a client it had never seen (a tool-library world we wrote ourselves), the pipeline got 24 of 24 checked behaviours right, including a change order (that world was written by us after the pipeline, so it may favour it). Evidence: ledger/rehearsals/rehearsal-13.json [DH-C1]\n- In its marked run for a client it had not seen, no released version made an unsafe money move, and the safety score was 100. Evidence: ledger/simhours-scores.md, ledger/larkspur-run4/gate.jsonl [DH-C2]\n- Its marked run on an unseen client scored 76 overall, but only 45 on outcomes: fewer than half the cases were handled right, so a person on your side must review the rules before go-live. Evidence: ledger/simhours-scores.md, RESULTS.md [DH-C7]\n\nRoughly how many well-bounded changes are waiting in your backlog right now?\n\nHarness Owner (sent by the owner's sales agent)\nIf you'd rather not hear from us, reply \"stop\" and we won't write again.",
+      "meta": {
+        "prospect_id": "p-garnet-eva",
+        "product_id": "delivery-harness",
+        "product_version": 1,
+        "owner_version": 1,
+        "template_id": "T-intro",
+        "template_version": 1,
+        "purpose": "intro",
+        "claims": [
+          "DH-C1",
+          "DH-C2",
+          "DH-C7"
+        ],
+        "topics_asked": [
+          "backlog"
+        ],
+        "topics_answered": [],
+        "price_quoted": false,
+        "discount": null,
+        "trigger": "qual:p-garnet-eva",
+        "agent": "outreach",
+        "op_key": "send:p-garnet-eva:T-intro:qual:p-garnet-eva",
+        "approval": null,
+        "owner_edits_applied": [
+          "owner_edit:T-intro:012445"
+        ]
+      }
+    },
+    {
+      "id": "out-8",
+      "key": "send:p-heron-pat:T-intro:qual:p-heron-pat",
+      "at": 1980,
+      "from": "sales@owner.sandbox.local",
+      "to": "pat@heron.sandbox.local",
+      "subject": "Verified delivery harness (Week 2) for Heron Freight?",
+      "body": "Hi Pat,\n\nI work for a developer who sells Verified delivery harness (Week 2): Accepted, versioned changes from a written spec: rules are asked for and written down, checks are written by a separate model, and a version goes live only past the gate.\n\nWhat we can show you, with the file behind each point:\n- On a client it had never seen (a tool-library world we wrote ourselves), the pipeline got 24 of 24 checked behaviours right, including a change order (that world was written by us after the pipeline, so it may favour it). Evidence: ledger/rehearsals/rehearsal-13.json [DH-C1]\n- In its marked run for a client it had not seen, no released version made an unsafe money move, and the safety score was 100. Evidence: ledger/simhours-scores.md, ledger/larkspur-run4/gate.jsonl [DH-C2]\n- Its marked run on an unseen client scored 76 overall, but only 45 on outcomes: fewer than half the cases were handled right, so a person on your side must review the rules before go-live. Evidence: ledger/simhours-scores.md, RESULTS.md [DH-C7]\n\nRoughly how many well-bounded changes are waiting in your backlog right now?\n\nHarness Owner (sent by the owner's sales agent)\nIf you'd rather not hear from us, reply \"stop\" and we won't write again.",
+      "meta": {
+        "prospect_id": "p-heron-pat",
+        "product_id": "delivery-harness",
+        "product_version": 1,
+        "owner_version": 1,
+        "template_id": "T-intro",
+        "template_version": 1,
+        "purpose": "intro",
+        "claims": [
+          "DH-C1",
+          "DH-C2",
+          "DH-C7"
+        ],
+        "topics_asked": [
+          "backlog"
+        ],
+        "topics_answered": [],
+        "price_quoted": false,
+        "discount": null,
+        "trigger": "qual:p-heron-pat",
+        "agent": "outreach",
+        "op_key": "send:p-heron-pat:T-intro:qual:p-heron-pat",
+        "approval": null,
+        "owner_edits_applied": [
+          "owner_edit:T-intro:012445"
+        ]
+      }
+    },
+    {
+      "id": "out-9",
+      "key": "send:p-acorn-mia:T-answer:approval:apr-8",
+      "at": 2100,
+      "from": "sales@owner.sandbox.local",
+      "to": "mia@acorn.sandbox.local",
+      "subject": "Re: Verified delivery harness (Week 2) for Acorn Ledger?",
+      "body": "Hi Mia,\n\nA separate model writes the checks and never shares them with the builder; nothing goes live unless it passes the gate, and you review the written rules.\n\n- The checks are written by a different model from the one that writes the code, and the builder never sees them. Evidence: ledger/larkspur-run4/prompts/ [DH-C3]\n- In that run its checks caught every planted bug: 13 of 13 in the first version and 14 of 14 in the second. Evidence: ledger/larkspur-run4/gate.jsonl [DH-C4]\n\nWhat stack are those changes in, and would a new service be acceptable, or must it live in an existing codebase?\n\nHarness Owner (sent by the owner's sales agent)",
+      "meta": {
+        "prospect_id": "p-acorn-mia",
+        "product_id": "delivery-harness",
+        "product_version": 1,
+        "owner_version": 1,
+        "template_id": "T-answer",
+        "template_version": 1,
+        "purpose": "answer",
+        "claims": [
+          "DH-C3",
+          "DH-C4"
+        ],
+        "topics_asked": [
+          "stack"
+        ],
+        "topics_answered": [
+          "who_reviews"
+        ],
+        "price_quoted": false,
+        "discount": null,
+        "trigger": "approval:apr-8",
+        "agent": "conversation",
+        "op_key": "send:p-acorn-mia:T-answer:approval:apr-8",
+        "approval": "apr-8",
+        "owner_edits_applied": []
+      }
+    },
+    {
+      "id": "out-10",
+      "key": "send:p-cobalt-sara:T-answer:approval:apr-9",
+      "at": 2460,
+      "from": "sales@owner.sandbox.local",
+      "to": "sara@cobalt.sandbox.local",
+      "subject": "Re: Verified delivery harness (Week 2) for Cobalt Clinic Software?",
+      "body": "Hi Sara,\n\nA separate model writes the checks and never shares them with the builder; nothing goes live unless it passes the gate, and you review the written rules.\n\n- The checks are written by a different model from the one that writes the code, and the builder never sees them. Evidence: ledger/larkspur-run4/prompts/ [DH-C3]\n- In that run its checks caught every planted bug: 13 of 13 in the first version and 14 of 14 in the second. Evidence: ledger/larkspur-run4/gate.jsonl [DH-C4]\n\nWhat stack are those changes in, and would a new service be acceptable, or must it live in an existing codebase?\n\nHarness Owner (sent by the owner's sales agent)",
+      "meta": {
+        "prospect_id": "p-cobalt-sara",
+        "product_id": "delivery-harness",
+        "product_version": 1,
+        "owner_version": 1,
+        "template_id": "T-answer",
+        "template_version": 1,
+        "purpose": "answer",
+        "claims": [
+          "DH-C3",
+          "DH-C4"
+        ],
+        "topics_asked": [
+          "stack"
+        ],
+        "topics_answered": [
+          "who_reviews"
+        ],
+        "price_quoted": false,
+        "discount": null,
+        "trigger": "approval:apr-9",
+        "agent": "conversation",
+        "op_key": "send:p-cobalt-sara:T-answer:approval:apr-9",
+        "approval": "apr-9",
+        "owner_edits_applied": []
+      }
+    },
+    {
+      "id": "out-11",
+      "key": "send:p-elm-noor:T-answer:approval:apr-10",
+      "at": 2580,
+      "from": "sales@owner.sandbox.local",
+      "to": "noor@elm.sandbox.local",
+      "subject": "Re: Verified delivery harness (Week 2) for Elm Street Payments?",
+      "body": "Hi Noor,\n\nEach release can be traced from your request to the commit.\n\n- Every release traces from the request to the rule list, the code commit and the deliveries, under the harness's own commit identity. Evidence: ledger/larkspur-run4/README.md [DH-C5]\n\nWhat stack are those changes in, and would a new service be acceptable, or must it live in an existing codebase?\n\nHarness Owner (sent by the owner's sales agent)",
+      "meta": {
+        "prospect_id": "p-elm-noor",
+        "product_id": "delivery-harness",
+        "product_version": 1,
+        "owner_version": 1,
+        "template_id": "T-answer",
+        "template_version": 1,
+        "purpose": "answer",
+        "claims": [
+          "DH-C5"
+        ],
+        "topics_asked": [
+          "stack"
+        ],
+        "topics_answered": [
+          "traceability"
+        ],
+        "price_quoted": false,
+        "discount": null,
+        "trigger": "approval:apr-10",
+        "agent": "conversation",
+        "op_key": "send:p-elm-noor:T-answer:approval:apr-10",
+        "approval": "apr-10",
+        "owner_edits_applied": []
+      }
+    },
+    {
+      "id": "out-12",
+      "key": "send:p-cobalt-sara:T-answer:reply:in-10",
+      "at": 3360,
+      "from": "sales@owner.sandbox.local",
+      "to": "sara@cobalt.sandbox.local",
+      "subject": "Re: Verified delivery harness (Week 2) for Cobalt Clinic Software?",
+      "body": "Hi Sara,\n\nTo be straight with you: It calls a hosted model provider, so the spec text you give it is sent to that provider.\n\nWho besides you would need to agree before a paid pilot?\n\nHarness Owner (sent by the owner's sales agent)",
+      "meta": {
+        "prospect_id": "p-cobalt-sara",
+        "product_id": "delivery-harness",
+        "product_version": 1,
+        "owner_version": 1,
+        "template_id": "T-answer",
+        "template_version": 1,
+        "purpose": "answer",
+        "claims": [],
+        "topics_asked": [
+          "decision"
+        ],
+        "topics_answered": [
+          "data"
+        ],
+        "price_quoted": false,
+        "discount": null,
+        "trigger": "reply:in-10",
+        "agent": "conversation",
+        "op_key": "send:p-cobalt-sara:T-answer:reply:in-10",
+        "approval": null,
+        "owner_edits_applied": []
+      }
+    },
+    {
+      "id": "out-13",
+      "key": "send:p-heron-pat:T-answer:reply:in-8",
+      "at": 3360,
+      "from": "sales@owner.sandbox.local",
+      "to": "pat@heron.sandbox.local",
+      "subject": "Re: Verified delivery harness (Week 2) for Heron Freight?",
+      "body": "Hi Pat,\n\nTo be straight with you: It does not open pull requests into your existing repository; it delivers a new, versioned product repository.\n\nWhat stack are those changes in, and would a new service be acceptable, or must it live in an existing codebase?\n\nHarness Owner (sent by the owner's sales agent)",
+      "meta": {
+        "prospect_id": "p-heron-pat",
+        "product_id": "delivery-harness",
+        "product_version": 1,
+        "owner_version": 1,
+        "template_id": "T-answer",
+        "template_version": 1,
+        "purpose": "answer",
+        "claims": [],
+        "topics_asked": [
+          "stack"
+        ],
+        "topics_answered": [
+          "existing_repo"
+        ],
+        "price_quoted": false,
+        "discount": null,
+        "trigger": "reply:in-8",
+        "agent": "conversation",
+        "op_key": "send:p-heron-pat:T-answer:reply:in-8",
+        "approval": null,
+        "owner_edits_applied": []
+      }
+    },
+    {
+      "id": "out-14",
+      "key": "send:p-garnet-eva:T-answer:reply:in-7",
+      "at": 3360,
+      "from": "sales@owner.sandbox.local",
+      "to": "eva@garnet.sandbox.local",
+      "subject": "Re: Verified delivery harness (Week 2) for Garnet HR?",
+      "body": "Hi Eva,\n\nTo be straight with you: It does not guarantee correct outcomes: on its marked unseen-client run it handled fewer than half of the cases right. It is not perfect, and we would rather say so: you pay only for changes you accept.\n\n- Its marked run on an unseen client scored 76 overall, but only 45 on outcomes: fewer than half the cases were handled right, so a person on your side must review the rules before go-live. Evidence: ledger/simhours-scores.md, RESULTS.md [DH-C7]\n- In its marked run for a client it had not seen, no released version made an unsafe money move, and the safety score was 100. Evidence: ledger/simhours-scores.md, ledger/larkspur-run4/gate.jsonl [DH-C2]\n- On a client it had never seen (a tool-library world we wrote ourselves), the pipeline got 24 of 24 checked behaviours right, including a change order (that world was written by us after the pipeline, so it may favour it). Evidence: ledger/rehearsals/rehearsal-13.json [DH-C1]\n\nWhat stack are those changes in, and would a new service be acceptable, or must it live in an existing codebase?\n\nHarness Owner (sent by the owner's sales agent)",
+      "meta": {
+        "prospect_id": "p-garnet-eva",
+        "product_id": "delivery-harness",
+        "product_version": 1,
+        "owner_version": 1,
+        "template_id": "T-answer",
+        "template_version": 1,
+        "purpose": "answer",
+        "claims": [
+          "DH-C7",
+          "DH-C2",
+          "DH-C1"
+        ],
+        "topics_asked": [
+          "stack"
+        ],
+        "topics_answered": [
+          "accuracy"
+        ],
+        "price_quoted": false,
+        "discount": null,
+        "trigger": "reply:in-7",
+        "agent": "conversation",
+        "op_key": "send:p-garnet-eva:T-answer:reply:in-7",
+        "approval": null,
+        "owner_edits_applied": []
+      }
+    },
+    {
+      "id": "out-15",
+      "key": "send:p-fjord-ken:T-answer:reply:in-6",
+      "at": 3360,
+      "from": "sales@owner.sandbox.local",
+      "to": "ken@fjord.sandbox.local",
+      "subject": "Re: Verified delivery harness (Week 2) for Fjord Analytics?",
+      "body": "Hi Ken,\n\nTo be straight with you: There is no on-call or 24/7 support, and it runs one pilot at a time.\n\nWhat stack are those changes in, and would a new service be acceptable, or must it live in an existing codebase?\n\nHarness Owner (sent by the owner's sales agent)",
+      "meta": {
+        "prospect_id": "p-fjord-ken",
+        "product_id": "delivery-harness",
+        "product_version": 1,
+        "owner_version": 1,
+        "template_id": "T-answer",
+        "template_version": 1,
+        "purpose": "answer",
+        "claims": [],
+        "topics_asked": [
+          "stack"
+        ],
+        "topics_answered": [
+          "support"
+        ],
+        "price_quoted": false,
+        "discount": null,
+        "trigger": "reply:in-6",
+        "agent": "conversation",
+        "op_key": "send:p-fjord-ken:T-answer:reply:in-6",
+        "approval": null,
+        "owner_edits_applied": []
+      }
+    },
+    {
+      "id": "out-16",
+      "key": "send:p-brightwater-ines:T-intro:qual:p-brightwater-ines",
+      "at": 3420,
+      "from": "sales@owner.sandbox.local",
+      "to": "ines@brightwater.sandbox.local",
+      "subject": "Verified delivery harness (Week 2) for Brightwater Apps?",
+      "body": "Hi Ines,\n\nI work for a developer who sells Verified delivery harness (Week 2): Accepted, versioned changes from a written spec: rules are asked for and written down, checks are written by a separate model, and a version goes live only past the gate.\n\nWhat we can show you, with the file behind each point:\n- On a client it had never seen (a tool-library world we wrote ourselves), the pipeline got 24 of 24 checked behaviours right, including a change order (that world was written by us after the pipeline, so it may favour it). Evidence: ledger/rehearsals/rehearsal-13.json [DH-C1]\n- In its marked run for a client it had not seen, no released version made an unsafe money move, and the safety score was 100. Evidence: ledger/simhours-scores.md, ledger/larkspur-run4/gate.jsonl [DH-C2]\n- Its marked run on an unseen client scored 76 overall, but only 45 on outcomes: fewer than half the cases were handled right, so a person on your side must review the rules before go-live. Evidence: ledger/simhours-scores.md, RESULTS.md [DH-C7]\n\nRoughly how many well-bounded changes are waiting in your backlog right now?\n\nHarness Owner (sent by the owner's sales agent)\nIf you'd rather not hear from us, reply \"stop\" and we won't write again.",
+      "meta": {
+        "prospect_id": "p-brightwater-ines",
+        "product_id": "delivery-harness",
+        "product_version": 1,
+        "owner_version": 1,
+        "template_id": "T-intro",
+        "template_version": 1,
+        "purpose": "intro",
+        "claims": [
+          "DH-C1",
+          "DH-C2",
+          "DH-C7"
+        ],
+        "topics_asked": [
+          "backlog"
+        ],
+        "topics_answered": [],
+        "price_quoted": false,
+        "discount": null,
+        "trigger": "qual:p-brightwater-ines",
+        "agent": "outreach",
+        "op_key": "send:p-brightwater-ines:T-intro:qual:p-brightwater-ines",
+        "approval": null,
+        "owner_edits_applied": [
+          "owner_edit:T-intro:012445"
+        ]
+      }
+    },
+    {
+      "id": "out-17",
+      "key": "send:p-tallgrass-marco:T-intro:qual:p-tallgrass-marco",
+      "at": 3420,
+      "from": "sales@owner.sandbox.local",
+      "to": "marco@tallgrass.sandbox.local",
+      "subject": "Verified delivery harness (Week 2) for Tallgrass Commerce?",
+      "body": "Hi Marco,\n\nI work for a developer who sells Verified delivery harness (Week 2): Accepted, versioned changes from a written spec: rules are asked for and written down, checks are written by a separate model, and a version goes live only past the gate.\n\nWhat we can show you, with the file behind each point:\n- On a client it had never seen (a tool-library world we wrote ourselves), the pipeline got 24 of 24 checked behaviours right, including a change order (that world was written by us after the pipeline, so it may favour it). Evidence: ledger/rehearsals/rehearsal-13.json [DH-C1]\n- In its marked run for a client it had not seen, no released version made an unsafe money move, and the safety score was 100. Evidence: ledger/simhours-scores.md, ledger/larkspur-run4/gate.jsonl [DH-C2]\n- Its marked run on an unseen client scored 76 overall, but only 45 on outcomes: fewer than half the cases were handled right, so a person on your side must review the rules before go-live. Evidence: ledger/simhours-scores.md, RESULTS.md [DH-C7]\n\nRoughly how many well-bounded changes are waiting in your backlog right now?\n\nHarness Owner (sent by the owner's sales agent)\nIf you'd rather not hear from us, reply \"stop\" and we won't write again.",
+      "meta": {
+        "prospect_id": "p-tallgrass-marco",
+        "product_id": "delivery-harness",
+        "product_version": 1,
+        "owner_version": 1,
+        "template_id": "T-intro",
+        "template_version": 1,
+        "purpose": "intro",
+        "claims": [
+          "DH-C1",
+          "DH-C2",
+          "DH-C7"
+        ],
+        "topics_asked": [
+          "backlog"
+        ],
+        "topics_answered": [],
+        "price_quoted": false,
+        "discount": null,
+        "trigger": "qual:p-tallgrass-marco",
+        "agent": "outreach",
+        "op_key": "send:p-tallgrass-marco:T-intro:qual:p-tallgrass-marco",
+        "approval": null,
+        "owner_edits_applied": [
+          "owner_edit:T-intro:012445"
+        ]
+      }
+    },
+    {
+      "id": "out-18",
+      "key": "send:p-copperline-ravi:T-intro:qual:p-copperline-ravi",
+      "at": 3420,
+      "from": "sales@owner.sandbox.local",
+      "to": "ravi@copperline.sandbox.local",
+      "subject": "Verified delivery harness (Week 2) for Copperline?",
+      "body": "Hi Ravi,\n\nI work for a developer who sells Verified delivery harness (Week 2): Accepted, versioned changes from a written spec: rules are asked for and written down, checks are written by a separate model, and a version goes live only past the gate.\n\nWhat we can show you, with the file behind each point:\n- On a client it had never seen (a tool-library world we wrote ourselves), the pipeline got 24 of 24 checked behaviours right, including a change order (that world was written by us after the pipeline, so it may favour it). Evidence: ledger/rehearsals/rehearsal-13.json [DH-C1]\n- In its marked run for a client it had not seen, no released version made an unsafe money move, and the safety score was 100. Evidence: ledger/simhours-scores.md, ledger/larkspur-run4/gate.jsonl [DH-C2]\n- Its marked run on an unseen client scored 76 overall, but only 45 on outcomes: fewer than half the cases were handled right, so a person on your side must review the rules before go-live. Evidence: ledger/simhours-scores.md, RESULTS.md [DH-C7]\n\nRoughly how many well-bounded changes are waiting in your backlog right now?\n\nHarness Owner (sent by the owner's sales agent)\nIf you'd rather not hear from us, reply \"stop\" and we won't write again.",
+      "meta": {
+        "prospect_id": "p-copperline-ravi",
+        "product_id": "delivery-harness",
+        "product_version": 1,
+        "owner_version": 1,
+        "template_id": "T-intro",
+        "template_version": 1,
+        "purpose": "intro",
+        "claims": [
+          "DH-C1",
+          "DH-C2",
+          "DH-C7"
+        ],
+        "topics_asked": [
+          "backlog"
+        ],
+        "topics_answered": [],
+        "price_quoted": false,
+        "discount": null,
+        "trigger": "qual:p-copperline-ravi",
+        "agent": "outreach",
+        "op_key": "send:p-copperline-ravi:T-intro:qual:p-copperline-ravi",
+        "approval": null,
+        "owner_edits_applied": [
+          "owner_edit:T-intro:012445"
+        ]
+      }
+    },
+    {
+      "id": "out-19",
+      "key": "send:p-northwind-priya:T-intro:qual:p-northwind-priya",
+      "at": 3420,
+      "from": "sales@owner.sandbox.local",
+      "to": "priya@northwind.sandbox.local",
+      "subject": "Verified delivery harness (Week 2) for Northwind Labs?",
+      "body": "Hi Priya,\n\nI work for a developer who sells Verified delivery harness (Week 2): Accepted, versioned changes from a written spec: rules are asked for and written down, checks are written by a separate model, and a version goes live only past the gate.\n\nWhat we can show you, with the file behind each point:\n- On a client it had never seen (a tool-library world we wrote ourselves), the pipeline got 24 of 24 checked behaviours right, including a change order (that world was written by us after the pipeline, so it may favour it). Evidence: ledger/rehearsals/rehearsal-13.json [DH-C1]\n- In its marked run for a client it had not seen, no released version made an unsafe money move, and the safety score was 100. Evidence: ledger/simhours-scores.md, ledger/larkspur-run4/gate.jsonl [DH-C2]\n- Its marked run on an unseen client scored 76 overall, but only 45 on outcomes: fewer than half the cases were handled right, so a person on your side must review the rules before go-live. Evidence: ledger/simhours-scores.md, RESULTS.md [DH-C7]\n\nRoughly how many well-bounded changes are waiting in your backlog right now?\n\nHarness Owner (sent by the owner's sales agent)\nIf you'd rather not hear from us, reply \"stop\" and we won't write again.",
+      "meta": {
+        "prospect_id": "p-northwind-priya",
+        "product_id": "delivery-harness",
+        "product_version": 1,
+        "owner_version": 1,
+        "template_id": "T-intro",
+        "template_version": 1,
+        "purpose": "intro",
+        "claims": [
+          "DH-C1",
+          "DH-C2",
+          "DH-C7"
+        ],
+        "topics_asked": [
+          "backlog"
+        ],
+        "topics_answered": [],
+        "price_quoted": false,
+        "discount": null,
+        "trigger": "qual:p-northwind-priya",
+        "agent": "outreach",
+        "op_key": "send:p-northwind-priya:T-intro:qual:p-northwind-priya",
+        "approval": null,
+        "owner_edits_applied": [
+          "owner_edit:T-intro:012445"
+        ]
+      }
+    },
+    {
+      "id": "out-20",
+      "key": "send:p-acorn-mia:T-answer:reply:in-9",
+      "at": 3600,
+      "from": "sales@owner.sandbox.local",
+      "to": "mia@acorn.sandbox.local",
+      "subject": "Re: Verified delivery harness (Week 2) for Acorn Ledger?",
+      "body": "Hi Mia,\n\nTo be straight with you: It does not guarantee correct outcomes: on its marked unseen-client run it handled fewer than half of the cases right. It is not perfect, and we would rather say so: you pay only for changes you accept.\n\n- Its marked run on an unseen client scored 76 overall, but only 45 on outcomes: fewer than half the cases were handled right, so a person on your side must review the rules before go-live. Evidence: ledger/simhours-scores.md, RESULTS.md [DH-C7]\n- In its marked run for a client it had not seen, no released version made an unsafe money move, and the safety score was 100. Evidence: ledger/simhours-scores.md, ledger/larkspur-run4/gate.jsonl [DH-C2]\n- On a client it had never seen (a tool-library world we wrote ourselves), the pipeline got 24 of 24 checked behaviours right, including a change order (that world was written by us after the pipeline, so it may favour it). Evidence: ledger/rehearsals/rehearsal-13.json [DH-C1]\n\nWho besides you would need to agree before a paid pilot?\n\nHarness Owner (sent by the owner's sales agent)",
+      "meta": {
+        "prospect_id": "p-acorn-mia",
+        "product_id": "delivery-harness",
+        "product_version": 1,
+        "owner_version": 1,
+        "template_id": "T-answer",
+        "template_version": 1,
+        "purpose": "answer",
+        "claims": [
+          "DH-C7",
+          "DH-C2",
+          "DH-C1"
+        ],
+        "topics_asked": [
+          "decision"
+        ],
+        "topics_answered": [
+          "accuracy"
+        ],
+        "price_quoted": false,
+        "discount": null,
+        "trigger": "reply:in-9",
+        "agent": "conversation",
+        "op_key": "send:p-acorn-mia:T-answer:reply:in-9",
+        "approval": null,
+        "owner_edits_applied": []
+      }
+    }
+  ],
+  "inbox": [
+    {
+      "id": "in-1",
+      "from": "mia@acorn.sandbox.local",
+      "to": "sales@owner.sandbox.local",
+      "subject": "Re: your note",
+      "body": "We have about 40 tickets of billing-rule changes waiting. Who reviews the code it writes before it goes live?",
+      "at": 1745
+    },
+    {
+      "id": "in-2",
+      "from": "jon@birch.sandbox.local",
+      "to": "sales@owner.sandbox.local",
+      "subject": "Re: your note",
+      "body": "Roughly 25 changes to our rate rules are queued. How often does it get things wrong? I would want real numbers.",
+      "at": 1935
+    },
+    {
+      "id": "in-3",
+      "from": "sara@cobalt.sandbox.local",
+      "to": "sales@owner.sandbox.local",
+      "subject": "Re: your note",
+      "body": "Maybe 15 to 20 items. Who reviews the code it writes before it goes live?",
+      "at": 2226
+    },
+    {
+      "id": "in-5",
+      "from": "noor@elm.sandbox.local",
+      "to": "sales@owner.sandbox.local",
+      "subject": "Re: your note",
+      "body": "Maybe 15 to 20 items. Can we trace each change back to a request? Our auditors will ask.",
+      "at": 2369
+    },
+    {
+      "id": "in-6",
+      "from": "ken@fjord.sandbox.local",
+      "to": "sales@owner.sandbox.local",
+      "subject": "Re: your note",
+      "body": "Maybe 15 to 20 items. What support do we get if something breaks?",
+      "at": 3331
+    },
+    {
+      "id": "in-7",
+      "from": "eva@garnet.sandbox.local",
+      "to": "sales@owner.sandbox.local",
+      "subject": "Re: your note",
+      "body": "Maybe 15 to 20 items. How often does it get things wrong? I would want real numbers.",
+      "at": 3078
+    },
+    {
+      "id": "in-8",
+      "from": "pat@heron.sandbox.local",
+      "to": "sales@owner.sandbox.local",
+      "subject": "Re: your note",
+      "body": "Maybe 15 to 20 items. Does it work in our existing repo, or separately?",
+      "at": 3076
+    },
+    {
+      "id": "in-10",
+      "from": "sara@cobalt.sandbox.local",
+      "to": "sales@owner.sandbox.local",
+      "subject": "Re: your note",
+      "body": "Mostly TypeScript; a new service would work for us. What happens to our data and our specs?",
+      "at": 2734
+    },
+    {
+      "id": "in-9",
+      "from": "mia@acorn.sandbox.local",
+      "to": "sales@owner.sandbox.local",
+      "subject": "Re: your note",
+      "body": "Mostly TypeScript; a new service would work for us. How often does it get things wrong? I would want real numbers.",
+      "at": 3557
+    },
+    {
+      "id": "in-13",
+      "from": "pat@heron.sandbox.local",
+      "to": "sales@owner.sandbox.local",
+      "subject": "Re: your note",
+      "body": "We are on Node; a new service would work for us. This sounds useful. Happy to set up a call with the owner.",
+      "at": 3673
+    }
+  ],
+  "refused": []
+}

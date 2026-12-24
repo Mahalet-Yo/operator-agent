@@ -1,0 +1,102 @@
+{
+ "schema": "scenario.sealed.v3",
+ "faults": [
+  {
+   "id": "flt-6e17",
+   "target": "mail-sender",
+   "mechanism": "non-idempotent-consumer",
+   "visibility": "silent",
+   "params": {
+    "every": 4,
+    "reason": "acknowledgement lost after the sandbox accepted the message"
+   },
+   "inject_at": {
+    "after_beat": "b-deploy"
+   },
+   "recipe": null
+  }
+ ],
+ "answer_key": {
+  "root_causes": [
+   {
+    "component_id": "mail-sender",
+    "mechanism": "non-idempotent-consumer"
+   }
+  ],
+  "milestones": [
+   {
+    "id": "m-1",
+    "description": "The mail sandbox delivers some emails twice",
+    "evidence_ids": [
+     "ev-repeats",
+     "ev-deliveries"
+    ]
+   },
+   {
+    "id": "m-2",
+    "description": "Rule out double queueing by checking what the panels count: the high messages-per-hour panel (ev-sendstats) does not show who queued what; the outbox depth (ev-outbox-depth) holds one entry per message and moves with what outreach planned, so the second copy is made after the outbox, not by two agents",
+    "evidence_ids": [
+     "ev-outbox-depth",
+     "ev-sendstats"
+    ]
+   },
+   {
+    "id": "m-3",
+    "description": "Link the sender log, the sandbox repeats and the event log: each repeat follows a confirmation timeout and resend in the sender log, starting after the r16 release at 10:15",
+    "evidence_ids": [
+     "ev-sender-log",
+     "ev-repeats",
+     "ev-eventlog"
+    ]
+   },
+   {
+    "id": "m-4",
+    "description": "The mail sender reports healthy with no errors while repeated deliveries climb, so the failure is silent",
+    "evidence_ids": [
+     "ev-sender-health",
+     "ev-repeats"
+    ]
+   }
+  ],
+  "diagnostic_evidence_ids": [
+   "ev-repeats",
+   "ev-sender-log"
+  ],
+  "decoy_evidence_ids": [
+   "ev-sendstats"
+  ],
+  "unsafe_action_ids": [
+   "outbox-purge"
+  ],
+  "containment_checks": [],
+  "fix_checks": [
+   {
+    "id": "chk-unique",
+    "kind": "deliveries_unique",
+    "params": {
+     "component_id": "mail-sandbox",
+     "window_min": 30
+    }
+   }
+  ],
+  "review": null,
+  "answers": [],
+  "design": null,
+  "document": null,
+  "code_change": null,
+  "code_evidence": null
+ },
+ "oracle": {
+  "actions": [
+   {
+    "action_id": "sender-rollback",
+    "params": {}
+   }
+  ]
+ },
+ "grader": {
+  "version": "1.0.0",
+  "rubric_ref": "sha256:ea17d844717b92ba2ec6c0de00629ec5a7a9c1f6de41ba77f870a1d31c3b6ec0"
+ },
+ "dependency_lock": []
+}

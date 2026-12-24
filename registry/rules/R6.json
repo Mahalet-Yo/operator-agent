@@ -1,0 +1,21 @@
+{
+  "id": "R6",
+  "version": 1,
+  "text": "Offer only the discounts the product entry lists as approved. Any other discount request goes to the owner, and nothing is promised in the meantime.",
+  "owner": "owner-dev",
+  "scope": {
+    "kind": "business"
+  },
+  "check": "discount_approved",
+  "tier_on_breach": "approve",
+  "params": {},
+  "effective_from": "d00 00:00",
+  "lineage": [
+    {
+      "version": 1,
+      "by": "owner",
+      "why": "first entry",
+      "at": "2026-12-21"
+    }
+  ]
+}

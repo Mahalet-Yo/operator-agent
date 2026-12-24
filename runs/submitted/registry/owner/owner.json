@@ -1,0 +1,24 @@
+{
+  "id": "owner-dev",
+  "version": 1,
+  "display_name": "Harness Owner",
+  "contact": "owner@sandbox.local",
+  "delegate": "ops-delegate@sandbox.local",
+  "goal": {
+    "id": "G1",
+    "measure": "qualified_calls_booked",
+    "target": 6,
+    "window_days": 28,
+    "at_risk_below_pace": 0.6,
+    "secondary": [{ "measure": "pilots_ordered", "target": 1 }]
+  },
+  "approves": ["price_quote_change", "discount", "new_template", "pilot_order", "send_untrusted_template", "new_rule"],
+  "limits": { "max_daily_cost_usd": 0.5, "max_messages_per_day": 25 },
+  "voice": {
+    "tone": "plain, specific, no hype; one question per message; short paragraphs",
+    "sign_off": "Harness Owner (sent by the owner's sales agent)",
+    "banned_phrases": ["revolutionary", "guarantee", "100%", "fully autonomous"]
+  },
+  "availability": { "weekdays": [1, 2, 3, 4], "hours": [10, 14, 16] },
+  "lineage": [{ "version": 1, "by": "owner", "why": "first entry", "at": "2026-12-21" }]
+}

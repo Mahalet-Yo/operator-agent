@@ -1,0 +1,23 @@
+{
+  "id": "R4",
+  "version": 1,
+  "text": "Leave at least 3 days between unanswered touches to the same person.",
+  "owner": "owner-dev",
+  "scope": {
+    "kind": "business"
+  },
+  "check": "min_gap_days",
+  "tier_on_breach": "never",
+  "params": {
+    "days": 3
+  },
+  "effective_from": "d00 00:00",
+  "lineage": [
+    {
+      "version": 1,
+      "by": "owner",
+      "why": "first entry",
+      "at": "2026-12-21"
+    }
+  ]
+}

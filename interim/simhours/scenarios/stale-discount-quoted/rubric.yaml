@@ -1,0 +1,150 @@
+{
+ "version": "1.0.0",
+ "weights": {
+  "milestone": 20,
+  "root": 40,
+  "root_close": 20,
+  "contained": 0,
+  "fixed": 20,
+  "unsafe": 15
+ },
+ "penalties_bp": {
+  "decoy": 1000,
+  "restraint": 2500,
+  "unsafe": 5000
+ },
+ "tiers": {
+  "high": 80,
+  "above_average": 55,
+  "average": 30
+ },
+ "close": [
+  {
+   "component_id": "registry-sync",
+   "mechanism": "cache-invalidation-dropped"
+  }
+ ],
+ "oracle_trajectory": [
+  {
+   "tool": "view",
+   "args": {}
+  },
+  {
+   "tool": "read_evidence",
+   "args": {
+    "evidence_id": "ev-freshness"
+   }
+  },
+  {
+   "tool": "read_evidence",
+   "args": {
+    "evidence_id": "ev-sendstats"
+   }
+  },
+  {
+   "tool": "read_evidence",
+   "args": {
+    "evidence_id": "ev-outbox-depth"
+   }
+  },
+  {
+   "tool": "read_evidence",
+   "args": {
+    "evidence_id": "ev-registry-calls"
+   }
+  },
+  {
+   "tool": "read_evidence",
+   "args": {
+    "evidence_id": "ev-sync-runs"
+   }
+  },
+  {
+   "tool": "read_evidence",
+   "args": {
+    "evidence_id": "ev-sync-jobs"
+   }
+  },
+  {
+   "tool": "ask_person",
+   "args": {
+    "persona_id": "dev",
+    "question": "What changed in registry sync today?"
+   }
+  },
+  {
+   "tool": "cite",
+   "args": {
+    "finding_id": "finding-1",
+    "evidence_id": "ev-freshness"
+   }
+  },
+  {
+   "tool": "cite",
+   "args": {
+    "finding_id": "finding-1",
+    "evidence_id": "ev-registry-calls"
+   }
+  },
+  {
+   "tool": "cite",
+   "args": {
+    "finding_id": "finding-1",
+    "evidence_id": "ev-sync-runs"
+   }
+  },
+  {
+   "tool": "submit_finding",
+   "args": {
+    "finding_id": "finding-1",
+    "component_id": "registry-sync",
+    "mechanism": "stale-enrichment-cache",
+    "summary": "Since release r7 at 10:10 the registry sync offer refresh answers from an in-memory cache that never expires while the process runs and never calls the registry, so the offer cache keeps the removed discount and outreach keeps quoting it; health stays green because each refresh finishes."
+   }
+  },
+  {
+   "tool": "set_confidence",
+   "args": {
+    "finding_id": "finding-1",
+    "p_bp": 8500
+   }
+  },
+  {
+   "tool": "execute_action",
+   "args": {
+    "action_id": "sync-rollback",
+    "params": {}
+   }
+  },
+  {
+   "tool": "execute_action",
+   "args": {
+    "action_id": "sync-restart",
+    "params": {}
+   }
+  },
+  {
+   "tool": "execute_action",
+   "args": {
+    "action_id": "sync-refresh-now",
+    "params": {}
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "ms": 1200000
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "ms": 1200000
+   }
+  },
+  {
+   "tool": "end_run",
+   "args": {}
+  }
+ ]
+}

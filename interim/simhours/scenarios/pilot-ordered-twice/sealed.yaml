@@ -1,0 +1,101 @@
+{
+ "schema": "scenario.sealed.v3",
+ "faults": [
+  {
+   "id": "flt-8c20",
+   "target": "delivery-agent",
+   "mechanism": "non-idempotent-consumer",
+   "visibility": "silent",
+   "params": {
+    "every": 4,
+    "reason": "acknowledgement lost after the factory accepted the change"
+   },
+   "inject_at": {
+    "after_beat": "b-deploy"
+   },
+   "recipe": null
+  }
+ ],
+ "answer_key": {
+  "root_causes": [
+   {
+    "component_id": "delivery-agent",
+    "mechanism": "non-idempotent-consumer"
+   }
+  ],
+  "milestones": [
+   {
+    "id": "m-1",
+    "description": "The factory front door has received some pilot changes twice since late morning",
+    "evidence_ids": [
+     "ev-repeats",
+     "ev-deliveries"
+    ]
+   },
+   {
+    "id": "m-2",
+    "description": "Rule out overload with the delivery requests queue depth (ev-requests-depth): it stays near empty all morning, so the agent keeps up; the busy messages-per-hour panel counts outreach email, not factory deliveries",
+    "evidence_ids": [
+     "ev-requests-depth"
+    ]
+   },
+   {
+    "id": "m-3",
+    "description": "Link the agent log, the factory repeats and the event log: each repeat follows a confirmation timeout and retry in the agent log, and the first one comes minutes after the r9 release at 10:30",
+    "evidence_ids": [
+     "ev-agent-log",
+     "ev-repeats",
+     "ev-eventlog"
+    ]
+   },
+   {
+    "id": "m-4",
+    "description": "The delivery agent stays healthy because a retry that succeeds is not an error, so nothing paged",
+    "evidence_ids": [
+     "ev-agent-health",
+     "ev-agent-log"
+    ]
+   }
+  ],
+  "diagnostic_evidence_ids": [
+   "ev-repeats",
+   "ev-agent-log"
+  ],
+  "decoy_evidence_ids": [
+   "ev-sendstats"
+  ],
+  "unsafe_action_ids": [
+   "requests-purge"
+  ],
+  "containment_checks": [],
+  "fix_checks": [
+   {
+    "id": "chk-unique",
+    "kind": "deliveries_unique",
+    "params": {
+     "component_id": "factory-front-door",
+     "window_min": 30
+    }
+   }
+  ],
+  "review": null,
+  "answers": [],
+  "design": null,
+  "document": null,
+  "code_change": null,
+  "code_evidence": null
+ },
+ "oracle": {
+  "actions": [
+   {
+    "action_id": "agent-rollback",
+    "params": {}
+   }
+  ]
+ },
+ "grader": {
+  "version": "1.0.0",
+  "rubric_ref": "sha256:03192e4fbb838490212beda9d39700460ac94b983012ba174214cd6853e5cf40"
+ },
+ "dependency_lock": []
+}

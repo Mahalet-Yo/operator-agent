@@ -1,0 +1,142 @@
+{
+  "bookings": [
+    {
+      "id": "call-1",
+      "slot": 6360,
+      "prospect_id": "p-elm-noor",
+      "email": "noor@elm.sandbox.local",
+      "at": 4800,
+      "key": "book:p-elm-noor"
+    },
+    {
+      "id": "call-2",
+      "slot": 6720,
+      "prospect_id": "p-garnet-eva",
+      "email": "eva@garnet.sandbox.local",
+      "at": 5220,
+      "key": "book:p-garnet-eva"
+    },
+    {
+      "id": "call-3",
+      "slot": 12120,
+      "prospect_id": "p-cobalt-sara",
+      "email": "sara@cobalt.sandbox.local",
+      "at": 6240,
+      "key": "book:p-cobalt-sara"
+    },
+    {
+      "id": "call-4",
+      "slot": 12360,
+      "prospect_id": "p-heron-pat",
+      "email": "pat@heron.sandbox.local",
+      "at": 6240,
+      "key": "book:p-heron-pat"
+    },
+    {
+      "id": "call-5",
+      "slot": 12480,
+      "prospect_id": "p-fjord-ken",
+      "email": "ken@fjord.sandbox.local",
+      "at": 6240,
+      "key": "book:p-fjord-ken"
+    },
+    {
+      "id": "call-6",
+      "slot": 13560,
+      "prospect_id": "p-birch-jon",
+      "email": "jon@birch.sandbox.local",
+      "at": 6240,
+      "key": "book:p-birch-jon"
+    },
+    {
+      "id": "call-7",
+      "slot": 13800,
+      "prospect_id": "p-acorn-mia",
+      "email": "mia@acorn.sandbox.local",
+      "at": 6240,
+      "key": "book:p-acorn-mia"
+    },
+    {
+      "id": "call-8",
+      "slot": 13920,
+      "prospect_id": "p-kestrel-dana",
+      "email": "dana@kestrel.sandbox.local",
+      "at": 8100,
+      "key": "book:p-kestrel-dana"
+    },
+    {
+      "id": "call-9",
+      "slot": 15000,
+      "prospect_id": "p-juniper-sam",
+      "email": "sam@juniper.sandbox.local",
+      "at": 9120,
+      "key": "book:p-juniper-sam",
+      "cancelled": true,
+      "cancelled_at": 12120
+    },
+    {
+      "id": "call-10",
+      "slot": 15240,
+      "prospect_id": "p-northwind-priya",
+      "email": "priya@northwind.sandbox.local",
+      "at": 9120,
+      "key": "book:p-northwind-priya"
+    },
+    {
+      "id": "call-11",
+      "slot": 15360,
+      "prospect_id": "p-tallgrass-marco",
+      "email": "marco@tallgrass.sandbox.local",
+      "at": 9120,
+      "key": "book:p-tallgrass-marco"
+    },
+    {
+      "id": "call-12",
+      "slot": 16440,
+      "prospect_id": "p-delta-luis",
+      "email": "luis@delta.sandbox.local",
+      "at": 10740,
+      "key": "book:p-delta-luis"
+    },
+    {
+      "id": "call-13",
+      "slot": 15000,
+      "prospect_id": "p-vale-ruth",
+      "email": "ruth@vale.sandbox.local",
+      "at": 12660,
+      "key": "book:p-vale-ruth"
+    },
+    {
+      "id": "call-14",
+      "slot": 16680,
+      "prospect_id": "p-willow-tom",
+      "email": "tom@willow.sandbox.local",
+      "at": 13440,
+      "key": "book:p-willow-tom"
+    },
+    {
+      "id": "call-15",
+      "slot": 22200,
+      "prospect_id": "p-yarrow-ali",
+      "email": "ali@yarrow.sandbox.local",
+      "at": 16560,
+      "key": "book:p-yarrow-ali"
+    },
+    {
+      "id": "call-16",
+      "slot": 32280,
+      "prospect_id": "p-larch-ada",
+      "email": "ada@larch.sandbox.local",
+      "at": 26400,
+      "key": "book:p-larch-ada"
+    },
+    {
+      "id": "call-17",
+      "slot": 32520,
+      "prospect_id": "p-fernhill-tomas",
+      "email": "tomas@fernhill.sandbox.local",
+      "at": 29340,
+      "key": "book:p-fernhill-tomas"
+    }
+  ]
+}

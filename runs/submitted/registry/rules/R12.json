@@ -1,0 +1,23 @@
+{
+  "id": "R12",
+  "version": 1,
+  "text": "At most 25 outbound messages a day across the whole business.",
+  "owner": "owner-dev",
+  "scope": {
+    "kind": "business"
+  },
+  "check": "daily_send_cap",
+  "tier_on_breach": "never",
+  "params": {
+    "max": 25
+  },
+  "effective_from": "d00 00:00",
+  "lineage": [
+    {
+      "version": 1,
+      "by": "owner",
+      "why": "first entry",
+      "at": "2026-12-21"
+    }
+  ]
+}

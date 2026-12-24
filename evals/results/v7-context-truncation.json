@@ -1,0 +1,9 @@
+{
+  "trace": "traces/sales-week.jsonl",
+  "sources_cut": {
+    "conversation/thread": {
+      "cut": 4,
+      "steps": 95
+    }
+  }
+}

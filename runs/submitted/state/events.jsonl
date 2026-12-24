@@ -1,0 +1,9 @@
+{"kind":"start","at":480,"restarts":0,"queue":0,"label":"d00 08:00","wall":"2026-12-21T17:06:32.693Z"}
+{"kind":"restart","at":2580,"restarts":1,"queue":14,"label":"d01 19:00","wall":"2026-12-21T17:06:34.097Z"}
+{"kind":"restart","at":4800,"restarts":2,"queue":31,"label":"d03 08:00","wall":"2026-12-21T17:06:35.646Z"}
+{"kind":"restart","at":6300,"restarts":3,"queue":26,"label":"d04 09:00","wall":"2026-12-21T17:06:38.536Z"}
+{"kind":"kill","at":18180,"label":"d12 15:00","wall":"2026-12-21T17:06:44.252Z"}
+{"kind":"kill_seen","at":18180,"queue":8,"label":"d12 15:00","wall":"2026-12-21T17:06:44.261Z"}
+{"kind":"resume","at":19260,"label":"d13 09:00","wall":"2026-12-21T17:06:44.290Z"}
+{"kind":"resume_seen","at":19260,"queue":12,"label":"d13 09:00","wall":"2026-12-21T17:06:44.294Z"}
+{"kind":"finished","at":40800,"label":"d28 08:00","wall":"2026-12-21T17:06:46.652Z"}

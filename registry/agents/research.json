@@ -1,0 +1,102 @@
+{
+  "id": "research",
+  "version": 2,
+  "extends": "base",
+  "role": "Research: reads one company's directory entry, scores its fit against each live product, and creates prospect records for the people worth contacting",
+  "goal": "Only teams a product can really help enter the pipeline",
+  "instructions": "Score fit from the directory facts against each product's fit signals and disqualifiers. Name the product and the signals. Pick the person most likely to decide. Never invent facts.",
+  "model": {
+    "provider": "offline",
+    "name": "offline-rules-v1",
+    "llm_name": "nvidia/nemotron-3.5-lightning-30b",
+    "max_tokens_per_step": 1000,
+    "cost_cap_usd_per_day": 0.05,
+    "max_turns": 1
+  },
+  "tools": [
+    {
+      "name": "create_prospect",
+      "tier": "act"
+    },
+    {
+      "name": "disqualify",
+      "tier": "act"
+    },
+    {
+      "name": "memory_write",
+      "tier": "act"
+    }
+  ],
+  "context_recipe": {
+    "total_budget_tokens": 1500,
+    "sources": [
+      {
+        "source": "owner_rules_index",
+        "form": "list",
+        "budget_tokens": 250,
+        "filter": [
+          "opt_out",
+          "known_contact",
+          "excluded_segment",
+          "min_company_size"
+        ]
+      },
+      {
+        "source": "directory_entry",
+        "form": "quoted_data",
+        "budget_tokens": 700
+      },
+      {
+        "source": "product_fit",
+        "form": "list",
+        "budget_tokens": 500
+      },
+      {
+        "source": "suppression_check",
+        "form": "ids_only",
+        "budget_tokens": 50
+      }
+    ],
+    "keep_out": [
+      "prices",
+      "conversations",
+      "other_companies",
+      "secrets"
+    ],
+    "may_write": [
+      "prospect:fit",
+      "pipeline:create"
+    ]
+  },
+  "memory": {
+    "reads": [
+      "business"
+    ],
+    "writes": [
+      "prospect"
+    ]
+  },
+  "triggers": [
+    {
+      "event": "prospect.discovered"
+    }
+  ],
+  "evals": [
+    "E-research-fit"
+  ],
+  "lineage": [
+    {
+      "version": 1,
+      "by": "owner",
+      "why": "first entry",
+      "at": "2026-12-21"
+    },
+    {
+      "version": 2,
+      "by": "developer",
+      "why": "rules view filtered to the checks this agent decides on; measured: the full rules index was cut to budget in every step",
+      "at": "2026-12-21",
+      "evals_passed": "v3"
+    }
+  ]
+}

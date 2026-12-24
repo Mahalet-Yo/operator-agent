@@ -1,0 +1,11 @@
+{
+  "run_id": "dev-s1",
+  "seed": 1,
+  "label": "dev",
+  "faults": {},
+  "crash_at": "",
+  "ablate": "",
+  "model_mode": "offline",
+  "started": "2026-12-21T15:25:32.409Z",
+  "commit": null
+}

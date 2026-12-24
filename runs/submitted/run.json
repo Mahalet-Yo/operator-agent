@@ -1,0 +1,32 @@
+{
+  "run_id": "submitted-s1",
+  "seed": 1,
+  "label": "submitted",
+  "faults": {
+    "mail_down": [
+      [
+        12120,
+        12300
+      ]
+    ],
+    "factory_down": [
+      [
+        22080,
+        25200
+      ]
+    ],
+    "duplicate_replies": [
+      3,
+      9,
+      17,
+      26
+    ],
+    "duplicate_call_outcomes": true
+  },
+  "crash_at": "after_effect:12,before_effect:31,after_effect:57",
+  "ablate": "",
+  "model_mode": "offline",
+  "started": "2026-12-21T17:06:32.542Z",
+  "commit": null,
+  "code_hash": "b19d393d6b"
+}

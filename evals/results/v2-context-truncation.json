@@ -1,0 +1,33 @@
+{
+  "trace": "eval-v2-s1/traces/trace.jsonl",
+  "sources_cut": {
+    "lead/owner_rules_index": {
+      "cut": 95,
+      "steps": 95
+    },
+    "research/owner_rules_index": {
+      "cut": 32,
+      "steps": 32
+    },
+    "outreach/owner_rules_index": {
+      "cut": 59,
+      "steps": 59
+    },
+    "conversation/owner_rules_index": {
+      "cut": 95,
+      "steps": 95
+    },
+    "conversation/thread": {
+      "cut": 4,
+      "steps": 95
+    },
+    "conversation/offer": {
+      "cut": 88,
+      "steps": 95
+    },
+    "delivery/owner_rules_index": {
+      "cut": 155,
+      "steps": 155
+    }
+  }
+}
