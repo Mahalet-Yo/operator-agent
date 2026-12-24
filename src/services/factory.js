@@ -24,6 +24,9 @@ export class MockFactory {
       // Unlike the real front door, the mock counts every distinct order id as a new order, so a retry under a fresh id shows up as a duplicate pilot.
       this.data.orders[args.order_id] = { ...args, state: 'accepted', accepted_at: at };
       this.save();
+      // Fault (interim scenario pilot-ordered-twice): the nth orders are accepted, but the confirmation is late,
+      // as when r9's 10 s wait ran out. The caller sees an outage; the factory already holds the order.
+      if ((this.faults.factory_slow_ack || []).includes(this.orderCount())) { this.data.orders[args.order_id].slow_ack = true; this.save(); throw new ServiceDown('factory (no confirmation within 10 s)'); }
       return { order_id: args.order_id, state: 'accepted' };
     }
     if (tool === 'order_status') {

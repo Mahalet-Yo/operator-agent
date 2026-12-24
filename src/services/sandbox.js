@@ -19,8 +19,17 @@ export class Mail extends FileStore {
   send(msg, { key, at }) {
     if (this.down(at)) throw new ServiceDown('mail');
     if (!isSandboxAddress(msg.to)) { this.data.refused.push({ to: msg.to, at, key }); this.save(); throw new Error(`mail refused: ${msg.to} is outside the sandbox`); }
+    // Fault (interim scenario followups-stuck): the nth follow-up attempts are rejected for good, as r15's subject
+    // line did on accented names. A permanent error, not an outage: retrying the same message fails the same way.
+    if (msg.meta?.purpose === 'follow_up' && this.faults.poison_follow) {
+      this.data.follow_attempts = (this.data.follow_attempts || 0) + 1;
+      if (this.faults.poison_follow.includes(this.data.follow_attempts)) { this.data.refused.push({ to: msg.to, at, key, reason: 'poison' }); this.save(); throw new Error('mail rejected (550): the subject line could not be encoded'); }
+    }
     const m = { id: `out-${this.data.sent.length + 1}`, key, at, ...msg };
     this.data.sent.push(m); this.save();
+    // Fault (interim scenario prospect-emailed-twice): the nth sends are delivered, but the confirmation never
+    // reaches the caller, as when r16's 5 s wait ran out. The caller sees an outage; the message is already out.
+    if ((this.faults.mail_slow_ack || []).includes(this.data.sent.length)) { m.slow_ack = true; this.save(); throw new ServiceDown('mail (no confirmation within 5 s)'); }
     return { message_id: m.id };
   }
   // Reconcile after a crash: did a message with this operation key go out?

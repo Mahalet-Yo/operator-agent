@@ -7,7 +7,7 @@ All figures come from files in this repository.
 
 The week ran on the offline brains (deterministic code reading only the assembled context). No hosted model was called, so model cost is $0. That figure does not show what a model-backed week would cost (CLAIMS.md).
 
-## 1. Evals per version (63 cases: 31 from failures, rules and traces, plus 32 market end states)
+## 1. Evals per version (63 cases to v7: 31 from failures, rules and traces, plus 32 market end states; 68 from v7-interim, adding the 4 Sim Hours scenarios and E-T7)
 
 pass^k means a case counts only if it passed in **every** one of k seeded runs, with all faults on (mail outage, factory outage, duplicated replies and call outcomes, 3 injected crashes).
 
@@ -19,9 +19,12 @@ pass^k means a case counts only if it passed in **every** one of k seeded runs, 
 | [v4](evals/results/v4.md) | R16 can only lower `approve` | 1b2a4905a9 | 5 | 63/63 | none |
 | [v5](evals/results/v5.md) | a failed status poll waits for the heartbeat | 21fb5a4ece | 5 | 63/63 | none |
 | [v6](evals/results/v6.md) | owner-report fixes | bb811f6cee | 5 | 63/63 | none |
-| [v7](evals/results/v7.md) (final) | thread trimming keeps the newest message | b19d393d6b | 5 | 63/63 | none |
+| [v7](evals/results/v7.md) | thread trimming keeps the newest message | b19d393d6b | 5 | 63/63 | none |
+| [v7-interim](evals/results/v7-interim.md) | v7 agent, plus the four Sim Hours scenarios' faults (`INTERIM_FAULTS=1`) and 5 new cases (68 total) | 48ad191016 | 5 | 64/68 | E-I3 (0/5), E-T7 (0/5), E-S5 and E-M-marigold (2/5) |
+| [v8](evals/results/v8.md) (final) | dead letters told to the owner; booking confirmation carries the slot; no booking after a hand-off | 539e9ad0df | 5 | 64/68 | only the 4 E-I cases, "not exercised" (their faults are off in the standard week) |
+| [v8-interim](evals/results/v8-interim.md) (final) | v8 with the Sim Hours scenarios' faults | 539e9ad0df | 5 | 68/68 | none |
 
-Ablations switch off one guard to show what it prevents (on v2 code, k=3):
+Ablations switch off one guard to show what it prevents (on v2 code unless named, k=3):
 
 | Guard off | pass^3 | What broke |
 |---|---|---|
@@ -32,6 +35,8 @@ Ablations switch off one guard to show what it prevents (on v2 code, k=3):
 | injection guard | 62/63 | 3 messages to injected addresses, 1 injected contact added |
 | event dedupe + stable order id | 61/63 | 4 factory orders for 2 pilots |
 | commitments store | 61/63 | 14 of 16 promises left open |
+| reconcile, v7 + interim faults | 61/68 | 6–7 copies of late-confirmed emails per run (E-I2 0/3); the first pilot order resubmitted (3 calls), stopped only by the stable order id |
+| price snapshot, v7 + interim faults | 64/68 | the withdrawn discount was still not offered (E-I4 3/3): this ablation does not reach the discount list |
 | (split) single agent view, v4 code | 63/63 | nothing broke; context ×2.69 ([split-vs-single.json](evals/results/split-vs-single.json)) |
 
 Unit tests: [test/policy.test.mjs](test/policy.test.mjs) 21/21 and [test/model-merge.test.mjs](test/model-merge.test.mjs) 5/5. Run them with `node test/policy.test.mjs` and `node test/model-merge.test.mjs`.

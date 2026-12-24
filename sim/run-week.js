@@ -9,7 +9,7 @@ import { copyRegistry } from '../src/registry.js';
 
 const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : d; };
 const seed = Number(arg('seed', 1));
-const label = arg('label', process.env.ABLATE ? `ablate-${process.env.ABLATE.replace(/,/g, '+')}` : 'main');
+const label = arg('label', (process.env.ABLATE ? `ablate-${process.env.ABLATE.replace(/,/g, '+')}` : 'main') + (process.env.INTERIM_FAULTS ? '-interim' : ''));
 const runId = `${label}-s${seed}`;
 const dir = path.resolve(arg('out', path.join(RUNS, runId)));
 const noFaults = process.argv.includes('--no-faults');
@@ -22,6 +22,13 @@ const faults = noFaults ? {} : {
   duplicate_replies: [3, 9, 17, 26],
   duplicate_call_outcomes: true,
 };
+// The interim scenarios' faults (FAILURES.md), opt-in so v1-v7 results stay comparable: INTERIM_FAULTS=1.
+if (!noFaults && process.env.INTERIM_FAULTS) Object.assign(faults, {
+  factory_slow_ack: [1],            // pilot-ordered-twice: the first order is accepted but confirmed late
+  mail_slow_ack: [6, 7, 8, 9, 30],  // prospect-emailed-twice: these sends go out but are confirmed late
+  poison_follow: [5, 6],            // followups-stuck: the 5th and 6th follow-ups (after template trust) are rejected for good
+  discount_withdrawn: 'd04 10:40',  // stale-discount-quoted: the owner withdraws D1; a prospect asks for it a day later
+});
 const crashAt = noFaults ? '' : 'after_effect:12,before_effect:31,after_effect:57';
 
 fs.rmSync(dir, { recursive: true, force: true });

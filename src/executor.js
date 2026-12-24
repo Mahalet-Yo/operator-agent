@@ -7,7 +7,7 @@ import { readReply } from './model.js';
 import { compose } from './compose.js';
 import { checkAction } from './policy.js';
 import { sha, fmtTime, dayOf } from './util.js';
-import { ServiceDown } from './services/sandbox.js';
+import { ServiceDown, TERMINAL } from './services/sandbox.js';
 import { leadBrain } from './lead.js';
 
 const SENDER = 'sales@owner.sandbox.local';
@@ -83,6 +83,9 @@ async function execute(env, agent, a, trigger, results) {
       env.memory.write({ scope: 'prospect', subject: a.prospect_id, key: a.key, value: a.value, source: { kind: 'reply', ref: a.source_ref }, at, by });
       return { recorded: a.key };
     case 'book_call': {
+      // v8: a thread already handed to the owner or closed is not booked, even if a "let's book" reply was read in
+      // the same batch as the reply that closed it (found by the interim fault set: Marigold, E-S5).
+      if (['handed_to_owner', ...TERMINAL].includes(p.stage)) return { skipped: `prospect is ${p.stage}; no call booked` };
       if (p.slot != null) return { slot: p.slot, existing: true };
       const slot = nextSlot(env, reg.owner);
       if (slot == null) throw new Error('no free owner slot in two weeks');
@@ -202,6 +205,11 @@ export async function runAgent(env, agentId, task, trigger) {
   const results = [];
   for (const a0 of out.actions) {
     let a = { ...a0, op_key: a0.op_key || opKey(a0, trigger) };
+    // The booking confirmation needs the slot before it is composed (v7 attached it only at send time: E-T7).
+    if (a.type === 'send_email' && a.template_id === 'T-book') {
+      const b = results.find((r) => r.type === 'book_call' && r.decision === 'executed'); const slot = b?.result?.slot ?? env.pipeline.get(a.prospect_id)?.slot;
+      if (slot != null) a = { ...a, slots: { ...a.slots, slot } };
+    }
     if (a.type === 'send_email') a = compose(a, env.registry.load(), env.memory);
     if (a.approval && a.approved_body_hash && a.type === 'send_email' && sha(a.body) !== a.approved_body_hash && !a.approval.edit) {
       // The text changed after approval (a price or claim changed in the registry): ask again rather than send what was not approved.
@@ -237,7 +245,14 @@ export async function runAgent(env, agentId, task, trigger) {
     } catch (e) {
       if (e instanceof ServiceDown && a.type === 'order_status') { rec.decision = 'service_down_next_heartbeat'; }
       else if (e instanceof ServiceDown) { rec.decision = 'service_down_retry'; env.enqueue({ id: `retry:${a.op_key}:${env.clock + 60}`, type: 'action.retry', at: env.clock + 60, payload: { agent: agentId, action: { ...a0, op_key: a.op_key, approval: a.approval }, prospect_id: a.prospect_id } }); }
-      else { rec.decision = 'error'; rec.error = String(e.message || e); }
+      else {
+        rec.decision = 'error'; rec.error = String(e.message || e);
+        if (a.type === 'send_email' && a.prospect_id) {
+          env.memory.write({ scope: 'work', subject: a.prospect_id, key: `dead:${a.op_key}`, value: { template: a.template_id, purpose: a.purpose, error: rec.error }, source: { kind: 'agent', ref: a.op_key }, at: env.clock, by: agentId });
+          notify(env, 'send_failed', `Could not send ${a.purpose} (${a.template_id}) to ${env.pipeline.get(a.prospect_id)?.company_name || a.prospect_id}: ${rec.error}. Not retried automatically; kept as a dead letter (${a.op_key}) for you to redrive once the cause is fixed.`, { prospect_id: a.prospect_id, op_key: a.op_key });
+          rec.dead_letter = true;
+        }
+      }
     }
     results.push(rec);
   }

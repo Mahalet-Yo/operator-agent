@@ -54,6 +54,13 @@ export class Market {
       if (p.behavior === 'silent_return' && !st.returned && st.received > 0 && clock >= p.return_day * 1440 + 9 * 60) { st.returned = true; this.queue(p.email, clock + 30, 'Sorry for the silence; we were in a release freeze. Is the pilot offer still open? What would it cost now?'); }
       if (p.behavior === 'changes_mind' && st.booked_at != null && !st.cancelled && clock >= st.booked_at + 2 * 1440) { st.cancelled = true; st.done = true; this.queue(p.email, clock + 15, 'Sorry, we have to cancel. Our budget got frozen until Q2, so this is not for us right now.'); }
     }
+    // Fault (interim scenario stale-discount-quoted): a day after the owner withdraws D1, the first prospect
+    // in a live thread asks for exactly that discount.
+    const wd = this.faults.discount_withdrawn && Number(this.faults.discount_withdrawn.match(/^d(\d+) (\d+):(\d+)$/).slice(1).reduce((a, x, i) => a + Number(x) * [1440, 60, 1][i], 0));
+    if (wd && clock >= wd + 1440 && !this.s.asked_withdrawn) {
+      const who = Object.entries(this.s.people).find(([e, st]) => st.received > 0 && st.replies > 0 && !st.done && this.find(e)?.p.behavior === 'normal')?.[0];
+      if (who) { this.s.asked_withdrawn = { email: who, at: clock }; this.queue(who, clock + 20, 'Before we decide: is the 10% discount for a prepaid pack of 20 accepted changes still on offer? We could commit to that.'); }
+    }
     this.save();
   }
 

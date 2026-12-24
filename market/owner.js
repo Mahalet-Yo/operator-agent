@@ -37,6 +37,13 @@ export class Owner {
       } else if (t.op === 'kill') { fs.writeFileSync(path.join(this.dir, 'KILL'), JSON.stringify({ by: 'owner-dev', at: clock, why: t.why, wall: new Date().toISOString() })); log({ kind: 'kill', at: clock }); }
       else if (t.op === 'resume') { fs.rmSync(path.join(this.dir, 'KILL'), { force: true }); log({ kind: 'resume', at: clock }); enqueue({ id: `owner:${t.at}:resume`, type: 'owner.resumed', at: clock, payload: {} }); }
     }
+    // Fault (interim scenario stale-discount-quoted): the owner withdraws the standing discount D1.
+    const wd = this.faults?.discount_withdrawn;
+    if (wd && clock >= parseAt(wd) && !this.s.done_timed.includes(wd + 'withdraw')) {
+      this.s.done_timed.push(wd + 'withdraw'); this.save();
+      this.registry.updateEntry('product', 'delivery-harness', (p) => { p.offer.approved_discounts = p.offer.approved_discounts.filter((x) => x.id !== 'D1'); return p; }, { by: 'owner-dev', why: 'Early-bird prepaid discount withdrawn', at: fmtTime(clock) });
+      enqueue({ id: `owner:${wd}:withdraw`, type: 'owner.rule_change', at: clock, payload: { summary: 'delivery-harness: discount D1 (10% prepaid pack) withdrawn' } });
+    }
     if (!working) return;
     // Questions from the agent.
     for (const q of this.s.questions) {
