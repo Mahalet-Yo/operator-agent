@@ -13,7 +13,8 @@ Everything runs in a sandbox. The prospects are simulated, the mail service acce
 | The sales week's figures | [RESULTS.md](RESULTS.md) |
 | Interim scenarios, their eval cases, before and after | [FAILURES.md](FAILURES.md) |
 | Every claim with its file, and the known gaps | [CLAIMS.md](CLAIMS.md) |
-| The interim Sim Hours world | [interim/WORLD.md](interim/WORLD.md) |
+| Every fact a simulated person holds back, matched to the interim world | [market/HIDDEN-FACTS.md](market/HIDDEN-FACTS.md) |
+| The interim Sim Hours world (design notes; what was submitted) | [interim/WORLD.md](interim/WORLD.md), [interim/simhours/](interim/simhours/) |
 
 ## Run it
 
@@ -23,12 +24,20 @@ Node 20 or later, no npm dependencies.
 node sim/run-week.js --seed 1                 # one sales week (28 simulated days) with every fault on: ~15 s
 node sim/run-week.js --seed 1 --no-faults     # the same week without crashes, outages or duplicates
 node scripts/report.mjs <runDir> --md         # end state per prospect and the week's figures
-node evals/run-evals.mjs --version v2 --k 5   # k seeded weeks, every eval case scored, pass^k
+node evals/run-evals.mjs --version v8 --k 5   # k seeded weeks, every eval case scored, pass^k
+INTERIM_FAULTS=1 node evals/run-evals.mjs --version v8-interim --k 5   # add the four Sim Hours scenarios' faults
 ABLATE=reconcile node evals/run-evals.mjs --version ablate-reconcile --k 3   # switch one guard off
 node scripts/gen-docs.mjs [--check]           # regenerate (or check) OFFER.md and RULES.md from the registry
 node scripts/export-run.mjs <runDir>          # copy a run's traces, memory and records into this repository
+node scripts/hidden-facts.mjs                 # regenerate market/HIDDEN-FACTS.md
 node src/cli.js status|kill|resume <runDir>   # inspect a run, or stop and resume it
 ```
+
+**Sim Hours (the market week).** The agent's front door for the Sim Hours operator contract v1 is [src/simhours/](src/simhours/). It connects out to Sim Hours over the relay, so it needs no public address. Register an endpoint under My agents → Endpoints (contract `operator`, transport relay), put its relay key in `.env.simhours` as `RELAY_KEY=...` (the file is gitignored), then run:
+```
+node src/simhours/main.js                     # answers describe, start_session, deliver, status and stop
+```
+Its state and logs go to `runs/simhours/` (gitignored). The world token Sim Hours sends is kept in memory only, and log fields whose names contain token, secret, relay_key or authorization are redacted.
 
 Run folders are written to `%LOCALAPPDATA%\operator-agent-runs` (or `$RUNS_DIR`), outside the repository. The submitted sales week is copied into [traces/](traces/), [memory/](memory/) and [runs/submitted/](runs/submitted/).
 
@@ -40,10 +49,12 @@ Run folders are written to `%LOCALAPPDATA%\operator-agent-runs` (or `$RUNS_DIR`)
 | `FACTORY_URL`, `FACTORY_TOKEN` | Send pilot orders to a real Factory contract v1 front door (for example the Week 2 harness) instead of the sandbox mock |
 | `WEEK2_REPO` | Path of the Week 2 repository whose files back the claims (default `../../Week 2/Interim the Halden Trail run`) |
 | `RUNS_DIR` | Where run folders go |
+| `INTERIM_FAULTS=1` | Add the four Sim Hours scenarios' faults to the sales week: late factory and mail confirmations, follow-ups rejected for good, a withdrawn discount (FAILURES.md) |
+| `RELAY_KEY` (in `.env.simhours`), `SIMHOURS_URL`, `SIMHOURS_DIR` | The Sim Hours front door: its relay key, the Sim Hours address (default `https://simhours.10academy.org`), and where its state goes |
 
 ## Framework and models
 
-There is no agent framework. The executor loop, registries, memory, ledger, policy and context assembly are about 1,500 lines of our own JavaScript in [src/](src/). The patterns come from published designs:
+There is no agent framework. The executor loop, registries, memory, ledger, policy and context assembly are 1,690 lines of our own JavaScript in [src/](src/) and [src/services/](src/services/). The Sim Hours front door in [src/simhours/](src/simhours/) adds 413 lines. The patterns come from published designs:
 - agents as records run by one executor (ADK Agent Config, LangGraph assistants);
 - checkpoint plus store (LangGraph persistence);
 - context recipes, compaction and the file system as memory (Anthropic context engineering 2025, Manus 2025);
@@ -54,7 +65,20 @@ There is no agent framework. The executor loop, registries, memory, ledger, poli
 
 ## Credits
 
-All code in this repository was written for this project with Claude Code. Nothing was copied from other projects. The ideas we used are credited above, and the references are listed in the course brief. The Week 2 harness it sells is our own earlier work ([halden-trail-delivery-harness](https://github.com/Mahalet-Yo/halden-trail-delivery-harness)). The market's companies and people are invented.
+The code was written with Claude Code. No open-source library or agent framework is used: there are no npm dependencies. The ideas we used are credited under Framework and models.
+
+| Part | Whose |
+|---|---|
+| [src/](src/) and [src/services/](src/services/) (executor, worker, registries, memory, ledger, policy, context, brains, sandbox services, factory client), [registry/](registry/), [market/](market/), [sim/](sim/), [evals/](evals/), [scripts/](scripts/) | Ours, written for this project |
+| [src/simhours/mcpclient.js](src/simhours/mcpclient.js) | Reused from our Week 2 delivery harness ([halden-trail-delivery-harness](https://github.com/Mahalet-Yo/halden-trail-delivery-harness) `src/mcpclient.js`, commit `7d6767d`). Three lines changed: the shape recorder is removed, and the client name is different. |
+| [src/simhours/relay.js](src/simhours/relay.js) | Adapted from the same repository's `src/relay.js`: the same polling loop (inbox next, ack, handle, reply), with the operator tool names and without the webhook path |
+| [src/simhours/frontdoor.js](src/simhours/frontdoor.js) | Ours. Its JSON-RPC handling and its "first answer per key" idempotency follow our Week 2 `src/frontdoor.js` |
+| [src/simhours/session.js](src/simhours/session.js), [store.js](src/simhours/store.js), [main.js](src/simhours/main.js) | Ours |
+| The operator contract v1 (tool names, inputs, answers, deadlines) and the relay protocol | Sim Hours' specification. We implement it; we did not write it. |
+| MCP over Streamable HTTP (JSON-RPC `initialize`, `tools/list`, `tools/call`) | The Model Context Protocol specification, implemented by hand |
+| [interim/simhours/](interim/simhours/) | Ours: the world and scenarios we authored and submitted to Sim Hours |
+
+The product it sells, the Week 2 harness, is our own earlier work. The market's companies and people are invented.
 
 ## Layout
 ```
@@ -63,7 +87,8 @@ src/        executor, worker, context, policy, memory, ledger, registry, brains,
 market/     simulated prospects (prospects.json, built by build-market.mjs), simulator, owner script and simulated owner
 sim/        run-week.js: the driver that injects faults and restarts the worker
 evals/      cases.json, checks.mjs, run-evals.mjs, results/ (one file per version)
-scripts/    report, gen-docs, export-run
+scripts/    report, gen-docs, export-run, hidden-facts
+src/simhours/  the Sim Hours operator-contract front door (relay, MCP client, session, durable state)
 traces/ memory/ runs/submitted/   the submitted sales week
-interim/    the Sim Hours world
+interim/    the Sim Hours world: design notes (WORLD.md, INTERVIEW-NOTES.md) and what was authored and submitted (simhours/)
 ```
