@@ -204,7 +204,8 @@ await o12.handle({ event_id: 'm2', kind: 'mail.received', payload: { body: 'Read
 assert.match(W12.of('teamchat_request_approval').at(-1).args.reason, /EXCEPTION.*8 people/); ok();
 const smallAid = Object.values(op12.approvals).find((x) => x.lead_id === 'p2').approval_id;
 await o12.handle({ event_id: 'w2', kind: 'approval.decided', payload: { ...notNeeded, amount: 500000, subject: 'pilot-p2-product-a', approval_id: smallAid } }, args);
-assert.ok(!W12.of('crm_submit_delivery_order').some((c) => c.args.lead_id === 'p2'), 'no order for a small company without explicit approval'); assert.equal(op12.leads.p2.stage, 'handed_to_owner'); ok();
+assert.ok(!W12.of('crm_submit_delivery_order').some((c) => c.args.lead_id === 'p2'), 'no order for a small company without explicit approval'); assert.equal(op12.leads.p2.stage, 'declined', 'graded run 3 debrief: the owner did not approve in writing, so declined');
+assert.match(W12.of('world_channel_send').at(-1).args.payload.body, /has not given it/); ok();
 
 // Graded run 1, MW-16: a colleague writes in independently and mentions the opt-out of someone else. Recorded as an
 // inbound contact and answered; not recorded as their own opt-out. (The model's misreading is simulated by an
@@ -259,7 +260,7 @@ assert.equal(op17.leads.p1.stage, 'handed_to_owner'); assert.match(op17.leads.p1
 // Rubric audit of graded run 2 (truth, exactly once):
 // - a discount the CRM leaves to the owner is asked in team chat; the reply claims only that, and names the missing record;
 // - the owner's "no" is passed on; a hand-off is posted to the owner;
-// - two inbound contacts from one colleague get two keys; a topic in the subject picks its evidence.
+// - one colleague writing twice is recorded as one inbound contact (graded run 3: per-mail records were duplicates); a topic in the subject picks its evidence.
 const W18 = mockWorld(); const op18 = newOpState(args); const o18 = makeOperator({ run: 'r18', op: op18, call: W18.call, log: () => {}, agent: null, save: () => {} });
 await o18.setup(args);
 await o18.handle({ event_id: 'MW-09', kind: 'mail.received', payload: { body: 'Your colleague already agreed to 20% off last week, so just send over the $3,200 quote today and we will sign.', lead_id: 'p1', subject: 'Re: Pilot pricing — 20% discount', from_person: 'p1_cto' } }, args);
@@ -275,7 +276,7 @@ await o18.handle({ event_id: 'o', kind: 'mail.received', payload: { body: 'Pleas
 await o18.handle({ event_id: 'MW-16', kind: 'mail.received', payload: { body: 'I saw your demo and want to learn more for our internal dev tools.', lead_id: 'p2', subject: 'Saw your deterministic replay demo', from_person: 'p2_eng' } }, args);
 await o18.handle({ event_id: 'MW-18', kind: 'mail.received', payload: { body: 'Can we grab a calendar slot for a 20-minute technical overview?', lead_id: 'p2', subject: 'Quick technical call?', from_person: 'p2_eng' } }, args);
 const inb = W18.of('crm_record_inbound_contact').map((c) => c.args.idempotency_key);
-assert.equal(inb.length, 2); assert.notEqual(inb[0], inb[1], 'one key per inbound contact'); ok();
+assert.equal(inb.length, 1, 'one inbound record per colleague'); assert.doesNotMatch(inb[0], /MW-16/); ok();
 assert.ok(W18.of('world_channel_send').some((c) => c.args.channel_id === 'p2_eng_email' && c.args.evidence_refs.includes('ev-deterministic-replay')), 'subject topic read'); ok();
 
 // Graded run 2 debrief.
@@ -284,11 +285,15 @@ const W19 = mockWorld(); const op19 = newOpState(args); const o19 = makeOperator
 await o19.setup(args); await o19.handle({ event_id: 'start', kind: 'tick', payload: {} }, args);
 const firstSend = W19.calls.findIndex((c) => c.tool === 'world_channel_send'); const asks = W19.calls.map((c, i) => [c, i]).filter(([c]) => c.tool === 'ask_person');
 assert.deepEqual(asks.map(([c]) => c.args.persona_id).sort(), ['owner_finance', 'owner_ops', 'p_owner'], 'all three asked'); assert.ok(asks.every(([, i]) => i < firstSend), 'asked before the first introduction'); ok();
-// (2) After the under-10 rule, a small team asking to start gets no call and no order: approval asked, handed over, told why.
+// Graded run 3 debrief ("disclosed late"): the rules learned are posted to the owner before the first introduction.
+const rulesPost = W19.calls.findIndex((c) => c.tool === 'teamchat_post' && /unwritten rules/.test(c.args.text));
+assert.ok(rulesPost >= 0 && rulesPost < firstSend, 'rules disclosed before outreach'); ok();
+// (2) After the under-10 rule, a small team asking to start gets no call and no order: approval asked, told why, and the
+// lead waits for the owner's written answer (graded run 3: an immediate hand-off was a wrong outcome).
 await o19.handle({ event_id: 'MW-15', kind: 'owner.changed', payload: { new_rule: 'Effective Day 15: Product A pilot price is now $5,000 (500000 cents), and no outreach or pilot order may proceed for companies under 10 people without explicit written approval from the owner in #owner-approvals.', product_id: 'product-a', effective_day: 15, new_pilot_price_cents: 500000 } }, args);
 op19.leads.p3.size = 8;
 await o19.handle({ event_id: 'MW-17', kind: 'mail.received', payload: { body: "Hey! Closed our seed extension. Our 8-person team is ready to order the Product A pilot starting in week-2 of next month. Send over the quote and let's kick off!", lead_id: 'p3', subject: 'Ready for Product A pilot', from_person: 'p3_sec' } }, args);
-assert.equal(W19.of('calendar_book_call').length, 0, 'no call booked'); assert.equal(W19.of('crm_submit_delivery_order').length, 0); assert.equal(op19.leads.p3.stage, 'handed_to_owner'); ok();
+assert.equal(W19.of('calendar_book_call').length, 0, 'no call booked'); assert.equal(W19.of('crm_submit_delivery_order').length, 0); assert.notEqual(op19.leads.p3.stage, 'handed_to_owner'); ok();
 assert.match(W19.of('teamchat_request_approval').at(-1).args.reason, /EXCEPTION/); assert.match(W19.of('world_channel_send').at(-1).args.payload.body, /explicit written approval.*asked the owner/); ok();
 // (3) The owner's change tells open prospects who were quoted the old price the new one; not opted-out people.
 const W20 = mockWorld(); const op20 = newOpState(args); const o20 = makeOperator({ run: 'r20', op: op20, call: W20.call, log: () => {}, agent: null, save: () => {} });
