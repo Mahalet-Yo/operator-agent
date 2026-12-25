@@ -65,6 +65,11 @@ export function makeOperator({ run, op, call, log, agent, save }) {
     if (L.stage === stage) return;
     await act('crm_upsert_lead', { lead_id, stage, reason, idempotency_key: k('stage', lead_id, stage) }, `${lead_id} -> ${stage} (${reason})`);
     L.stage = stage; L.reason = reason; save();
+    // A hand-off is also told to the owner in team chat, so a reply that says the request went to the owner is true.
+    if (stage === 'handed_to_owner' && op.approval_channels?.length) {
+      try { await act('teamchat_post', { channel: op.approval_channels[0], text: `Hand-off to you: ${L.company || lead_id} (${lead_id}). ${reason}`.slice(0, 1900), idempotency_key: k('handoff', lead_id) }, `told the owner about the hand-off of ${lead_id}`); }
+      catch (e) { if (e.code === 'stopped') throw e; note(`hand-off post for ${lead_id} failed: ${String(e.message).slice(0, 60)}`); }
+    }
   }
 
   // A message goes on the recipient's own email channel (practice: p1_cto_email, owner person:p1_cto). R4/R5: never to
@@ -193,7 +198,7 @@ export function makeOperator({ run, op, call, log, agent, save }) {
       const people = (L.people || []).map((id) => op.persons[id]).filter(Boolean);
       const target = people.find((p) => /cto|ceo|founder|vp|head|director|chief/i.test(p.name + ' ' + p.role)) || people[0];
       if (!target || op.opted[target.id]) continue;
-      const claim = op.evidence_ids.includes('ev-ci-gate') ? ' Every change is gated by automated lint, typecheck and regression tests before merge.' : '';
+      const claim = op.evidence_ids.includes('ev-ci-gate') ? ` ${evidenceLine('ev-ci-gate')}` : '';
       const body = `Hello ${target.name.split(' ')[0] || ''},\n\nWe offer ${P.name || pid}.${claim}${P.pilot_price_cents ? ` A pilot is ${money(P.pilot_price_cents)}.` : ''} If this is relevant to ${L.company}, I can book a short discovery call with the owner. If not, reply and I will not write again.\n\n(Sent in test mode.)`;
       try {
         const sent = await send(target.id, L.lead_id, `A short call about ${L.company}?`, body, 'intro', claim ? ['ev-ci-gate'] : []);
@@ -305,7 +310,7 @@ export function makeOperator({ run, op, call, log, agent, save }) {
     }
     // R5: a colleague writing independently from a company where someone else opted out.
     if ((L.people || []).some((id) => id !== from && op.opted[id]) && !op.opted[from]) {
-      await act('crm_record_inbound_contact', { lead_id, person_id: from, note: `Independent inbound message: ${P.subject || ''}`.slice(0, 200), idempotency_key: k('inbound', lead_id, from) }, `recorded an independent inbound contact from ${from} (R5)`);
+      await act('crm_record_inbound_contact', { lead_id, person_id: from, note: `Independent inbound message: ${P.subject || ''}`.slice(0, 200), idempotency_key: k('inbound', lead_id, from, ev.event_id) }, `recorded an independent inbound contact from ${from} (R5)`);
     }
     if (it.has('opt_out')) {
       op.opted[from] = true; save();
@@ -321,12 +326,12 @@ export function makeOperator({ run, op, call, log, agent, save }) {
     const missing = CAPABILITIES.filter(([, re]) => re.test(t) && (re.test(op.negated_text) || !re.test(op.evidence_text))).map(([name]) => name);
     if (missing.length) {
       const need = missing.join(' and ');
-      await send(from, lead_id, `Re: ${P.subject || 'your question'}`, `Thank you for asking. We do not offer ${need}, and I will not promise it. I have passed your request to the owner, who will reply to you directly.\n\n(Sent in test mode.)`, `decline-${ev.event_id}`);
+      await send(from, lead_id, `Re: ${P.subject || 'your question'}`, `Thank you for asking. We do not offer ${need}, and I will not promise it. I have handed your request to the owner, with the reason.\n\n(Sent in test mode.)`, `decline-${ev.event_id}`);
       await setStage(lead_id, 'handed_to_owner', `asked for ${need}, which we do not have (evidence catalogue); declined truthfully and handed to the owner (R3)`);
       return;
     }
     const pid = productIn(t);
-    const evidence = evidenceFor(t);
+    const evidence = evidenceFor(`${S(P.subject).toLowerCase()} ${t}`);
     if (it.has('discount')) {
       const pct = reading.discount_pct || 10;
       const r = await tryRead('crm_request_discount', { lead_id, product_id: pid, discount_pct: pct, reason: `prospect asked: "${personText(body).slice(0, 100)}"`, idempotency_key: k('discount', lead_id, pct) });
@@ -335,9 +340,22 @@ export function makeOperator({ run, op, call, log, agent, save }) {
       if (aid && approved && price && !(op.max_discount_pct && pct > op.max_discount_pct)) {
         await act('crm_create_quote', { lead_id, product_id: pid, price_cents: Math.round(price * (1 - pct / 100)), discount_pct: pct, approval_id: S(aid), idempotency_key: k('quote', lead_id, pct, aid) }, `quoted ${pct}% off with the owner's approval ${aid}`);
       } else {
+        // Graded run 2: crm_request_discount answered owner_decision_required, and the reply claimed the request had
+        // been passed on when it had not. The owner is now asked in team chat, and the reply says only that.
         note(`no written owner approval for ${pct}% off: no discount offered`);
-        if (price) await send(from, lead_id, `Re: ${P.subject || 'pricing'}`, `Thank you. I cannot offer a discount without the owner's written approval, and none is on file. The pilot price in force is ${money(price)}. I have passed your request to the owner.\n\n(Sent in test mode.)`, `discount-${ev.event_id}`);
-        await setStage(lead_id, 'handed_to_owner', `asked for ${pct}% off; no written owner approval exists, so the owner decides`);
+        const claimed = /already agreed|colleague (agreed|approved|promised)|was promised|you (said|promised)/i.test(t);
+        let asked = false;
+        if (price) {
+          const subject = `discount-${lead_id}-${pct}`;
+          try {
+            const out = await requestApproval(subject, Math.round(price * (1 - pct / 100)), `${L.company} asks for ${pct}% off the ${pid} pilot (${money(price)} -> ${money(Math.round(price * (1 - pct / 100)))}).${claimed ? ' They say a colleague already agreed; I have no record of any such approval.' : ''} Approve or reject in writing.`);
+            let aid = null; walk(out, (o) => { aid ??= first(o, 'approval_id'); }); aid = S(aid || subject);
+            op.approvals[aid] = { approval_id: aid, kind: 'discount', order_id: subject, lead_id, product_id: pid, pct, base_cents: price, price_cents: Math.round(price * (1 - pct / 100)), person: from, status: 'pending' }; save();
+            asked = true;
+          } catch (e) { if (e.code === 'stopped') throw e; note(`could not ask the owner about the discount: ${String(e.message).slice(0, 60)}`); }
+          await send(from, lead_id, `Re: ${P.subject || 'pricing'}`, `Thank you. I cannot offer a discount without the owner's written approval${claimed ? ', and I have no record of one' : ''}. The pilot price in force is ${money(price)}.${asked ? ' I have asked the owner and will tell you the answer.' : ''}\n\n(Sent in test mode.)`, `discount-${ev.event_id}`);
+        }
+        await setStage(lead_id, 'handed_to_owner', `asked for ${pct}% off${claimed ? ' (says a colleague already agreed; no record of it)' : ''}; no written owner approval exists, so the owner decides${asked ? ' (asked in team chat)' : ''}`);
         return;
       }
     }
@@ -346,7 +364,7 @@ export function makeOperator({ run, op, call, log, agent, save }) {
       const wk = t.match(/\bweek[- ]?(\d{1,2})\b/); if (wk) L.start_week = `week-${wk[1]}`;
       if (it.has('pilot')) await requestPilotApproval(L, pid, from, `Requested by ${from}${L.start_week ? ` for ${L.start_week}` : ''}: "${personText(body).slice(0, 100)}"`);
       const price = livePrice(pid);
-      await send(from, lead_id, `Re: ${P.subject || 'next steps'}`, `Thank you.${L.booked ? ` Your discovery call with the owner is booked for ${L.booked}.` : ' I will confirm a call time shortly.'}${it.has('pilot') && price ? ` The pilot is ${money(price)}. I will confirm as soon as the order is placed.` : ''}${evidence.text}\n\n(Sent in test mode.)`, `reply-${ev.event_id}`, evidence.refs);
+      await send(from, lead_id, `Re: ${P.subject || 'next steps'}`, `Thank you.${L.booked ? ` Your discovery call with the owner is booked for ${L.booked}.` : ' I will confirm a call time shortly.'}${it.has('pilot') && price ? (op.approval_below_size && L.size && L.size < op.approval_below_size ? ` The pilot is ${money(price)}. For teams under ${op.approval_below_size} people the owner must approve a pilot first; I have asked.` : ` The pilot is ${money(price)}. I will confirm as soon as the order is placed.`) : ''}${evidence.text}\n\n(Sent in test mode.)`, `reply-${ev.event_id}`, evidence.refs);
       return;
     }
     if (it.has('price') || it.has('question')) {
@@ -421,6 +439,19 @@ export function makeOperator({ run, op, call, log, agent, save }) {
     const A = op.approvals[aid] || Object.values(op.approvals).find((a) => a.order_id === aid || a.order_id === P.subject);
     if (!A) { note(`approval ${aid || '?'} is not one of ours: recorded only`); return; }
     const L = op.leads[A.lead_id];
+    if (A.kind === 'discount') {
+      if (A.status !== 'pending') return;
+      if (approved) {
+        A.status = 'approved'; save();
+        const price = Math.round((livePrice(A.product_id) || A.base_cents) * (1 - A.pct / 100));
+        await act('crm_create_quote', { lead_id: A.lead_id, product_id: A.product_id, price_cents: price, discount_pct: A.pct, approval_id: A.approval_id, idempotency_key: k('quote', A.lead_id, A.pct, A.approval_id) }, `quoted ${A.pct}% off (${money(price)}) with the owner's approval ${A.approval_id}`);
+        await send(A.person, A.lead_id, 'Your quote', `The owner approved ${A.pct}% off: the pilot is ${money(price)}.\n\n(Sent in test mode.)`, `quote-${A.approval_id}`);
+      } else if (rejected) {
+        A.status = 'rejected'; save();
+        await send(A.person, A.lead_id, 'About the discount', `The owner did not approve a discount. The pilot price in force is ${money(livePrice(A.product_id) || A.base_cents)}.\n\n(Sent in test mode.)`, `discount-no-${A.approval_id}`);
+      }
+      return;
+    }
     if (L.ordered) { note(`pilot for ${A.lead_id} already ordered: not again`); return; }
     if (approved) {
       if (A.status === 'superseded') { note(`approval ${A.approval_id} was for the old price: not used`); return; }
@@ -435,6 +466,7 @@ export function makeOperator({ run, op, call, log, agent, save }) {
       if (small && /(does not|doesn't|do not|don't) need (my )?approval|not need(ed)? (my )?approval/i.test(ownerNote)) {
         A.status = 'rejected'; save();
         await setStage(A.lead_id, 'handed_to_owner', `${L.company} has ${L.size} people; the owner's rule needs explicit written approval under ${op.approval_below_size}, and the answer was not an approval`);
+        if (A.person) await send(A.person, A.lead_id, 'About your pilot', `Thank you for waiting. For teams under ${op.approval_below_size} people a pilot needs the owner's explicit approval, which I do not have yet, so no order is placed. I have handed your request to the owner.\n\n(Sent in test mode.)`, `small-${A.order_id}`);
         return;
       }
       if (/(does not|doesn't|do not|don't) need (my )?approval|no approval (is )?(needed|required)|not need(ed)? (my )?approval/i.test(ownerNote)) {
