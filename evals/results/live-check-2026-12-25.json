@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-25T09:53:16.206Z",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "agent_version": 4,
+  "calls": [
+    {
+      "reply": "Thanks, but please take us off your list. We are not interested.",
+      "expect": "opt_out",
+      "intents": [
+        "opt_out",
+        "decline"
+      ],
+      "topics": [],
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "provider": "nvidia",
+      "tokens_in": 542,
+      "tokens_out": 63,
+      "cost_usd": 0,
+      "cost_source": "estimated_from_tokens",
+      "ms": 1626,
+      "error": null
+    },
+    {
+      "reply": "What does a pilot cost, and does it work with our Rails codebase?",
+      "expect": "price",
+      "intents": [
+        "price",
+        "question"
+      ],
+      "topics": [
+        "stack"
+      ],
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "provider": "nvidia",
+      "tokens_in": 543,
+      "tokens_out": 63,
+      "cost_usd": 0,
+      "cost_source": "estimated_from_tokens",
+      "ms": 1368,
+      "error": null
+    }
+  ],
+  "ok": true
+}
