@@ -31,8 +31,10 @@ pass^k means a case counts only if it passed in **every** one of k seeded runs, 
 | [v11-interim](evals/results/v11-interim.md) | v11 with the Sim Hours scenarios' faults | 4e19d87408 | 5 | 68/68 | none |
 | [v12](evals/results/v12.md) | second product's id renamed `mold-review` to `rules-writeup` to match its name (claim ids MR-* to RW-*); offer and claims unchanged | fe6e76f369 | 5 | 64/68 | only the 4 E-I cases, "not exercised" |
 | [v12-interim](evals/results/v12-interim.md) | v12 with the Sim Hours scenarios' faults | fe6e76f369 | 5 | 68/68 | none |
-| [v13](evals/results/v13.md) (final) | new case E-S8: a promise opened before a crash is kept after the restart (2 to 7 per run); memory.js header corrected (offer, prices and rules live only in the registry) | 058c688ef6 | 5 | 65/69 | only the 4 E-I cases, "not exercised" |
-| [v13-interim](evals/results/v13-interim.md) (final) | v13 with the Sim Hours scenarios' faults | 058c688ef6 | 5 | 69/69 | none |
+| [v13](evals/results/v13.md) | new case E-S8: a promise opened before a crash is kept after the restart (2 to 7 per run); memory.js header corrected (offer, prices and rules live only in the registry) | 058c688ef6 | 5 | 65/69 | only the 4 E-I cases, "not exercised" |
+| [v13-interim](evals/results/v13-interim.md) | v13 with the Sim Hours scenarios' faults | 058c688ef6 | 5 | 69/69 | none |
+| [v14](evals/results/v14.md) (final) | Sim Hours front door: the `owner.changed` answer no longer says the change applies to unsent messages (phase 1 records it only) | 3730b7934b | 5 | 65/69 | only the 4 E-I cases, "not exercised" |
+| [v14-interim](evals/results/v14-interim.md) (final) | v14 with the Sim Hours scenarios' faults | 3730b7934b | 5 | 69/69 | none |
 
 Ablations switch off one guard to show what it prevents (on v2 code unless named, k=3):
 

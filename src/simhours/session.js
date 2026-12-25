@@ -52,7 +52,7 @@ export async function event(a) {
       case 'approval.decided': return { status: 'handled', summary: 'Approval decision recorded.' };
       case 'owner.changed': {
         if (s) { s.owner_changes = [...(s.owner_changes || []), { at: a.virtual_now, payload: a.payload }]; save(); }
-        return { status: 'handled', summary: "Owner's change recorded; it applies to every message not yet sent." };
+        return { status: 'handled', summary: "Owner's change recorded (phase 1: not yet applied to messages)." };
       }
       default: return { status: 'ignored', summary: `Event kind ${a.kind} not used by this agent.` };
     }
