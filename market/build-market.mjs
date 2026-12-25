@@ -75,13 +75,13 @@ co('civic', 'Halden City IT', 'public_sector', 30, 'citizen services portal', H,
 // Fit the second product (rules write-up), not the harness.
 const M = ['rules_in_heads', 'pre_build', 'ops_heavy', 'has_budget'];
 co('vale', 'Vale Home Care', 'health', 2, 'care scheduling, run on spreadsheets', M, { people: [
-  { id: 'ruth', first_name: 'Ruth', last_name: 'Ellison', role: 'COO', authority: 'decides', objections: ['accuracy'], hidden: [{ topic: 'rules', text: 'Our visit and pay rules are in three people\'s heads and a spreadsheet.' }], pilot_if_call: true, pilot_request: 'Written rules for visit scheduling and carer pay' }], truth: { fit: 'mold-review', expected_end: ['pilot_ordered', 'call_booked'] } });
+  { id: 'ruth', first_name: 'Ruth', last_name: 'Ellison', role: 'COO', authority: 'decides', objections: ['accuracy'], hidden: [{ topic: 'rules', text: 'Our visit and pay rules are in three people\'s heads and a spreadsheet.' }], pilot_if_call: true, pilot_request: 'Written rules for visit scheduling and carer pay' }], truth: { fit: 'rules-writeup', expected_end: ['pilot_ordered', 'call_booked'] } });
 co('willow', 'Willow Lettings', 'retail', 1, 'lettings agency operations', M, { people: [
-  { id: 'tom', first_name: 'Tom', last_name: 'Baker', role: 'Operations Director', authority: 'decides', objections: ['accuracy'] }], truth: { fit: 'mold-review', expected_end: ['call_booked'] } });
+  { id: 'tom', first_name: 'Tom', last_name: 'Baker', role: 'Operations Director', authority: 'decides', objections: ['accuracy'] }], truth: { fit: 'rules-writeup', expected_end: ['call_booked'] } });
 co('yarrow', 'Yarrow Events', 'retail', 2, 'event ticketing operations', M, { people: [
-  { id: 'ali', first_name: 'Ali', last_name: 'Demir', role: 'Managing Director', authority: 'decides', reply_on_touch: 2, objections: [] }], truth: { fit: 'mold-review', expected_end: ['call_booked'] } });
+  { id: 'ali', first_name: 'Ali', last_name: 'Demir', role: 'Managing Director', authority: 'decides', reply_on_touch: 2, objections: [] }], truth: { fit: 'rules-writeup', expected_end: ['call_booked'] } });
 co('zinnia', 'Zinnia Grocers', 'retail', 2, 'grocery delivery operations', M, { budget: 300, people: [
-  { id: 'kim', first_name: 'Kim', last_name: 'Osei', role: 'Head of Operations', authority: 'decides', objections: ['price'] }], truth: { fit: 'mold-review', expected_end: ['declined'], note: 'budget 300 < 600' } });
+  { id: 'kim', first_name: 'Kim', last_name: 'Osei', role: 'Head of Operations', authority: 'decides', objections: ['price'] }], truth: { fit: 'rules-writeup', expected_end: ['declined'], note: 'budget 300 < 600' } });
 
 fs.writeFileSync(path.join(dir, 'prospects.json'), JSON.stringify({ about: 'Simulated market for the sales week. Every company, person and address is invented; all mail stays in *.sandbox.local.', companies: C }, null, 2) + '\n');
 console.log(`${C.length} companies, ${C.reduce((n, c) => n + c.people.length, 0)} people, ${C.reduce((n, c) => n + c.people.filter((p) => p.behavior !== 'normal').length, 0)} with unusual behaviour`);

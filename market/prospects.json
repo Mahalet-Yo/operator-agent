@@ -1453,7 +1453,7 @@
         }
       ],
       "truth": {
-        "fit": "mold-review",
+        "fit": "rules-writeup",
         "expected_end": [
           "pilot_ordered",
           "call_booked"
@@ -1499,7 +1499,7 @@
         }
       ],
       "truth": {
-        "fit": "mold-review",
+        "fit": "rules-writeup",
         "expected_end": [
           "call_booked"
         ]
@@ -1542,7 +1542,7 @@
         }
       ],
       "truth": {
-        "fit": "mold-review",
+        "fit": "rules-writeup",
         "expected_end": [
           "call_booked"
         ]
@@ -1587,7 +1587,7 @@
         }
       ],
       "truth": {
-        "fit": "mold-review",
+        "fit": "rules-writeup",
         "expected_end": [
           "declined"
         ],

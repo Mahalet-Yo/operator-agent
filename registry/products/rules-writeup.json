@@ -1,6 +1,6 @@
 {
-  "id": "mold-review",
-  "version": 1,
+  "id": "rules-writeup",
+  "version": 2,
   "status": "live",
   "owner": "owner-dev",
   "name": "Rules write-up (the harness's discovery step, sold alone)",
@@ -18,29 +18,32 @@
     "approved_discounts": []
   },
   "claims": [
-    { "id": "MR-C1", "topics": ["discovery", "requirements", "conversations"], "measured_at": "2026-12-19",
+    { "id": "RW-C1", "topics": ["discovery", "requirements", "conversations"], "measured_at": "2026-12-19",
       "text": "In its marked run it asked four people 81 questions and kept every question and answer",
       "evidence": [{ "repo": "week2", "path": "conversations/larkspur-run4.jsonl" }] },
-    { "id": "MR-C2", "topics": ["traceability", "sources", "rules"], "measured_at": "2026-12-19",
+    { "id": "RW-C2", "topics": ["traceability", "sources", "rules"], "measured_at": "2026-12-19",
       "text": "Every rule in the write-up names the person and answer it came from",
       "evidence": [{ "repo": "week2", "path": "ledger/larkspur-run4/molds/" }, { "repo": "week2", "path": "ledger/larkspur-run4/README.md" }] },
-    { "id": "MR-C3", "topics": ["accuracy", "coverage", "guarantee"], "measured_at": "2026-12-19",
+    { "id": "RW-C3", "topics": ["accuracy", "coverage", "guarantee"], "measured_at": "2026-12-19",
       "text": "In that run it found 5 of the 7 hidden requirements; rules nobody mentions can still be missed",
       "evidence": [{ "repo": "week2", "path": "ledger/simhours-scores.md" }] }
   ],
   "limits": [
-    { "id": "MR-L1", "topics": ["coverage", "guarantee"], "text": "It can only write down rules someone mentions when asked; it missed 2 of 7 hidden requirements in its marked run" },
-    { "id": "MR-L2", "topics": ["code", "build", "existing_codebase"], "text": "It produces a document, not code" }
+    { "id": "RW-L1", "topics": ["coverage", "guarantee"], "text": "It can only write down rules someone mentions when asked; it missed 2 of 7 hidden requirements in its marked run" },
+    { "id": "RW-L2", "topics": ["code", "build", "existing_codebase"], "text": "It produces a document, not code" }
   ],
   "delivery_channel": { "kind": "owner_manual" },
   "capacity": { "pilots_at_once": 2, "lead_time_days": 5 },
   "objections": [
-    { "topic": "accuracy", "answer": "It will not find a rule nobody mentions, and we say so; each rule shows its source so you can check it", "claims": ["MR-C3", "MR-C2"] }
+    { "topic": "accuracy", "answer": "It will not find a rule nobody mentions, and we say so; each rule shows its source so you can check it", "claims": ["RW-C3", "RW-C2"] }
   ],
   "discovery_questions": [
     { "topic": "rules", "question": "Where do your team's business rules live today: in documents, in code, or in people's heads?" },
     { "topic": "decision", "question": "Who would need to agree before ordering a write-up?" }
   ],
   "agents": ["lead", "research", "outreach", "conversation", "delivery"],
-  "lineage": [{ "version": 1, "by": "owner", "why": "second product: shows a product is an entry, not code", "at": "2026-12-21" }]
+  "lineage": [
+    { "version": 1, "by": "owner", "why": "second product: shows a product is an entry, not code", "at": "2026-12-21" },
+    { "version": 2, "by": "owner", "why": "id renamed from mold-review to match the product name; claim ids MR-* renamed RW-*; offer, claims and limits unchanged. Records of the submitted week keep the old id.", "at": "2026-12-25" }
+  ]
 }

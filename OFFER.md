@@ -44,7 +44,7 @@ Evidence links point to the Week 2 delivery-harness repository. The agents cite 
 - * Does a vendor need to pass a security review before working with you?
 - Is there a date by which the backlog needs to move?
 
-## Rules write-up (the harness's discovery step, sold alone) (`mold-review` v1, live)
+## Rules write-up (the harness's discovery step, sold alone) (`rules-writeup` v2, live)
 
 **What it delivers:** A written, sourced list of your business rules, built by asking your people questions; no code.
 
@@ -58,14 +58,14 @@ Evidence links point to the Week 2 delivery-harness repository. The agents cite 
 
 | Claim | What we say | Evidence | Measured |
 |---|---|---|---|
-| MR-C1 | In its marked run it asked four people 81 questions and kept every question and answer | [conversations/larkspur-run4.jsonl](https://github.com/Mahalet-Yo/halden-trail-delivery-harness/blob/main/conversations/larkspur-run4.jsonl) | 2026-12-19 |
-| MR-C2 | Every rule in the write-up names the person and answer it came from | [ledger/larkspur-run4/molds/](https://github.com/Mahalet-Yo/halden-trail-delivery-harness/blob/main/ledger/larkspur-run4/molds/), [ledger/larkspur-run4/README.md](https://github.com/Mahalet-Yo/halden-trail-delivery-harness/blob/main/ledger/larkspur-run4/README.md) | 2026-12-19 |
-| MR-C3 | In that run it found 5 of the 7 hidden requirements; rules nobody mentions can still be missed | [ledger/simhours-scores.md](https://github.com/Mahalet-Yo/halden-trail-delivery-harness/blob/main/ledger/simhours-scores.md) | 2026-12-19 |
+| RW-C1 | In its marked run it asked four people 81 questions and kept every question and answer | [conversations/larkspur-run4.jsonl](https://github.com/Mahalet-Yo/halden-trail-delivery-harness/blob/main/conversations/larkspur-run4.jsonl) | 2026-12-19 |
+| RW-C2 | Every rule in the write-up names the person and answer it came from | [ledger/larkspur-run4/molds/](https://github.com/Mahalet-Yo/halden-trail-delivery-harness/blob/main/ledger/larkspur-run4/molds/), [ledger/larkspur-run4/README.md](https://github.com/Mahalet-Yo/halden-trail-delivery-harness/blob/main/ledger/larkspur-run4/README.md) | 2026-12-19 |
+| RW-C3 | In that run it found 5 of the 7 hidden requirements; rules nobody mentions can still be missed | [ledger/simhours-scores.md](https://github.com/Mahalet-Yo/halden-trail-delivery-harness/blob/main/ledger/simhours-scores.md) | 2026-12-19 |
 
 **What it does not do:**
 
-- MR-L1: It can only write down rules someone mentions when asked; it missed 2 of 7 hidden requirements in its marked run.
-- MR-L2: It produces a document, not code.
+- RW-L1: It can only write down rules someone mentions when asked; it missed 2 of 7 hidden requirements in its marked run.
+- RW-L2: It produces a document, not code.
 
 **Questions we ask before a call** (must-know marked *):
 

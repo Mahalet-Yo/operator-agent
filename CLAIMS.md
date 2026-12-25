@@ -8,7 +8,7 @@ Each claim this submission makes, the file that backs it, and below it every gap
 |---|---|
 | A lead agent and 4 specialists, built as records with inheritance and run by one executor | [registry/agents/](registry/agents/), [src/executor.js](src/executor.js), [ARCHITECTURE.md](ARCHITECTURE.md) |
 | Owner, product, agent, rule and template registries with schemas; invalid entries are excluded and reported | [registry/schemas/](registry/schemas/), [src/registry.js](src/registry.js) |
-| A second product sold from its entry alone (4 companies: 1 pilot delivered, 2 calls, 1 decline) | [registry/products/mold-review.json](registry/products/mold-review.json), RESULTS.md end-state table |
+| A second product sold from its entry alone (4 companies: 1 pilot delivered, 2 calls, 1 decline) | [registry/products/rules-writeup.json](registry/products/rules-writeup.json) (id `mold-review` in the submitted week's records), RESULTS.md end-state table |
 | OFFER.md and RULES.md generated from the registry and checked against it | `node scripts/gen-docs.mjs --check` |
 | A market of 32 companies and 35 people with 10 unusual behaviours, including all 5 the brief names | [market/prospects.json](market/prospects.json), [market/build-market.mjs](market/build-market.mjs), [market/owner-script.json](market/owner-script.json) |
 | 32/32 companies end in a state the market allows | RESULTS.md; [runs/submitted/results.json](runs/submitted/results.json) |
