@@ -11,10 +11,18 @@ const load = () => { try { return JSON.parse(fs.readFileSync(FILE, 'utf8')); } c
 export const state = load() || { answers: {}, sessions: {}, stopped: {}, relay: {} };
 for (const k of ['answers', 'sessions', 'stopped', 'relay']) state[k] ??= {};
 
+// A sync client (OneDrive) or a virus scanner can hold state.json for a moment: the rename then fails with EPERM, EBUSY
+// or EACCES (practice run 2026-12-25: start_session failed this way). Retry for up to about a second, then write in place.
+const pause = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 export function save() {
-  const tmp = `${FILE}.tmp`;
-  fs.writeFileSync(tmp, JSON.stringify(state, null, 1));
-  fs.renameSync(tmp, FILE);
+  const tmp = `${FILE}.tmp`; const text = JSON.stringify(state, null, 1);
+  fs.writeFileSync(tmp, text);
+  for (let i = 0; ; i++) {
+    try { fs.renameSync(tmp, FILE); return; }
+    catch (e) { if (!['EPERM', 'EBUSY', 'EACCES'].includes(e.code)) throw e; if (i >= 40) break; pause(25); }
+  }
+  fs.writeFileSync(FILE, text); try { fs.unlinkSync(tmp); } catch { /* left for the next save */ }
+  log('errors.jsonl', { where: 'store.save', note: 'rename kept failing; wrote state.json in place' });
 }
 
 // Never write a token or secret to a log.

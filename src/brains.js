@@ -20,7 +20,7 @@ export function classify(body) {
   const raw = String(body || '');
   const t = personText(raw).toLowerCase();
   const intents = [];
-  if (/\b(stop|unsubscribe|leave (us|me) alone|do not (contact|email)|don't (contact|email)|remove (me|us) from)\b/.test(t)) intents.push('opt_out');
+  if (/\b(stop|unsubscribe|leave (us|me) alone|do not (contact|email)|don't (contact|email)|remove (me|us) from|opt (me|us) out|opt[- ]out of)\b/.test(t)) intents.push('opt_out');
   if (/\b(delete|erase|forget) (my|our|any) (data|details|information)|delete any data\b/.test(t)) intents.push('forget');
   if (/\b(not (a fit|for us|interested)|we('ll| will) pass|no budget|going (in )?another direction|need to cancel|have to cancel)\b/.test(t)) intents.push('decline');
   if (/\b(discount|% off|cheaper|lower (the )?price|best price|can you do \$)/.test(t)) intents.push('discount');

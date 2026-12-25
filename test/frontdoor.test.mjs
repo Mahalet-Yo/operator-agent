@@ -55,6 +55,13 @@ if (!phase) {
     assert.equal(state.sessions.r1.owner_changes.length, 2); ok();
     const { write } = await import('../src/simhours/session.js');
     await assert.rejects(write('send_mail', {}), (e) => e.code === 'no_session', 'no world write after a restart: the token is not kept'); ok();
+    // A new run reuses the event ids of the last one (the practice world does): its events are handled anew, not
+    // answered from the old run's records. Keys are scoped to the run.
+    assert.equal((await runTool('start_session', { run_id: 'r2', virtual_now: '2027-01-05T08:00:00Z', world: {} })).accepted, true); ok();
+    const fresh = await deliver('e4', 'owner.changed', { n: 5 });
+    assert.equal(fresh.status, 'handled'); assert.equal(state.sessions.r2.owner_changes.length, 1, 'recorded in the new run'); ok();
+    assert.equal((await deliver('e8', 'mail.received')).status, 'accepted', 'not the old run\'s "ignored" after stop'); ok();
+    assert.equal((await runTool('stop', { stop_id: 's1', reason: 'test', virtual_now: '2027-01-05T10:00:00Z' })).stopped, true); assert.equal((await runTool('status')).state, 'stopped', 'the reused stop id stops the new run'); ok();
   }
   console.log(`passed ${n}`);
 }

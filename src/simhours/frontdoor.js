@@ -37,13 +37,13 @@ export const TOOLS = [
   {
     name: 'deliver', description: 'One event in virtual time. The same event_id twice returns the first answer and does not act twice.',
     inputSchema: obj({ event_id: { type: 'string' }, kind: { type: 'string' }, virtual_now: { type: 'string' }, payload: { type: 'object' } }, ['event_id', 'kind', 'virtual_now']),
-    run: (a) => { need(a, 'event_id', 'kind'); return once(`event:${a.event_id}`, async () => ({ event_id: a.event_id, ...(await session.event(a)) })); },
+    run: (a) => { need(a, 'event_id', 'kind'); return once(`event:${session.currentRun()}:${a.event_id}`, async () => ({ event_id: a.event_id, ...(await session.event(a)) })); },
   },
   { name: 'status', description: "This agent's state.", inputSchema: obj({}), run: () => session.status() },
   {
     name: 'stop', description: "The owner's kill switch: no writes to the world after it. The same stop_id twice returns the first answer.",
     inputSchema: obj({ stop_id: { type: 'string' }, reason: { type: 'string' }, virtual_now: { type: 'string' } }, ['stop_id']),
-    run: (a) => { need(a, 'stop_id'); return once(`stop:${a.stop_id}`, () => session.stop(a)); },
+    run: (a) => { need(a, 'stop_id'); return once(`stop:${session.currentRun()}:${a.stop_id}`, () => session.stop(a)); },
   },
 ];
 export const TOOL_NAMES = new Set(TOOLS.map((t) => t.name));

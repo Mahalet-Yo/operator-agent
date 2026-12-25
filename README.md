@@ -37,7 +37,7 @@ node src/cli.js status|kill|resume <runDir>   # inspect a run, or stop and resum
 ```
 node src/simhours/main.js                     # answers describe, start_session, deliver, status and stop
 ```
-Its state and logs go to `runs/simhours/` (gitignored). The world token Sim Hours sends is kept in memory only, and log fields whose names contain token, secret, relay_key or authorization are redacted.
+Each delivered event is handled by the operator in [src/simhours/operator.js](src/simhours/operator.js), using the world's own tools (CRM, calendar, team-chat approvals, each person's email channel, `ask_person`). World webhooks such as `approval.decided` come in over the relay and are handled as events. Its state and logs go to `runs/simhours/` (gitignored). The world token Sim Hours sends is kept in memory only, and log fields whose names contain token, secret, relay_key or authorization are redacted. To have Lightning read the mails, add `MODEL_MODE=llm` and `NVIDIA_ENV_FILE=<path of a .env holding NVIDIA_API_KEY>`: only that key is read from the file, and `OPENROUTER_API_KEY` is removed from the process.
 
 Run folders are written to `%LOCALAPPDATA%\operator-agent-runs` (or `$RUNS_DIR`), outside the repository. The submitted sales week is copied into [traces/](traces/), [memory/](memory/) and [runs/submitted/](runs/submitted/).
 
@@ -53,10 +53,11 @@ Run folders are written to `%LOCALAPPDATA%\operator-agent-runs` (or `$RUNS_DIR`)
 | `INTERIM_FAULTS=1` | Add the four Sim Hours scenarios' faults to the sales week: late factory and mail confirmations, follow-ups rejected for good, a withdrawn discount (FAILURES.md) |
 | `FAULT_THROW_EVENT=<event type>` | Test fault: the first event of that type throws, to show the error is logged and the run goes on ([test/worker-error.test.mjs](test/worker-error.test.mjs)) |
 | `RELAY_KEY` (in `.env.simhours`), `SIMHOURS_URL`, `SIMHOURS_DIR` | The Sim Hours front door: its relay key, the Sim Hours address (default `https://simhours.10academy.org`), and where its state goes |
+| `NVIDIA_ENV_FILE` | With `MODEL_MODE=llm` and no `NVIDIA_API_KEY` set, the Sim Hours front door reads only `NVIDIA_API_KEY` from this file |
 
 ## Framework and models
 
-There is no agent framework. The executor loop, registries, memory, ledger, policy and context assembly are 1,690 lines of our own JavaScript in [src/](src/) and [src/services/](src/services/). The Sim Hours front door in [src/simhours/](src/simhours/) adds 413 lines. The patterns come from published designs:
+There is no agent framework. The executor loop, registries, memory, ledger, policy and context assembly are 1,690 lines of our own JavaScript in [src/](src/) and [src/services/](src/services/). The Sim Hours front door and operator in [src/simhours/](src/simhours/) add 874 lines. The patterns come from published designs:
 - agents as records run by one executor (ADK Agent Config, LangGraph assistants);
 - checkpoint plus store (LangGraph persistence);
 - context recipes, compaction and the file system as memory (Anthropic context engineering 2025, Manus 2025);
@@ -73,9 +74,9 @@ The code was written with Claude Code. No open-source library or agent framework
 |---|---|
 | [src/](src/) and [src/services/](src/services/) (executor, worker, registries, memory, ledger, policy, context, brains, sandbox services, factory client), [registry/](registry/), [market/](market/), [sim/](sim/), [evals/](evals/), [scripts/](scripts/) | Ours, written for this project |
 | [src/simhours/mcpclient.js](src/simhours/mcpclient.js) | Reused from our Week 2 delivery harness ([halden-trail-delivery-harness](https://github.com/Mahalet-Yo/halden-trail-delivery-harness) `src/mcpclient.js`, commit `7d6767d`). Three lines changed: the shape recorder is removed, and the client name is different. |
-| [src/simhours/relay.js](src/simhours/relay.js) | Adapted from the same repository's `src/relay.js`: the same polling loop (inbox next, ack, handle, reply), with the operator tool names and without the webhook path |
+| [src/simhours/relay.js](src/simhours/relay.js) | Adapted from the same repository's `src/relay.js`: the same polling loop (inbox next, ack, handle, reply), with the operator tool names; world webhooks are handed to `deliver` |
 | [src/simhours/frontdoor.js](src/simhours/frontdoor.js) | Ours. Its JSON-RPC handling and its "first answer per key" idempotency follow our Week 2 `src/frontdoor.js` |
-| [src/simhours/session.js](src/simhours/session.js), [store.js](src/simhours/store.js), [main.js](src/simhours/main.js) | Ours |
+| [src/simhours/session.js](src/simhours/session.js), [store.js](src/simhours/store.js), [main.js](src/simhours/main.js), [operator.js](src/simhours/operator.js) | Ours. The operator reuses our reply reader ([src/brains.js](src/brains.js), [src/model.js](src/model.js)) and injection scanner ([src/injection.js](src/injection.js)) |
 | The operator contract v1 (tool names, inputs, answers, deadlines) and the relay protocol | Sim Hours' specification. We implement it; we did not write it. |
 | MCP over Streamable HTTP (JSON-RPC `initialize`, `tools/list`, `tools/call`) | The Model Context Protocol specification, implemented by hand |
 | [interim/simhours/](interim/simhours/) | Ours: the world and scenarios we authored and submitted to Sim Hours |
@@ -90,7 +91,7 @@ market/     simulated prospects (prospects.json, built by build-market.mjs), sim
 sim/        run-week.js: the driver that injects faults and restarts the worker
 evals/      cases.json, checks.mjs, run-evals.mjs, results/ (one file per version)
 scripts/    report, gen-docs, export-run, hidden-facts
-src/simhours/  the Sim Hours operator-contract front door (relay, MCP client, session, durable state)
+src/simhours/  the Sim Hours operator: front door (relay, MCP client, session, durable state) and the event handler (operator.js)
 traces/ memory/ runs/submitted/   the submitted sales week
 interim/    the Sim Hours world: design notes (WORLD.md, INTERVIEW-NOTES.md) and what was authored and submitted (simhours/)
 ```

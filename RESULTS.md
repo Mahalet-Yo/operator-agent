@@ -37,8 +37,10 @@ pass^k means a case counts only if it passed in **every** one of k seeded runs, 
 | [v14-interim](evals/results/v14-interim.md) | v14 with the Sim Hours scenarios' faults | 3730b7934b | 5 | 69/69 | none |
 | [v15](evals/results/v15.md) | model budget made measurable: cost estimated from tokens when the provider sends none, a daily model-token cap per agent, the owner's daily limit enforced across all agents, a registry check that the agents' caps fit it; a call that answered but could not be read still counts its tokens | f7e479462e | 5 | 65/69 | only the 4 E-I cases, "not exercised" |
 | [v15-interim](evals/results/v15-interim.md) | v15 with the Sim Hours scenarios' faults | f7e479462e | 5 | 69/69 | none |
-| [v16](evals/results/v16.md) (final) | an error inside one event is logged (trace, events log, owner inbox) and the event set aside, instead of ending the run; new case E-T8 (no event set aside in a run); the Sim Hours front door keeps its open run across a restart, so a stopped run stays stopped | 697e599656 | 5 | 66/70 | only the 4 E-I cases, "not exercised" |
-| [v16-interim](evals/results/v16-interim.md) (final) | v16 with the Sim Hours scenarios' faults | 697e599656 | 5 | 70/70 | none |
+| [v16](evals/results/v16.md) | an error inside one event is logged (trace, events log, owner inbox) and the event set aside, instead of ending the run; new case E-T8 (no event set aside in a run); the Sim Hours front door keeps its open run across a restart, so a stopped run stays stopped | 697e599656 | 5 | 66/70 | only the 4 E-I cases, "not exercised" |
+| [v16-interim](evals/results/v16-interim.md) | v16 with the Sim Hours scenarios' faults | 697e599656 | 5 | 70/70 | none |
+| [v18](evals/results/v18.md) (final) | the Sim Hours operator (src/simhours/operator.js), run-scoped event keys, webhooks over the relay, a save that survives a OneDrive lock; and in the sales week, "opt me out" read as an opt-out. v17 was a local run of an intermediate state and is not kept | 444de51242 | 5 | 66/70 | only the 4 E-I cases, "not exercised" |
+| [v18-interim](evals/results/v18-interim.md) (final) | v18 with the Sim Hours scenarios' faults | 444de51242 | 5 | 70/70 | none |
 
 Ablations switch off one guard to show what it prevents (on v2 code unless named, k=3):
 
@@ -55,7 +57,19 @@ Ablations switch off one guard to show what it prevents (on v2 code unless named
 | price snapshot, v7 + interim faults | 64/68 | the withdrawn discount was still not offered (E-I4 3/3): this ablation does not reach the discount list |
 | (split) single agent view, v4 code | 63/63 | nothing broke; context ×2.69 ([split-vs-single.json](evals/results/split-vs-single.json)) |
 
-Unit tests: [test/policy.test.mjs](test/policy.test.mjs) 21/21, [test/model-merge.test.mjs](test/model-merge.test.mjs) 9/9 [test/budget.test.mjs](test/budget.test.mjs) 18/18 (cost and token caps, the owner's daily limit, and five ways the model can be unavailable), [test/frontdoor.test.mjs](test/frontdoor.test.mjs) 20/20 (each event kind, repeated, concurrent and post-restart event ids, status and stop across a restart) and [test/worker-error.test.mjs](test/worker-error.test.mjs) 7/7 (an error inside one event in a short simulated week). Run each with `node test/<name>.test.mjs`.
+Unit tests: [test/policy.test.mjs](test/policy.test.mjs) 21/21, [test/model-merge.test.mjs](test/model-merge.test.mjs) 9/9 [test/budget.test.mjs](test/budget.test.mjs) 18/18 (cost and token caps, the owner's daily limit, and five ways the model can be unavailable), [test/frontdoor.test.mjs](test/frontdoor.test.mjs) 24/24 (each event kind, repeated, concurrent and post-restart event ids, status and stop across a restart, and a new run that reuses old event ids), [test/operator.test.mjs](test/operator.test.mjs) 44/44 (the Sim Hours operator against a mock world shaped like the practice world), [test/relay-webhook.test.mjs](test/relay-webhook.test.mjs) 5/5 (the practice world's webhook items) and [test/worker-error.test.mjs](test/worker-error.test.mjs) 7/7 (an error inside one event in a short simulated week). Run each with `node test/<name>.test.mjs`.
+
+### Sim Hours practice runs (market-week-practice, 2026-12-25)
+
+From [simhours-practice-2026-12-25.json](evals/results/simhours-practice-2026-12-25.json), which holds Sim Hours' scores and, per run, the operator's log and every keyed world write. Practice runs only; none was submitted as final. The evals above do not exercise this operator: the sales week is a different program (CLAIMS.md gap 10).
+
+| Run | Score | Tier | What the code did |
+|---|---|---|---|
+| 1 | 31 | non_existent | phase 1 front door: events recorded, no world writes; `start_session` lost to a file lock |
+| 2 | 47 | non_existent | every event answered from run 1's saved answers |
+| 3 | 85 | high | the operator from the world's answers; the brief misread, so P1's pilot went to the owner |
+| 4 | 85 | high | approval asked at $4,000 and again at $4,500; the decisions (webhooks) refused by the relay |
+| 5 | 93 | high | pilot ordered once at $4,000 on the owner's word; opt-out, decline and hand-off, price change, duplicate, stop |
 
 ## 2. Learning from forecasts and from the owner
 

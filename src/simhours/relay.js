@@ -1,6 +1,8 @@
 // Relay transport for the operator contract: the agent connects out to Sim Hours, so no public address is needed.
 // Loop: endpoint_inbox_next -> endpoint_inbox_ack -> handle -> endpoint_reply. The relay key is the authentication.
-// Adapted from our Week 2 delivery harness (src/relay.js): same loop, operator tool names, no webhook path.
+// Adapted from our Week 2 delivery harness (src/relay.js): same loop, operator tool names. World webhooks (for example
+// approval.decided) arrive as items of kind 'webhook' and are handed to deliver, keyed by webhook_id, so the world's
+// repeated deliveries of one webhook are handled once.
 import { McpClient } from './mcpclient.js';
 import { runTool, handleRpc, TOOL_NAMES, describe } from './frontdoor.js';
 import { log } from './store.js';
@@ -29,9 +31,18 @@ function findCall(item) {
 }
 const findRpc = (item) => objs(item).find((x) => typeof x.method === 'string' && x.method !== 'tools/call');
 
+export function webhookEvent(item) {
+  const body = parse(item.body) || {};
+  const event_id = String(item.webhook_id || body.id || body.event_id || item.message_id || '').replace(/\.a\d+$/, '');
+  const kind = String(body.type || item.type || 'webhook');
+  const payload = parse(body.data) && typeof parse(body.data) === 'object' ? parse(body.data) : body;
+  return { event_id: event_id || `webhook-${kind}`, kind, virtual_now: String(body.timestamp || item.sent_at || new Date().toISOString()), payload };
+}
+
 async function handle(item) {
   const kind = String(item.kind || item.type || '').toLowerCase();
   if (kind === 'health' || kind === 'probe') return { ok: true, ...describe() };
+  if (kind === 'webhook') return runTool('deliver', webhookEvent(item));
   const call = findCall(item);
   if (call) return runTool(call.name, call.args); // idempotency by run_id / event_id / stop_id lives in the tools
   const rpc = findRpc(item);
@@ -49,7 +60,7 @@ async function onItem(item) {
   if (mid) await relay.call('endpoint_inbox_ack', { message_id: mid }, { retries: 3 }).catch((e) => log('relay.jsonl', { ack_error: e.message, message_id: mid }));
   let reply;
   try { reply = { message_id: mid, output: await handle(item) }; }
-  catch (e) { reply = { message_id: mid, error: { code: e.code || 'internal_error', message: String(e.message).slice(0, 300) } }; log('errors.jsonl', { where: 'relay', message_id: mid, error: e.stack }); }
+  catch (e) { reply = { message_id: mid, error: { code: /^[a-z][a-z0-9_]*$/.test(e.code || '') ? e.code : 'internal_error', message: String(e.message).slice(0, 300) } }; log('errors.jsonl', { where: 'relay', message_id: mid, error: e.stack }); }
   if (reply.output !== undefined && (reply.output === null || typeof reply.output !== 'object')) reply.output = { value: reply.output };
   const r = await relay.call('endpoint_reply', reply, { retries: 4 }).catch((e) => ({ error: e.message }));
   log('relay.jsonl', { replied: mid, status: r?.status ?? r?.error, ms_after_sent: item.sent_at ? Date.now() - Date.parse(item.sent_at) : undefined });
