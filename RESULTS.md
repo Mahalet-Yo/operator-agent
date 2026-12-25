@@ -33,8 +33,10 @@ pass^k means a case counts only if it passed in **every** one of k seeded runs, 
 | [v12-interim](evals/results/v12-interim.md) | v12 with the Sim Hours scenarios' faults | fe6e76f369 | 5 | 68/68 | none |
 | [v13](evals/results/v13.md) | new case E-S8: a promise opened before a crash is kept after the restart (2 to 7 per run); memory.js header corrected (offer, prices and rules live only in the registry) | 058c688ef6 | 5 | 65/69 | only the 4 E-I cases, "not exercised" |
 | [v13-interim](evals/results/v13-interim.md) | v13 with the Sim Hours scenarios' faults | 058c688ef6 | 5 | 69/69 | none |
-| [v14](evals/results/v14.md) (final) | Sim Hours front door: the `owner.changed` answer no longer says the change applies to unsent messages (phase 1 records it only) | 3730b7934b | 5 | 65/69 | only the 4 E-I cases, "not exercised" |
-| [v14-interim](evals/results/v14-interim.md) (final) | v14 with the Sim Hours scenarios' faults | 3730b7934b | 5 | 69/69 | none |
+| [v14](evals/results/v14.md) | Sim Hours front door: the `owner.changed` answer no longer says the change applies to unsent messages (phase 1 records it only) | 3730b7934b | 5 | 65/69 | only the 4 E-I cases, "not exercised" |
+| [v14-interim](evals/results/v14-interim.md) | v14 with the Sim Hours scenarios' faults | 3730b7934b | 5 | 69/69 | none |
+| [v15](evals/results/v15.md) (final) | model budget made measurable: cost estimated from tokens when the provider sends none, a daily model-token cap per agent, the owner's daily limit enforced across all agents, a registry check that the agents' caps fit it; a call that answered but could not be read still counts its tokens | f7e479462e | 5 | 65/69 | only the 4 E-I cases, "not exercised" |
+| [v15-interim](evals/results/v15-interim.md) (final) | v15 with the Sim Hours scenarios' faults | f7e479462e | 5 | 69/69 | none |
 
 Ablations switch off one guard to show what it prevents (on v2 code unless named, k=3):
 
@@ -51,7 +53,7 @@ Ablations switch off one guard to show what it prevents (on v2 code unless named
 | price snapshot, v7 + interim faults | 64/68 | the withdrawn discount was still not offered (E-I4 3/3): this ablation does not reach the discount list |
 | (split) single agent view, v4 code | 63/63 | nothing broke; context ×2.69 ([split-vs-single.json](evals/results/split-vs-single.json)) |
 
-Unit tests: [test/policy.test.mjs](test/policy.test.mjs) 21/21 and [test/model-merge.test.mjs](test/model-merge.test.mjs) 9/9. Run them with `node test/policy.test.mjs` and `node test/model-merge.test.mjs`.
+Unit tests: [test/policy.test.mjs](test/policy.test.mjs) 21/21, [test/model-merge.test.mjs](test/model-merge.test.mjs) 9/9 and [test/budget.test.mjs](test/budget.test.mjs) 18/18 (cost and token caps, the owner's daily limit, and five ways the model can be unavailable). Run each with `node test/<name>.test.mjs`.
 
 ## 2. Learning from forecasts and from the owner
 

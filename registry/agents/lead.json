@@ -1,6 +1,6 @@
 {
   "id": "lead",
-  "version": 4,
+  "version": 5,
   "extends": "base",
   "role": "Lead: coordinates by plan and report. Plans the week (daily research batch), forecasts and scores its forecasts, changes the plan when they miss, reports goal pace to the owner, says when the goal is at risk, and asks the owner about rules that are not written down. It does not route events: the worker hands each event to the agents whose triggers name it.",
   "goal": "Qualified calls booked against the owner's target (owner goal G1)",
@@ -11,6 +11,11 @@
     "llm_name": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "max_tokens_per_step": 1500,
     "cost_cap_usd_per_day": 0.1,
+    "max_model_tokens_per_day": 20000,
+    "usd_per_1k_tokens": {
+      "in": 0,
+      "out": 0
+    },
     "max_turns": 2
   },
   "tools": [
@@ -127,6 +132,12 @@
       "version": 4,
       "by": "developer",
       "why": "role text corrected: the worker routes events by each agent's triggers, the lead coordinates by plan and report (ARCHITECTURE.md); the delegate tool, never called in any run, removed",
+      "at": "2026-12-25"
+    },
+    {
+      "version": 5,
+      "by": "developer",
+      "why": "model budget made measurable: a daily model-token cap (always reported by the provider) and a price per 1k tokens to estimate cost when the provider reports none (NVIDIA free tier: 0, and it sends no usage.cost)",
       "at": "2026-12-25"
     }
   ]

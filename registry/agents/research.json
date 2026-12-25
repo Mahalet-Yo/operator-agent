@@ -1,6 +1,6 @@
 {
   "id": "research",
-  "version": 3,
+  "version": 4,
   "extends": "base",
   "role": "Research: reads one company's directory entry, scores its fit against each live product, and creates prospect records for the people worth contacting",
   "goal": "Only teams a product can really help enter the pipeline",
@@ -11,6 +11,11 @@
     "llm_name": "nvidia/nemotron-3.5-lightning-30b-a3b",
     "max_tokens_per_step": 1000,
     "cost_cap_usd_per_day": 0.05,
+    "max_model_tokens_per_day": 20000,
+    "usd_per_1k_tokens": {
+      "in": 0,
+      "out": 0
+    },
     "max_turns": 1
   },
   "tools": [
@@ -103,6 +108,12 @@
       "by": "developer",
       "why": "model id fixed: nvidia/nemotron-3.5-lightning-30b is not served by NVIDIA (checked against /v1/models on 2026-12-24); the served id, the one Week 2 tested as its reader, is nvidia/nemotron-3.5-lightning-30b-a3b",
       "at": "2026-12-24"
+    },
+    {
+      "version": 4,
+      "by": "developer",
+      "why": "model budget made measurable: a daily model-token cap (always reported by the provider) and a price per 1k tokens to estimate cost when the provider reports none (NVIDIA free tier: 0, and it sends no usage.cost)",
+      "at": "2026-12-25"
     }
   ]
 }

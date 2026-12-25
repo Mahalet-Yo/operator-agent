@@ -182,6 +182,14 @@ async function execute(env, agent, a, trigger, results) {
   }
 }
 
+// Model budget left today: the agent's own cost cap and the owner's daily limit for all agents together, whichever is
+// smaller; and the agent's daily model-token cap. Tokens are always reported by the provider; cost is not (NVIDIA).
+export function budgetLeft(agent, owner, env) {
+  const ownerLimit = owner?.limits?.max_daily_cost_usd ?? Infinity;
+  const usdLeft = Math.min(agent.model.cost_cap_usd_per_day - env.costToday(agent.id), ownerLimit - (env.costTodayAll ? env.costTodayAll() : 0));
+  const tokensLeft = (agent.model.max_model_tokens_per_day ?? Infinity) - (env.tokensToday ? env.tokensToday(agent.id) : 0);
+  return { usdLeft, tokensLeft };
+}
 export async function runAgent(env, agentId, task, trigger) {
   const agent = env.registry.agent(agentId);
   if (!agent) { env.tracer.step({ run_id: env.runId, at: env.clock, trigger, agent: agentId, error: 'agent missing or invalid in registry' }); return; }
@@ -192,8 +200,9 @@ export async function runAgent(env, agentId, task, trigger) {
   let out; let usage = { model: agent.model.name, provider: 'offline', tokens_in: ctx.meta.total_tokens, tokens_out: 0, cost_usd: 0 };
   if (task.kind === 'replay') out = { actions: [task.action], reason: task.reason };
   else if (agentId === 'conversation' && task.message) {
-    const spent = env.costToday(agent.id);
-    const r = await readReply(agent, ctx, task.message.body, agent.model.cost_cap_usd_per_day - spent);
+    const { usdLeft, tokensLeft } = budgetLeft(agent, env.registry.load().owner, env);
+    const r = await readReply(agent, ctx, task.message.body, usdLeft, tokensLeft);
+    if (r.usage.provider !== 'offline' && env.addTokens) env.addTokens(agent.id, (r.usage.tokens_in || 0) + (r.usage.tokens_out || 0));
     usage = { ...r.usage, tokens_in: r.usage.tokens_in || ctx.meta.total_tokens };
     out = brains.conversation(ctx.data, task, r.cls); out.reading = r.cls;
   } else if (agentId === 'conversation' && task.kind === 'discount_decision') out = discountDecision(ctx.data, task);

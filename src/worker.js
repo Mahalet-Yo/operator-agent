@@ -42,7 +42,11 @@ export async function runWorker(dir) {
     ownerInbox: (n) => appendJsonl(path.join(dir, 'owner', 'inbox.jsonl'), n),
     ownerQuestion: (q) => owner.ask(q),
     costToday: (agent) => state.cost[dayOf(state.clock)]?.[agent] || 0,
+    costTodayAll: () => Object.values(state.cost[dayOf(state.clock)] || {}).reduce((a, b) => a + b, 0),
     addCost: (agent, usd) => { const d = dayOf(state.clock); (state.cost[d] ??= {}); state.cost[d][agent] = (state.cost[d][agent] || 0) + usd; },
+    // Model tokens per agent per simulated day (provider-reported; only real model calls count).
+    tokensToday: (agent) => state.model_tokens?.[dayOf(state.clock)]?.[agent] || 0,
+    addTokens: (agent, n) => { const d = dayOf(state.clock); ((state.model_tokens ??= {})[d] ??= {}); state.model_tokens[d][agent] = (state.model_tokens[d][agent] || 0) + n; },
     holdForKill: () => { state.held = true; },
   };
   const market = new Market(sb, { seed: cfg.seed, registry, faults: cfg.faults });

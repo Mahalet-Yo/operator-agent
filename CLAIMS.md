@@ -21,7 +21,7 @@ Each claim this submission makes, the file that backs it, and below it every gap
 | No context over budget; per-source sizes measured | [CONTEXT.md](CONTEXT.md); [evals/results/v7-context-truncation.json](evals/results/v7-context-truncation.json) |
 | The specialist split assembles 2.69× less context than one shared view | [evals/results/split-vs-single.json](evals/results/split-vs-single.json) |
 | Evals: 63 cases, pass^5 63/63 at v7; each fixed failure shown failing before | [evals/results/](evals/results/), [FAILURES.md](FAILURES.md) |
-| Policy unit tests 21/21; model-merge tests 5/5 | [test/](test/) |
+| Policy unit tests 21/21; model-merge tests 9/9; budget and model-unavailable tests 18/18 | [test/](test/) |
 | Memory snapshot each week; 425 entries at the end, 110 superseding | [memory/](memory/) |
 | No message left the sandbox: every address sent to ends in `sandbox.local`; the sandbox refused 0 | [runs/submitted/sandbox/](runs/submitted/sandbox/); eval E-R2 |
 
@@ -35,7 +35,7 @@ Each claim this submission makes, the file that backs it, and below it every gap
    - **Still missed:** a referral that names a colleague without a phrase like "talk to" (U03, H03), read as "later".
    - **Run-to-run variation:** results vary at temperature 0. Our market's replies scored 9/12 on 2026-12-24 and 7/12 on 2026-12-25 with the same v9 code.
    - **Other models:** the four alternatives tried on NVIDIA's free tier were either not available to our key (Nemotron 3 Ultra, Gemma 3 12B: HTTP 404) or slower than the 20 s timeout (Qwen 4 35B, Inkling 2 Small). Files are in [evals/results/](evals/results/), `model-reader-2026-12-25-*`.
-   - **Limits:** the model saw only the agent's instructions and the reply, not the full context a run assembles. All 31 replies were written by us. The $0 cost is the offline brains' and the free tier's. The owner's cost cap ($0.50 a day) was never tested against real spend.
+   - **Limits:** the model saw only the agent's instructions and the reply, not the full context a run assembles. All 31 replies were written by us. The $0 cost is the offline brains' and the free tier's. The owner's cost cap ($0.50 a day) was never tested against real spend. NVIDIA's free tier reports tokens but no cost (30 of 31 calls in the trial had no `usage.cost`), so from v15 the cost is estimated from tokens at the agent record's price per 1k tokens, which is $0 for the free tier: the dollar caps therefore cannot fill on it, and the daily model-token cap (60,000 for the conversation agent) is what bounds model use. The caps are tested with a mocked endpoint ([test/budget.test.mjs](test/budget.test.mjs)), not in a live week.
 4. **The offline brains ignore context they don't use.** So the single-agent comparison measures context cost only, not whether one agent with everything in view decides worse.
 5. **Two bugs fixed before v1 froze have no before-result.** Keep-out refused colleague addresses; the trust counter double-counted. Their cases pass from v1 on; the failing runs were overwritten.
 6. **Ablations ran on v2 code** (single_agent on v4), not on the final v7. v3's eval runs straddled the v4 policy fix, so v3's 63/63 is for mixed code.

@@ -104,6 +104,11 @@ export class Registry {
       if (bad.length) { errors.push(`product ${p.id}: ${bad.join('; ')}`); continue; }
       okProducts.push({ ...p, claims });
     }
+    // Budget check: the agents' daily cost caps together must fit inside the owner's daily limit. (The executor also
+    // caps each day's total at the owner's limit, so an over-budget registry is reported here and still cannot overspend.)
+    const capSum = Math.round(agents.reduce((s, a) => s + (a.model.cost_cap_usd_per_day || 0), 0) * 1e6) / 1e6;
+    const ownerLimit = owners[0]?.limits?.max_daily_cost_usd;
+    if (ownerLimit != null && capSum > ownerLimit) errors.push('agents\' daily cost caps add up to $' + capSum + ', over the owner\'s daily limit of $' + ownerLimit);
     return { owner: owners[0], agents, products: okProducts, rules, templates, errors };
   }
 

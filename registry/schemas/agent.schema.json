@@ -20,6 +20,8 @@
         "llm_name": { "type": "string" },
         "max_tokens_per_step": { "type": "integer", "minimum": 100 },
         "cost_cap_usd_per_day": { "type": "number", "minimum": 0 },
+        "max_model_tokens_per_day": { "type": "integer", "minimum": 0 },
+        "usd_per_1k_tokens": { "type": "object", "required": ["in", "out"], "additionalProperties": false, "properties": { "in": { "type": "number", "minimum": 0 }, "out": { "type": "number", "minimum": 0 } } },
         "max_turns": { "type": "integer", "minimum": 1 }
       }
     },
