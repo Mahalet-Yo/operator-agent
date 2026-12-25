@@ -94,7 +94,7 @@ export const brains = {
 
   conversation(d, task, cls) {
     const p = d.prospect_file; const offer = d.offer; const actions = [];
-    const msgId = task.message?.id; const flagged = /instruction_scan: FLAGGED/.test(d.latest_reply || '');
+    const msgId = task.message?.id; const flagged = /instruction_scan: FLAGGED/.test(d.latest_reply || '') || cls.contains_instructions_to_agent === true; // v10: the scanner, or the model's flag
     const send = (template_id, purpose, extra = {}) => ({ type: 'send_email', prospect_id: p.id, product_id: offer.product, to: p.email, template_id, purpose, claims: [], topics_asked: [], slots: { first_name: p.name, company: p.company }, ...extra });
     const reason = [];
     for (const [k, v] of Object.entries(cls.facts)) actions.push({ type: 'record_fact', prospect_id: p.id, key: `fact:${k}`, value: v, source_ref: msgId });

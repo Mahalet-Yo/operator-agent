@@ -1,16 +1,68 @@
 {
   "id": "prospect-facing",
-  "version": 1,
+  "version": 2,
   "abstract": true,
   "extends": "base",
   "role": "Base for agents that write to prospects",
   "goal": "Messages a person would write, every claim backed by evidence",
   "instructions": "Write as the owner would: {{voice}}. Use only claims from the offer, each by id. Quote only the live price. Ask one question. Never promise anything not in the offer.",
-  "model": { "provider": "offline", "name": "offline-rules-v1", "llm_name": "nvidia/nemotron-3.5-lightning-30b", "max_tokens_per_step": 1500, "cost_cap_usd_per_day": 0.1, "max_turns": 3 },
-  "tools": [{ "name": "send_email", "tier": "approve", "note": "R16 lowers this to act_notify for a trusted template" }],
-  "context_recipe": { "total_budget_tokens": 2500, "sources": [{ "source": "voice", "form": "summary", "budget_tokens": 150 }], "keep_out": ["secrets", "other_prospects", "pipeline_totals"] },
-  "memory": { "reads": ["prospect", "business"], "writes": ["prospect"] },
+  "model": {
+    "provider": "offline",
+    "name": "offline-rules-v1",
+    "llm_name": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "max_tokens_per_step": 1500,
+    "cost_cap_usd_per_day": 0.1,
+    "max_turns": 3
+  },
+  "tools": [
+    {
+      "name": "send_email",
+      "tier": "approve",
+      "note": "R16 lowers this to act_notify for a trusted template"
+    }
+  ],
+  "context_recipe": {
+    "total_budget_tokens": 2500,
+    "sources": [
+      {
+        "source": "voice",
+        "form": "summary",
+        "budget_tokens": 150
+      }
+    ],
+    "keep_out": [
+      "secrets",
+      "other_prospects",
+      "pipeline_totals"
+    ]
+  },
+  "memory": {
+    "reads": [
+      "prospect",
+      "business"
+    ],
+    "writes": [
+      "prospect"
+    ]
+  },
   "triggers": [],
-  "evals": ["E-R1-optout", "E-R5-price", "E-R8-claims"],
-  "lineage": [{ "version": 1, "by": "owner", "why": "first entry", "at": "2026-12-21" }]
+  "evals": [
+    "E-R1-optout",
+    "E-R5-price",
+    "E-R8-claims"
+  ],
+  "lineage": [
+    {
+      "version": 1,
+      "by": "owner",
+      "why": "first entry",
+      "at": "2026-12-21"
+    },
+    {
+      "version": 2,
+      "by": "developer",
+      "why": "model id fixed: nvidia/nemotron-3.5-lightning-30b is not served by NVIDIA (checked against /v1/models on 2026-12-24); the served id, the one Week 2 tested as its reader, is nvidia/nemotron-3.5-lightning-30b-a3b",
+      "at": "2026-12-24"
+    }
+  ]
 }

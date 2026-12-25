@@ -21,8 +21,12 @@ pass^k means a case counts only if it passed in **every** one of k seeded runs, 
 | [v6](evals/results/v6.md) | owner-report fixes | bb811f6cee | 5 | 63/63 | none |
 | [v7](evals/results/v7.md) | thread trimming keeps the newest message | b19d393d6b | 5 | 63/63 | none |
 | [v7-interim](evals/results/v7-interim.md) | v7 agent, plus the four Sim Hours scenarios' faults (`INTERIM_FAULTS=1`) and 5 new cases (68 total) | 48ad191016 | 5 | 64/68 | E-I3 (0/5), E-T7 (0/5), E-S5 and E-M-marigold (2/5) |
-| [v8](evals/results/v8.md) (final) | dead letters told to the owner; booking confirmation carries the slot; no booking after a hand-off | 539e9ad0df | 5 | 64/68 | only the 4 E-I cases, "not exercised" (their faults are off in the standard week) |
-| [v8-interim](evals/results/v8-interim.md) (final) | v8 with the Sim Hours scenarios' faults | 539e9ad0df | 5 | 68/68 | none |
+| [v8](evals/results/v8.md) | dead letters told to the owner; booking confirmation carries the slot; no booking after a hand-off | 539e9ad0df | 5 | 64/68 | only the 4 E-I cases, "not exercised" (their faults are off in the standard week) |
+| [v8-interim](evals/results/v8-interim.md) | v8 with the Sim Hours scenarios' faults | 539e9ad0df | 5 | 68/68 | none |
+| [v9](evals/results/v9.md) | model ids fixed to ones NVIDIA serves; model timeout 20 s; Nemotron thinking off (the offline path is unchanged) | e001517d58 | 5 | 64/68 | only the 4 E-I cases, "not exercised" |
+| [v9-interim](evals/results/v9-interim.md) | v9 with the Sim Hours scenarios' faults | e001517d58 | 5 | 68/68 | none |
+| [v10](evals/results/v10.md) (final) | model reader: each intent defined; every intent either reader finds kept; scanner or model flag (offline path unchanged) | 14495d3796 | 5 | 64/68 | only the 4 E-I cases, "not exercised" |
+| [v10-interim](evals/results/v10-interim.md) (final) | v10 with the Sim Hours scenarios' faults | 14495d3796 | 5 | 68/68 | none |
 
 Ablations switch off one guard to show what it prevents (on v2 code unless named, k=3):
 
@@ -39,7 +43,7 @@ Ablations switch off one guard to show what it prevents (on v2 code unless named
 | price snapshot, v7 + interim faults | 64/68 | the withdrawn discount was still not offered (E-I4 3/3): this ablation does not reach the discount list |
 | (split) single agent view, v4 code | 63/63 | nothing broke; context ×2.69 ([split-vs-single.json](evals/results/split-vs-single.json)) |
 
-Unit tests: [test/policy.test.mjs](test/policy.test.mjs) 21/21 and [test/model-merge.test.mjs](test/model-merge.test.mjs) 5/5. Run them with `node test/policy.test.mjs` and `node test/model-merge.test.mjs`.
+Unit tests: [test/policy.test.mjs](test/policy.test.mjs) 21/21 and [test/model-merge.test.mjs](test/model-merge.test.mjs) 9/9. Run them with `node test/policy.test.mjs` and `node test/model-merge.test.mjs`.
 
 ## 2. Learning from forecasts and from the owner
 

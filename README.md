@@ -49,6 +49,7 @@ Run folders are written to `%LOCALAPPDATA%\operator-agent-runs` (or `$RUNS_DIR`)
 | `FACTORY_URL`, `FACTORY_TOKEN` | Send pilot orders to a real Factory contract v1 front door (for example the Week 2 harness) instead of the sandbox mock |
 | `WEEK2_REPO` | Path of the Week 2 repository whose files back the claims (default `../../Week 2/Interim the Halden Trail run`) |
 | `RUNS_DIR` | Where run folders go |
+| `MODEL_TIMEOUT_MS`, `MODEL_THINKING=1` | Model call timeout (default 20000, then the offline reading is used); let Nemotron reason before answering (off by default) |
 | `INTERIM_FAULTS=1` | Add the four Sim Hours scenarios' faults to the sales week: late factory and mail confirmations, follow-ups rejected for good, a withdrawn discount (FAILURES.md) |
 | `RELAY_KEY` (in `.env.simhours`), `SIMHOURS_URL`, `SIMHOURS_DIR` | The Sim Hours front door: its relay key, the Sim Hours address (default `https://simhours.10academy.org`), and where its state goes |
 
@@ -61,7 +62,7 @@ There is no agent framework. The executor loop, registries, memory, ledger, poli
 - policy tiers (Dealroom 2026, CellCog 2026);
 - pass^k (τ-bench 2024).
 
-**Models.** By default each agent's "model" is a deterministic decision function (`offline-rules-v1`, [src/brains.js](src/brains.js)) that reads only the context the executor assembled for it. The submitted sales week ran on these, so its model cost is $0. With `MODEL_MODE=llm`, the conversation agent reads replies with the model named in its record (`nvidia/nemotron-3.5-lightning-30b`), and opt-out or forget requests seen by either reader are honoured. The LLM path has not been run on the sales week; see CLAIMS.md.
+**Models.** By default each agent's "model" is a deterministic decision function (`offline-rules-v1`, [src/brains.js](src/brains.js)) that reads only the context the executor assembled for it. The submitted sales week ran on these, so its model cost is $0. With `MODEL_MODE=llm`, the conversation agent reads replies with the model named in its record (`nvidia/nemotron-3.5-lightning-30b-a3b` on NVIDIA's free tier, with thinking switched off), and opt-out or forget requests seen by either reader are honoured. Every intent and topic either reader finds is kept. The reader was tested alone on 31 replies: 28/31 and 29/31 in two runs, against 20/31 for the offline rules ([evals/results/model-reader-2026-12-25-v10-r1.md](evals/results/model-reader-2026-12-25-v10-r1.md); run it with `node scripts/model-reader-trial.mjs <env file> [--model id]`). It has not been run on the sales week. See CLAIMS.md.
 
 ## Credits
 

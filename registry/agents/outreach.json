@@ -1,6 +1,6 @@
 {
   "id": "outreach",
-  "version": 2,
+  "version": 3,
   "extends": "prospect-facing",
   "role": "Outreach: first messages and follow-ups to one prospect, from approved templates, with evidence-backed claims and one discovery question",
   "goal": "First messages and follow-ups that lead to replies and booked calls",
@@ -8,7 +8,7 @@
   "model": {
     "provider": "offline",
     "name": "offline-rules-v1",
-    "llm_name": "nvidia/nemotron-3.5-lightning-30b",
+    "llm_name": "nvidia/nemotron-3.5-lightning-30b-a3b",
     "max_tokens_per_step": 1500,
     "cost_cap_usd_per_day": 0.1,
     "max_turns": 2
@@ -138,6 +138,12 @@
       "why": "rules view filtered to the checks this agent decides on; measured: the full rules index was cut to budget in every step",
       "at": "2026-12-21",
       "evals_passed": "v3"
+    },
+    {
+      "version": 3,
+      "by": "developer",
+      "why": "model id fixed: nvidia/nemotron-3.5-lightning-30b is not served by NVIDIA (checked against /v1/models on 2026-12-24); the served id, the one Week 2 tested as its reader, is nvidia/nemotron-3.5-lightning-30b-a3b",
+      "at": "2026-12-24"
     }
   ]
 }

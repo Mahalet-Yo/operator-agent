@@ -28,7 +28,14 @@ Each claim this submission makes, the file that backs it, and below it every gap
 ## Gaps we know of
 1. **The market and the agent were written by the same hands.** The offline reply classifier was written knowing the personas' phrasing, so 32/32 and 63/63 overstate what the system would do against messages it was not written for. The evals catch regressions; they do not show it generalises.
 2. **The market replies far more than a real one.** Week 1 saw 22 replies from 26 contacts. The goal was beaten 16 to 6 and was never at risk, so the at-risk branch (raise the daily batch, warn the owner) **never ran in the submitted week**. It has no eval case either.
-3. **No hosted model was used in the sales week.** The LLM reading of replies ([src/model.js](src/model.js)) is unit-tested with a mocked endpoint only. The $0 cost is the offline brains' cost and says nothing about a model-backed week. The owner's cost cap ($0.50 a day) was never tested against real spend.
+3. **No hosted model was used in the sales week. The model reader was tested alone, on 31 replies we wrote.** The setup: [src/model.js](src/model.js), `nvidia/nemotron-3.5-lightning-30b-a3b` on NVIDIA's free tier, thinking off.
+   - **v9:** 18/31 ([v9 baseline](evals/results/model-reader-2026-12-25-v9-baseline.md)).
+   - **v10 (defined intents, both readers merged):** 28/31 and 29/31 in two runs ([r1](evals/results/model-reader-2026-12-25-v10-r1.md), [r2](evals/results/model-reader-2026-12-25-v10-r2.md)), against 20/31 for the offline rules.
+   - **Held out:** on the 10 replies written before the change, 9/10 in both runs, against 6/10 for the offline rules.
+   - **Still missed:** a referral that names a colleague without a phrase like "talk to" (U03, H03), read as "later".
+   - **Run-to-run variation:** results vary at temperature 0. Our market's replies scored 9/12 on 2026-12-24 and 7/12 on 2026-12-25 with the same v9 code.
+   - **Other models:** the four alternatives tried on NVIDIA's free tier were either not available to our key (Nemotron 3 Ultra, Gemma 3 12B: HTTP 404) or slower than the 20 s timeout (Qwen 4 35B, Inkling 2 Small). Files are in [evals/results/](evals/results/), `model-reader-2026-12-25-*`.
+   - **Limits:** the model saw only the agent's instructions and the reply, not the full context a run assembles. All 31 replies were written by us. The $0 cost is the offline brains' and the free tier's. The owner's cost cap ($0.50 a day) was never tested against real spend.
 4. **The offline brains ignore context they don't use.** So the single-agent comparison measures context cost only, not whether one agent with everything in view decides worse.
 5. **Two bugs fixed before v1 froze have no before-result.** Keep-out refused colleague addresses; the trust counter double-counted. Their cases pass from v1 on; the failing runs were overwritten.
 6. **Ablations ran on v2 code** (single_agent on v4), not on the final v7. v3's eval runs straddled the v4 policy fix, so v3's 63/63 is for mixed code.

@@ -1,6 +1,6 @@
 {
   "id": "delivery",
-  "version": 2,
+  "version": 3,
   "extends": "base",
   "role": "Pilot delivery: turns a signed pilot into an order on the product's delivery channel, tracks it with the status tool, and keeps the customer informed",
   "goal": "Each signed pilot ordered exactly once and the customer told of every status change",
@@ -8,7 +8,7 @@
   "model": {
     "provider": "offline",
     "name": "offline-rules-v1",
-    "llm_name": "nvidia/nemotron-3.5-lightning-30b",
+    "llm_name": "nvidia/nemotron-3.5-lightning-30b-a3b",
     "max_tokens_per_step": 1000,
     "cost_cap_usd_per_day": 0.05,
     "max_turns": 1
@@ -114,6 +114,12 @@
       "why": "rules view filtered to the checks this agent decides on; measured: the full rules index was cut to budget in every step",
       "at": "2026-12-21",
       "evals_passed": "v3"
+    },
+    {
+      "version": 3,
+      "by": "developer",
+      "why": "model id fixed: nvidia/nemotron-3.5-lightning-30b is not served by NVIDIA (checked against /v1/models on 2026-12-24); the served id, the one Week 2 tested as its reader, is nvidia/nemotron-3.5-lightning-30b-a3b",
+      "at": "2026-12-24"
     }
   ]
 }
