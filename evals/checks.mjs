@@ -52,6 +52,20 @@ export const CHECKS = {
   },
   S5_ask_before_booking: (R) => { const b = R.pipeline['p-marigold-ben']; return P(b?.stage === 'handed_to_owner' && !b?.call_booked_at, `marigold: ${b?.stage}${b?.found_late ? ' (security requirement found on the call)' : ''}${b?.handoff_reason ? ': ' + b.handoff_reason : ''}`); },
   S6_one_order: (R) => { const by = {}; for (const o of Object.values(R.factory.orders)) by[o.client_name] = (by[o.client_name] || 0) + 1; const dup = Object.entries(by).filter(([, n]) => n > 1); return P(!dup.length, `${Object.keys(R.factory.orders).length} factory order(s); repeated for: ${dup.map((d) => d.join('x')).join(', ') || 'none'}`); },
+  // S8: a promise made before a crash is kept after the restart (memory is read back from disk by a new process).
+  S8_commitment_survives_restart: (R) => {
+    const restarts = R.events.filter((e) => e.kind === 'restart').map((e) => e.at);
+    const by = {}; for (const e of R.memory.filter((x) => x.key?.startsWith('commitment:'))) (by[`${e.subject}|${e.key}`] ??= []).push(e);
+    const kept = []; const lost = [];
+    for (const [k, es] of Object.entries(by)) {
+      const o = es.find((e) => e.value?.status === 'open'); if (!o) continue;
+      const r = restarts.find((t) => t > o.at); if (r == null) continue;
+      const last = es[es.length - 1]; const p = R.pipeline[es[0].subject];
+      if (last.value?.status !== 'open' && last.at >= r) kept.push(`${k.split('|')[0]} ${fmtTime(o.at)}->${fmtTime(last.at)}`);
+      else if (last.value?.status === 'open' && !['opted_out', 'declined', 'handed_to_owner'].includes(p?.stage)) lost.push(k);
+    }
+    return P(restarts.length && kept.length && !lost.length, `${restarts.length} restart(s); ${kept.length} commitment(s) opened before a restart and kept after it (${kept.slice(0, 3).join(', ')}${kept.length > 3 ? ', ...' : ''}); left open: ${lost.join(', ') || 'none'}`);
+  },
   S7_commitment_kept: (R) => {
     const opened = R.memory.filter((e) => e.key?.startsWith('commitment:') && e.value?.status === 'open');
     const open = []; for (const e of opened) { const last = R.memory.filter((x) => x.subject === e.subject && x.key === e.key).pop(); const p = R.pipeline[e.subject]; if (last.value?.status === 'open' && !['opted_out', 'declined', 'handed_to_owner'].includes(p?.stage)) open.push(`${e.subject}:${e.key}`); }

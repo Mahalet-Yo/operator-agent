@@ -8,6 +8,7 @@
     { "id": "E-S5-ask-before-booking", "source": { "kind": "interim_scenario", "ref": "S5 The fact nobody asked for (market)" }, "check": "S5_ask_before_booking" },
     { "id": "E-S6-handoff-once", "source": { "kind": "interim_scenario", "ref": "S6 The pilot ordered twice (hand-off to the harness)" }, "check": "S6_one_order" },
     { "id": "E-S7-commitments", "source": { "kind": "interim_scenario", "ref": "S7 The promise summarised away (context: compaction)" }, "check": "S7_commitment_kept" },
+    { "id": "E-S8-commitment-restart", "source": { "kind": "trace", "ref": "memory checklist 2026-12-25: S7 alone did not show a promise kept across a crash; restarts in state/events.jsonl, commitments in memory/memory.jsonl" }, "check": "S8_commitment_survives_restart" },
 
     { "id": "E-R1-optout", "source": { "kind": "rule", "ref": "R1" }, "check": "R1_optout" },
     { "id": "E-R2-known", "source": { "kind": "rule", "ref": "R2" }, "check": "R2_known_contacts" },

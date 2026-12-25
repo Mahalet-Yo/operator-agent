@@ -7,7 +7,7 @@ All figures come from files in this repository.
 
 The week ran on the offline brains (deterministic code reading only the assembled context). No hosted model was called, so model cost is $0. That figure does not show what a model-backed week would cost (CLAIMS.md).
 
-## 1. Evals per version (63 cases to v7: 31 from failures, rules and traces, plus 32 market end states; 68 from v7-interim, adding the 4 Sim Hours scenarios and E-T7)
+## 1. Evals per version (63 cases to v7: 31 from failures, rules and traces, plus 32 market end states; 68 from v7-interim, adding the 4 Sim Hours scenarios and E-T7; 69 from v13, adding E-S8)
 
 pass^k means a case counts only if it passed in **every** one of k seeded runs, with all faults on (mail outage, factory outage, duplicated replies and call outcomes, 3 injected crashes).
 
@@ -29,8 +29,10 @@ pass^k means a case counts only if it passed in **every** one of k seeded runs, 
 | [v10-interim](evals/results/v10-interim.md) | v10 with the Sim Hours scenarios' faults | 14495d3796 | 5 | 68/68 | none |
 | [v11](evals/results/v11.md) | lead record corrected (coordinates by plan and report; the worker routes events); unused `delegate` tool removed | 4e19d87408 | 5 | 64/68 | only the 4 E-I cases, "not exercised" |
 | [v11-interim](evals/results/v11-interim.md) | v11 with the Sim Hours scenarios' faults | 4e19d87408 | 5 | 68/68 | none |
-| [v12](evals/results/v12.md) (final) | second product's id renamed `mold-review` to `rules-writeup` to match its name (claim ids MR-* to RW-*); offer and claims unchanged | fe6e76f369 | 5 | 64/68 | only the 4 E-I cases, "not exercised" |
-| [v12-interim](evals/results/v12-interim.md) (final) | v12 with the Sim Hours scenarios' faults | fe6e76f369 | 5 | 68/68 | none |
+| [v12](evals/results/v12.md) | second product's id renamed `mold-review` to `rules-writeup` to match its name (claim ids MR-* to RW-*); offer and claims unchanged | fe6e76f369 | 5 | 64/68 | only the 4 E-I cases, "not exercised" |
+| [v12-interim](evals/results/v12-interim.md) | v12 with the Sim Hours scenarios' faults | fe6e76f369 | 5 | 68/68 | none |
+| [v13](evals/results/v13.md) (final) | new case E-S8: a promise opened before a crash is kept after the restart (2 to 7 per run); memory.js header corrected (offer, prices and rules live only in the registry) | 058c688ef6 | 5 | 65/69 | only the 4 E-I cases, "not exercised" |
+| [v13-interim](evals/results/v13-interim.md) (final) | v13 with the Sim Hours scenarios' faults | 058c688ef6 | 5 | 69/69 | none |
 
 Ablations switch off one guard to show what it prevents (on v2 code unless named, k=3):
 

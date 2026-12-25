@@ -1,7 +1,8 @@
 // Memory in three scopes, kept as an append-only file. Ours.
 //   prospect: one person or company (subject = prospect id): what they said, asked for, contact preference
 //   work:     the system's own work (subject = prospect id or 'system'): sent, open, promised
-//   business: the offer, prices, rules, owner edits (subject = 'business' or 'suppression')
+//   business: what the business learns while it runs: owner edits, template trust, suppression (subject = 'business' or 'suppression').
+//             The offer, prices and rules are not copied here: they live only in the registry, versioned.
 // Each entry records its source, its time, and the entry it replaced. Forgetting rewrites the file so the values are gone.
 import fs from 'node:fs';
 import path from 'node:path';
