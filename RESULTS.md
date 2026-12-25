@@ -7,7 +7,7 @@ All figures come from files in this repository.
 
 The week ran on the offline brains (deterministic code reading only the assembled context). No hosted model was called, so model cost is $0. That figure does not show what a model-backed week would cost (CLAIMS.md).
 
-## 1. Evals per version (63 cases to v7: 31 from failures, rules and traces, plus 32 market end states; 68 from v7-interim, adding the 4 Sim Hours scenarios and E-T7; 69 from v13, adding E-S8)
+## 1. Evals per version (63 cases to v7: 31 from failures, rules and traces, plus 32 market end states; 68 from v7-interim, adding the 4 Sim Hours scenarios and E-T7; 69 from v13, adding E-S8; 70 from v16, adding E-T8)
 
 pass^k means a case counts only if it passed in **every** one of k seeded runs, with all faults on (mail outage, factory outage, duplicated replies and call outcomes, 3 injected crashes).
 
@@ -35,8 +35,10 @@ pass^k means a case counts only if it passed in **every** one of k seeded runs, 
 | [v13-interim](evals/results/v13-interim.md) | v13 with the Sim Hours scenarios' faults | 058c688ef6 | 5 | 69/69 | none |
 | [v14](evals/results/v14.md) | Sim Hours front door: the `owner.changed` answer no longer says the change applies to unsent messages (phase 1 records it only) | 3730b7934b | 5 | 65/69 | only the 4 E-I cases, "not exercised" |
 | [v14-interim](evals/results/v14-interim.md) | v14 with the Sim Hours scenarios' faults | 3730b7934b | 5 | 69/69 | none |
-| [v15](evals/results/v15.md) (final) | model budget made measurable: cost estimated from tokens when the provider sends none, a daily model-token cap per agent, the owner's daily limit enforced across all agents, a registry check that the agents' caps fit it; a call that answered but could not be read still counts its tokens | f7e479462e | 5 | 65/69 | only the 4 E-I cases, "not exercised" |
-| [v15-interim](evals/results/v15-interim.md) (final) | v15 with the Sim Hours scenarios' faults | f7e479462e | 5 | 69/69 | none |
+| [v15](evals/results/v15.md) | model budget made measurable: cost estimated from tokens when the provider sends none, a daily model-token cap per agent, the owner's daily limit enforced across all agents, a registry check that the agents' caps fit it; a call that answered but could not be read still counts its tokens | f7e479462e | 5 | 65/69 | only the 4 E-I cases, "not exercised" |
+| [v15-interim](evals/results/v15-interim.md) | v15 with the Sim Hours scenarios' faults | f7e479462e | 5 | 69/69 | none |
+| [v16](evals/results/v16.md) (final) | an error inside one event is logged (trace, events log, owner inbox) and the event set aside, instead of ending the run; new case E-T8 (no event set aside in a run); the Sim Hours front door keeps its open run across a restart, so a stopped run stays stopped | 697e599656 | 5 | 66/70 | only the 4 E-I cases, "not exercised" |
+| [v16-interim](evals/results/v16-interim.md) (final) | v16 with the Sim Hours scenarios' faults | 697e599656 | 5 | 70/70 | none |
 
 Ablations switch off one guard to show what it prevents (on v2 code unless named, k=3):
 
@@ -53,7 +55,7 @@ Ablations switch off one guard to show what it prevents (on v2 code unless named
 | price snapshot, v7 + interim faults | 64/68 | the withdrawn discount was still not offered (E-I4 3/3): this ablation does not reach the discount list |
 | (split) single agent view, v4 code | 63/63 | nothing broke; context ×2.69 ([split-vs-single.json](evals/results/split-vs-single.json)) |
 
-Unit tests: [test/policy.test.mjs](test/policy.test.mjs) 21/21, [test/model-merge.test.mjs](test/model-merge.test.mjs) 9/9 and [test/budget.test.mjs](test/budget.test.mjs) 18/18 (cost and token caps, the owner's daily limit, and five ways the model can be unavailable). Run each with `node test/<name>.test.mjs`.
+Unit tests: [test/policy.test.mjs](test/policy.test.mjs) 21/21, [test/model-merge.test.mjs](test/model-merge.test.mjs) 9/9 [test/budget.test.mjs](test/budget.test.mjs) 18/18 (cost and token caps, the owner's daily limit, and five ways the model can be unavailable), [test/frontdoor.test.mjs](test/frontdoor.test.mjs) 20/20 (each event kind, repeated, concurrent and post-restart event ids, status and stop across a restart) and [test/worker-error.test.mjs](test/worker-error.test.mjs) 7/7 (an error inside one event in a short simulated week). Run each with `node test/<name>.test.mjs`.
 
 ## 2. Learning from forecasts and from the owner
 

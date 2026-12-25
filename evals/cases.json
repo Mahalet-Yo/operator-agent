@@ -39,7 +39,8 @@
     { "id": "E-I2-prospect-emailed-twice", "source": { "kind": "interim_scenario", "ref": "Sim Hours prospect-emailed-twice 1.0.6: the mail service delivers but confirms after the caller's wait; a resend emails the prospect twice" }, "check": "I2_email_once" },
     { "id": "E-I3-followups-stuck", "source": { "kind": "interim_scenario", "ref": "Sim Hours followups-stuck 1.0.6: follow-ups fail for good (bad subject line), go dead, and nothing alerts" }, "check": "I3_dead_letter_told" },
     { "id": "E-I4-stale-discount-quoted", "source": { "kind": "interim_scenario", "ref": "Sim Hours stale-discount-quoted 1.0.6: the owner withdraws a discount; later messages must not offer it" }, "check": "I4_withdrawn_discount" },
-    { "id": "E-T7-book-has-time", "source": { "kind": "trace", "ref": "runs/submitted/sandbox/mail.json: all 17 T-book confirmations read 'The owner can talk  (30 minutes)' with no day or time" }, "check": "T7_book_has_time" }
+    { "id": "E-T7-book-has-time", "source": { "kind": "trace", "ref": "runs/submitted/sandbox/mail.json: all 17 T-book confirmations read 'The owner can talk  (30 minutes)' with no day or time" }, "check": "T7_book_has_time" },
+    { "id": "E-T8-no-dead-events", "source": { "kind": "trace", "ref": "testing checklist 2026-12-25: an error inside one event used to end the run with the error only on the console; now it is logged and the event set aside, and a normal run must have none" }, "check": "T8_no_dead_events" }
   ],
   "market_cases_from": "market/prospects.json: one case E-M-<company> per company, check end_state"
 }

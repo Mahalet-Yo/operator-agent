@@ -60,6 +60,8 @@ export async function runWorker(dir) {
 
   async function handle(ev) {
     const P = ev.payload || {};
+    // Test fault: FAULT_THROW_EVENT=<event type> throws once, on the first event of that type (test/worker-error.test.mjs).
+    if (process.env.FAULT_THROW_EVENT === ev.type && !state.fault_thrown) { state.fault_thrown = ev.id; save(); throw new Error(`injected fault: handler for ${ev.type} threw`); }
     switch (ev.type) {
       case 'reply.received': {
         const msg = env.mail.data.inbox.find((m) => m.id === P.message_id);
@@ -174,7 +176,17 @@ export async function runWorker(dir) {
       if (!due) break;
       if (state.handled[due.id] && !ablated('event_dedupe')) { state.queue.splice(state.queue.indexOf(due), 1); save(); trace(due, 'duplicate event ignored (already handled)', { duplicate: true }); continue; }
       state.held = false;
-      await handle(due);
+      try { await handle(due); }
+      catch (e) {
+        // Logged three ways (trace, events log, owner inbox) and set aside as a dead event: a bug in one handler must not
+        // stop the run, and the event is not retried, because a deterministic error would only repeat.
+        const err = String(e?.message || e).replace(/(?:file:\/\/\/)?(?:[A-Za-z]:)?[\\/][^\s'"]*[\\/]([^\\/\s'"]+)/g, '$1').slice(0, 300);
+        trace(due, 'error while handling this event: set aside as a dead event', { error: err, at_code: String(e?.stack || '').split('\n').slice(1, 5).map((l) => (l.match(/([\w.-]+\.m?js):(\d+)/) || []).slice(1).join(':')).filter(Boolean) });
+        log({ kind: 'error', at: state.clock, event_id: due.id, event_type: due.type, error: err });
+        env.ownerInbox({ kind: 'event_failed', at: state.clock, event_id: due.id, event_type: due.type, text: `An event (${due.type}) could not be handled and was set aside: ${err}` });
+        (state.dead_events ??= []).push({ event_id: due.id, type: due.type, at: state.clock, error: err });
+        state.held = false;
+      }
       if (state.held) break; // killed mid-event: leave it in the queue to run again after resume
       state.handled[due.id] = true; state.queue.splice(state.queue.indexOf(due), 1); save();
     }

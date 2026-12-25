@@ -51,6 +51,7 @@ Run folders are written to `%LOCALAPPDATA%\operator-agent-runs` (or `$RUNS_DIR`)
 | `RUNS_DIR` | Where run folders go |
 | `MODEL_TIMEOUT_MS`, `MODEL_THINKING=1` | Model call timeout (default 20000, then the offline reading is used); let Nemotron reason before answering (off by default) |
 | `INTERIM_FAULTS=1` | Add the four Sim Hours scenarios' faults to the sales week: late factory and mail confirmations, follow-ups rejected for good, a withdrawn discount (FAILURES.md) |
+| `FAULT_THROW_EVENT=<event type>` | Test fault: the first event of that type throws, to show the error is logged and the run goes on ([test/worker-error.test.mjs](test/worker-error.test.mjs)) |
 | `RELAY_KEY` (in `.env.simhours`), `SIMHOURS_URL`, `SIMHOURS_DIR` | The Sim Hours front door: its relay key, the Sim Hours address (default `https://simhours.10academy.org`), and where its state goes |
 
 ## Framework and models

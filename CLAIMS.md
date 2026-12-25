@@ -21,7 +21,7 @@ Each claim this submission makes, the file that backs it, and below it every gap
 | No context over budget; per-source sizes measured | [CONTEXT.md](CONTEXT.md); [evals/results/v7-context-truncation.json](evals/results/v7-context-truncation.json) |
 | The specialist split assembles 2.69× less context than one shared view | [evals/results/split-vs-single.json](evals/results/split-vs-single.json) |
 | Evals: 63 cases, pass^5 63/63 at v7; each fixed failure shown failing before | [evals/results/](evals/results/), [FAILURES.md](FAILURES.md) |
-| Policy unit tests 21/21; model-merge tests 9/9; budget and model-unavailable tests 18/18 | [test/](test/) |
+| Policy unit tests 21/21; model-merge tests 9/9; budget and model-unavailable tests 18/18; front-door tests 20/20; worker-error test 7/7 | [test/](test/) |
 | Memory snapshot each week; 425 entries at the end, 110 superseding | [memory/](memory/) |
 | No message left the sandbox: every address sent to ends in `sandbox.local`; the sandbox refused 0 | [runs/submitted/sandbox/](runs/submitted/sandbox/); eval E-R2 |
 
@@ -51,6 +51,7 @@ Each claim this submission makes, the file that backs it, and below it every gap
 16. **The Sim Hours scenarios' faults are our re-creation, written by the same hands as the agent.** `INTERIM_FAULTS=1` reproduces each scenario's mechanism (a late confirmation, a permanent send error, a withdrawn discount) in our sandbox. It does not reproduce the scenarios' release bugs, which were in components our design does not have. Three of the four cases pass on unfixed v7. Only E-I3 (silent dead letters) had a failing before-result. E-I4 has no failing before-result at all.
 17. **The submitted sales week (v7) sent 17 booking confirmations with no day or time.** The figures in RESULTS.md part 3 are from that v7 run and were not regenerated on v8. The bug is fixed in v8 (E-T7).
 18. **Only one keep-out item is checked at run time.** Each agent record lists what its context must keep out (for example `message_bodies` and `prospect_personal_details` for the lead, `sales_conversation` for delivery). The context builder checks only `other_prospects`: no other prospect's address may appear in a prospect-facing context ([src/context.js](src/context.js), lines 118–123; eval E-T2). The other items are kept out by construction, because an agent receives only the sources its recipe names (the lead sees stages, prospect ids and approval ids, never addresses or message bodies). A new source added to a recipe that carried such data would not be caught by any check.
+19. **After a restart, the Sim Hours front door cannot write to the world until a new session starts.** The world token is kept only in memory, never on disk ([src/simhours/session.js](src/simhours/session.js)). From v16 a restarted process still knows the open run, whether it was stopped, and its event count, and it refuses world writes (`no_session`) rather than acting without a token ([test/frontdoor.test.mjs](test/frontdoor.test.mjs)). Whether Sim Hours sends a new `start_session` after an operator restart is not known. The `working` status is not exercised: in phase 1 every event finishes at once.
 
 ## Note to the owner
 

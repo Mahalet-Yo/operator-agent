@@ -6,7 +6,7 @@ import { McpClient } from './mcpclient.js';
 
 let world = null;          // McpClient for the open run (the token lives only in memory, never on disk)
 const busy = new Set();    // event_ids being handled right now
-let current = null;        // run_id of the open session
+let current = state.current_run || null; // run_id of the open session; saved, so a restart still knows it (and whether it was stopped)
 
 export const modelsInUse = () => (process.env.OPERATOR_MODEL ? [process.env.OPERATOR_MODEL, 'offline-rules'] : ['offline-rules']);
 export const isStopped = (runId = current) => !!(runId && state.stopped[runId]);
@@ -14,14 +14,15 @@ export const worldClient = () => world;
 
 // Every write to the world goes through here, so the kill switch is one check.
 export async function write(tool, args, opts) {
-  if (!world) throw Object.assign(new Error('no open session'), { code: 'no_session' });
+  // After a restart the world token is gone (it is never written to disk): no write is possible until a new start_session.
+  if (!world) throw Object.assign(new Error('no open session (after a restart, the world token is not kept)'), { code: 'no_session' });
   if (isStopped()) { log('blocked.jsonl', { run_id: current, tool, why: 'stopped' }); throw Object.assign(new Error('stopped: no writes after the kill switch'), { code: 'stopped' }); }
   return world.call(tool, args, opts);
 }
 
 export async function start(a) {
   if (current && current !== a.run_id && !isStopped(current)) log('frontdoor.jsonl', { note: 'new run while another was open', previous: current, run_id: a.run_id });
-  current = a.run_id;
+  current = a.run_id; state.current_run = a.run_id;
   state.sessions[a.run_id] = {
     run_id: a.run_id, client_name: a.client_name, brief: a.brief, goal: a.goal, virtual_now: a.virtual_now,
     owner_brief_id: a.owner_brief_id, products: a.products, deadline_at: a.deadline_at,
