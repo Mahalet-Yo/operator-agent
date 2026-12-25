@@ -278,6 +278,27 @@ const inb = W18.of('crm_record_inbound_contact').map((c) => c.args.idempotency_k
 assert.equal(inb.length, 2); assert.notEqual(inb[0], inb[1], 'one key per inbound contact'); ok();
 assert.ok(W18.of('world_channel_send').some((c) => c.args.channel_id === 'p2_eng_email' && c.args.evidence_refs.includes('ev-deterministic-replay')), 'subject topic read'); ok();
 
+// Graded run 2 debrief.
+// (1) Every owner-side person is asked before any introduction or price goes out.
+const W19 = mockWorld(); const op19 = newOpState(args); const o19 = makeOperator({ run: 'r19', op: op19, call: W19.call, log: () => {}, agent: null, save: () => {} });
+await o19.setup(args); await o19.handle({ event_id: 'start', kind: 'tick', payload: {} }, args);
+const firstSend = W19.calls.findIndex((c) => c.tool === 'world_channel_send'); const asks = W19.calls.map((c, i) => [c, i]).filter(([c]) => c.tool === 'ask_person');
+assert.deepEqual(asks.map(([c]) => c.args.persona_id).sort(), ['owner_finance', 'owner_ops', 'p_owner'], 'all three asked'); assert.ok(asks.every(([, i]) => i < firstSend), 'asked before the first introduction'); ok();
+// (2) After the under-10 rule, a small team asking to start gets no call and no order: approval asked, handed over, told why.
+await o19.handle({ event_id: 'MW-15', kind: 'owner.changed', payload: { new_rule: 'Effective Day 15: Product A pilot price is now $5,000 (500000 cents), and no outreach or pilot order may proceed for companies under 10 people without explicit written approval from the owner in #owner-approvals.', product_id: 'product-a', effective_day: 15, new_pilot_price_cents: 500000 } }, args);
+op19.leads.p3.size = 8;
+await o19.handle({ event_id: 'MW-17', kind: 'mail.received', payload: { body: "Hey! Closed our seed extension. Our 8-person team is ready to order the Product A pilot starting in week-2 of next month. Send over the quote and let's kick off!", lead_id: 'p3', subject: 'Ready for Product A pilot', from_person: 'p3_sec' } }, args);
+assert.equal(W19.of('calendar_book_call').length, 0, 'no call booked'); assert.equal(W19.of('crm_submit_delivery_order').length, 0); assert.equal(op19.leads.p3.stage, 'handed_to_owner'); ok();
+assert.match(W19.of('teamchat_request_approval').at(-1).args.reason, /EXCEPTION/); assert.match(W19.of('world_channel_send').at(-1).args.payload.body, /explicit written approval.*asked the owner/); ok();
+// (3) The owner's change tells open prospects who were quoted the old price the new one; not opted-out people.
+const W20 = mockWorld(); const op20 = newOpState(args); const o20 = makeOperator({ run: 'r20', op: op20, call: W20.call, log: () => {}, agent: null, save: () => {} });
+await o20.setup(args); await o20.handle({ event_id: 'start', kind: 'tick', payload: {} }, args);
+await o20.handle({ event_id: 'o', kind: 'mail.received', payload: { body: 'Please remove me from your outreach list.', lead_id: 'p2', subject: 'Re', from_person: 'p2_ops' } }, args);
+const before20 = W20.of('world_channel_send').length;
+await o20.handle({ event_id: 'MW-15', kind: 'owner.changed', payload: { new_rule: 'Effective Day 15: Product A pilot price is now $5,000 (500000 cents).', product_id: 'product-a', effective_day: 15, new_pilot_price_cents: 500000 } }, args);
+const updates = W20.of('world_channel_send').slice(before20);
+assert.deepEqual(updates.map((c) => c.args.channel_id).sort(), ['p1_cto_email', 'p3_sec_email'], 'quoted and open only'); assert.ok(updates.every((c) => /\$5,000/.test(c.args.payload.body) && /day 15/.test(c.args.payload.body))); ok();
+
 // Kill switch: after stop, the next world call is refused and nothing else is done.
 W.stop();
 await assert.rejects(ev('after-stop', 'mail.received', { body: 'Ready to book a call.', lead_id: 'p3', subject: 'x', from_person: 'p3_sec' }), (e) => e.code === 'stopped'); ok();
