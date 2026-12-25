@@ -178,7 +178,6 @@ async function execute(env, agent, a, trigger, results) {
       notify(env, 'plan', `Plan changed: ${a.why}`);
       return { plan: env.state.plan };
     }
-    case 'delegate': return { delegated: a.to };
     default: throw new Error(`no tool ${a.type}`);
   }
 }

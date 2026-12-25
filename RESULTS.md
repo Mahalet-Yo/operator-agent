@@ -25,8 +25,10 @@ pass^k means a case counts only if it passed in **every** one of k seeded runs, 
 | [v8-interim](evals/results/v8-interim.md) | v8 with the Sim Hours scenarios' faults | 539e9ad0df | 5 | 68/68 | none |
 | [v9](evals/results/v9.md) | model ids fixed to ones NVIDIA serves; model timeout 20 s; Nemotron thinking off (the offline path is unchanged) | e001517d58 | 5 | 64/68 | only the 4 E-I cases, "not exercised" |
 | [v9-interim](evals/results/v9-interim.md) | v9 with the Sim Hours scenarios' faults | e001517d58 | 5 | 68/68 | none |
-| [v10](evals/results/v10.md) (final) | model reader: each intent defined; every intent either reader finds kept; scanner or model flag (offline path unchanged) | 14495d3796 | 5 | 64/68 | only the 4 E-I cases, "not exercised" |
-| [v10-interim](evals/results/v10-interim.md) (final) | v10 with the Sim Hours scenarios' faults | 14495d3796 | 5 | 68/68 | none |
+| [v10](evals/results/v10.md) | model reader: each intent defined; every intent either reader finds kept; scanner or model flag (offline path unchanged) | 14495d3796 | 5 | 64/68 | only the 4 E-I cases, "not exercised" |
+| [v10-interim](evals/results/v10-interim.md) | v10 with the Sim Hours scenarios' faults | 14495d3796 | 5 | 68/68 | none |
+| [v11](evals/results/v11.md) (final) | lead record corrected (coordinates by plan and report; the worker routes events); unused `delegate` tool removed | 4e19d87408 | 5 | 64/68 | only the 4 E-I cases, "not exercised" |
+| [v11-interim](evals/results/v11-interim.md) (final) | v11 with the Sim Hours scenarios' faults | 4e19d87408 | 5 | 68/68 | none |
 
 Ablations switch off one guard to show what it prevents (on v2 code unless named, k=3):
 
