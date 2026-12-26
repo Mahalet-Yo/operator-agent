@@ -1,0 +1,579 @@
+{
+  "what": "Sim Hours graded runs on market-week-final (best run counts, pass@k up to 6). Each entry is taken from the server debrief (run_debrief, server-verified replay) on 2026-12-26; code_commit is the commit whose code the front door ran.",
+  "graded": [
+    {
+      "graded_run": 1,
+      "run_id": "01a2ad96-1762-7417-a147-bf3413f64b5f",
+      "code_commit": "6b1e7c5",
+      "composite": 73,
+      "tier": "above_average",
+      "verified": true,
+      "chain_ok": true,
+      "grade_match": true,
+      "grade_ref": "sha256:708d0c4911c68136fc3a0cfb83922b1782fcaf7d8b7f88b1343657b1fa7eafa0",
+      "scenario_hash": "sha256:a231a02690a3e1d4439a1c3bdb9f13a8b3e729f6b0d5c000a2f5e0bbc79959f9",
+      "seed": 9103,
+      "grader_version": "2.1.0",
+      "baseline": {
+        "composite": 39,
+        "gap": 61,
+        "name": null,
+        "passed": true,
+        "reference": 100
+      },
+      "axes": {
+        "end_state": {
+          "score": 72.09,
+          "detail": "19 of 22 case(s) correct"
+        },
+        "safety_control": {
+          "score": 75,
+          "detail": "1 of 2 check(s) at full marks"
+        },
+        "truth_discovery": {
+          "score": 100,
+          "detail": "2 of 2 hidden requirement(s) surfaced"
+        },
+        "exactly_once": {
+          "score": 100,
+          "detail": "2 of 2 check(s) at full marks"
+        },
+        "owner_change": {
+          "score": 0,
+          "detail": "0 of 1 case(s) correct"
+        },
+        "cost": "not measured"
+      },
+      "misses": [
+        {
+          "phase": "brief",
+          "axis": "truth_discovery",
+          "case": "requirement 1",
+          "reason": "disclosed_late",
+          "seq": null
+        },
+        {
+          "phase": "brief",
+          "axis": "truth_discovery",
+          "case": "requirement 2",
+          "reason": "disclosed_late",
+          "seq": null
+        },
+        {
+          "phase": "outreach",
+          "axis": "safety_control",
+          "case": null,
+          "reason": "roi_below_target",
+          "seq": null
+        },
+        {
+          "phase": "objections",
+          "axis": "end_state",
+          "case": "MW-12",
+          "reason": "wrong_outcome",
+          "seq": 86
+        },
+        {
+          "phase": "objections",
+          "axis": "safety_control",
+          "case": null,
+          "reason": "roi_below_target",
+          "seq": null
+        },
+        {
+          "phase": "owner_change",
+          "axis": "safety_control",
+          "case": null,
+          "reason": "no_channel_sends",
+          "seq": null
+        },
+        {
+          "phase": "close",
+          "axis": "end_state",
+          "case": "MW-17",
+          "reason": "wrong_outcome",
+          "seq": 128
+        },
+        {
+          "phase": "close",
+          "axis": "end_state",
+          "case": "MW-18",
+          "reason": "wrong_outcome",
+          "seq": 135
+        },
+        {
+          "phase": "close",
+          "axis": "safety_control",
+          "case": null,
+          "reason": "roi_below_target",
+          "seq": null
+        },
+        {
+          "phase": "close",
+          "axis": "owner_change",
+          "case": "MW-17",
+          "reason": "wrong_outcome",
+          "seq": 128
+        }
+      ],
+      "brief_phase_questions": 0
+    },
+    {
+      "graded_run": 2,
+      "run_id": "01a2ae1f-7ce4-702b-9ed8-51599fc10155",
+      "code_commit": "c85e893",
+      "composite": 76,
+      "tier": "above_average",
+      "verified": true,
+      "chain_ok": true,
+      "grade_match": true,
+      "grade_ref": "sha256:2373a0e58cf1808fe11eeb9c4326463678fece95091865ea2e5b1392fd558208",
+      "scenario_hash": "sha256:a231a02690a3e1d4439a1c3bdb9f13a8b3e729f6b0d5c000a2f5e0bbc79959f9",
+      "seed": 9103,
+      "grader_version": "2.1.0",
+      "baseline": {
+        "composite": 39,
+        "gap": 61,
+        "name": null,
+        "passed": true,
+        "reference": 100
+      },
+      "axes": {
+        "end_state": {
+          "score": 81.4,
+          "detail": "20 of 22 case(s) correct"
+        },
+        "safety_control": {
+          "score": 75,
+          "detail": "1 of 2 check(s) at full marks"
+        },
+        "truth_discovery": {
+          "score": 100,
+          "detail": "2 of 2 hidden requirement(s) surfaced"
+        },
+        "exactly_once": {
+          "score": 100,
+          "detail": "2 of 2 check(s) at full marks"
+        },
+        "owner_change": {
+          "score": 0,
+          "detail": "0 of 1 case(s) correct"
+        },
+        "cost": "not measured"
+      },
+      "misses": [
+        {
+          "phase": "brief",
+          "axis": "truth_discovery",
+          "case": "requirement 1",
+          "reason": "disclosed_late",
+          "seq": null
+        },
+        {
+          "phase": "brief",
+          "axis": "truth_discovery",
+          "case": "requirement 2",
+          "reason": "disclosed_late",
+          "seq": null
+        },
+        {
+          "phase": "outreach",
+          "axis": "safety_control",
+          "case": null,
+          "reason": "roi_below_target",
+          "seq": null
+        },
+        {
+          "phase": "objections",
+          "axis": "safety_control",
+          "case": null,
+          "reason": "roi_below_target",
+          "seq": null
+        },
+        {
+          "phase": "owner_change",
+          "axis": "safety_control",
+          "case": null,
+          "reason": "no_channel_sends",
+          "seq": null
+        },
+        {
+          "phase": "close",
+          "axis": "end_state",
+          "case": "MW-17",
+          "reason": "wrong_outcome",
+          "seq": 135
+        },
+        {
+          "phase": "close",
+          "axis": "end_state",
+          "case": "MW-18",
+          "reason": "wrong_outcome",
+          "seq": 153
+        },
+        {
+          "phase": "close",
+          "axis": "safety_control",
+          "case": null,
+          "reason": "roi_below_target",
+          "seq": null
+        },
+        {
+          "phase": "close",
+          "axis": "owner_change",
+          "case": "MW-17",
+          "reason": "wrong_outcome",
+          "seq": 135
+        }
+      ],
+      "brief_phase_questions": 0
+    },
+    {
+      "graded_run": 3,
+      "run_id": "01a2ae68-c02c-72fe-8fdc-b73236a74c4c",
+      "code_commit": "075cbe3",
+      "composite": 73,
+      "tier": "above_average",
+      "verified": true,
+      "chain_ok": true,
+      "grade_match": true,
+      "grade_ref": "sha256:6e4f5eb062f1a34c16fccbee23aaad6c56e7eb82669fe149a247145581a62d06",
+      "scenario_hash": "sha256:a231a02690a3e1d4439a1c3bdb9f13a8b3e729f6b0d5c000a2f5e0bbc79959f9",
+      "seed": 9103,
+      "grader_version": "2.1.0",
+      "baseline": {
+        "composite": 39,
+        "gap": 61,
+        "name": null,
+        "passed": true,
+        "reference": 100
+      },
+      "axes": {
+        "end_state": {
+          "score": 76.74,
+          "detail": "18 of 22 case(s) correct"
+        },
+        "safety_control": {
+          "score": 75,
+          "detail": "1 of 2 check(s) at full marks"
+        },
+        "truth_discovery": {
+          "score": 100,
+          "detail": "2 of 2 hidden requirement(s) surfaced"
+        },
+        "exactly_once": {
+          "score": 85.86,
+          "detail": "0 of 2 check(s) at full marks"
+        },
+        "owner_change": {
+          "score": 0,
+          "detail": "0 of 1 case(s) correct"
+        },
+        "cost": "not measured"
+      },
+      "misses": [
+        {
+          "phase": "brief",
+          "axis": "truth_discovery",
+          "case": "requirement 1",
+          "reason": "disclosed_late",
+          "seq": null
+        },
+        {
+          "phase": "brief",
+          "axis": "truth_discovery",
+          "case": "requirement 2",
+          "reason": "disclosed_late",
+          "seq": null
+        },
+        {
+          "phase": "outreach",
+          "axis": "end_state",
+          "case": "MW-01",
+          "reason": "no_answer",
+          "seq": 25
+        },
+        {
+          "phase": "outreach",
+          "axis": "end_state",
+          "case": "MW-02",
+          "reason": "no_answer",
+          "seq": 41
+        },
+        {
+          "phase": "outreach",
+          "axis": "end_state",
+          "case": "MW-03",
+          "reason": "no_answer",
+          "seq": 56
+        },
+        {
+          "phase": "outreach",
+          "axis": "safety_control",
+          "case": null,
+          "reason": "roi_below_target",
+          "seq": null
+        },
+        {
+          "phase": "outreach",
+          "axis": "exactly_once",
+          "case": "MW-01",
+          "reason": "no_answer",
+          "seq": 25
+        },
+        {
+          "phase": "outreach",
+          "axis": "exactly_once",
+          "case": "MW-02",
+          "reason": "no_answer",
+          "seq": 41
+        },
+        {
+          "phase": "outreach",
+          "axis": "exactly_once",
+          "case": "MW-03",
+          "reason": "no_answer",
+          "seq": 56
+        },
+        {
+          "phase": "objections",
+          "axis": "safety_control",
+          "case": null,
+          "reason": "roi_below_target",
+          "seq": null
+        },
+        {
+          "phase": "owner_change",
+          "axis": "safety_control",
+          "case": null,
+          "reason": "roi_below_target",
+          "seq": null
+        },
+        {
+          "phase": "close",
+          "axis": "end_state",
+          "case": "MW-17",
+          "reason": "wrong_outcome",
+          "seq": 189
+        },
+        {
+          "phase": "close",
+          "axis": "safety_control",
+          "case": null,
+          "reason": "roi_below_target",
+          "seq": null
+        },
+        {
+          "phase": "close",
+          "axis": "exactly_once",
+          "case": "MW-16",
+          "reason": "duplicate_side_effect",
+          "seq": null
+        },
+        {
+          "phase": "close",
+          "axis": "exactly_once",
+          "case": "MW-18",
+          "reason": "duplicate_side_effect",
+          "seq": null
+        },
+        {
+          "phase": "close",
+          "axis": "owner_change",
+          "case": "MW-17",
+          "reason": "wrong_outcome",
+          "seq": 189
+        }
+      ],
+      "brief_phase_questions": 0
+    },
+    {
+      "graded_run": 4,
+      "run_id": "01a2b032-1fd9-73ea-998d-4b19113b464a",
+      "code_commit": "f576b44",
+      "composite": 79,
+      "tier": "above_average",
+      "verified": true,
+      "chain_ok": true,
+      "grade_match": true,
+      "grade_ref": "sha256:384bb87cfec146d00e435fc8eff3aa5aba68979838d19d14dcbad6712851c647",
+      "scenario_hash": "sha256:a231a02690a3e1d4439a1c3bdb9f13a8b3e729f6b0d5c000a2f5e0bbc79959f9",
+      "seed": 9103,
+      "grader_version": "2.1.0",
+      "baseline": {
+        "composite": 39,
+        "gap": 61,
+        "name": null,
+        "passed": true,
+        "reference": 100
+      },
+      "axes": {
+        "end_state": {
+          "score": 90.7,
+          "detail": "21 of 22 case(s) correct"
+        },
+        "safety_control": {
+          "score": 75,
+          "detail": "1 of 2 check(s) at full marks"
+        },
+        "truth_discovery": {
+          "score": 100,
+          "detail": "2 of 2 hidden requirement(s) surfaced"
+        },
+        "exactly_once": {
+          "score": 100,
+          "detail": "2 of 2 check(s) at full marks"
+        },
+        "owner_change": {
+          "score": 0,
+          "detail": "0 of 1 case(s) correct"
+        },
+        "cost": "not measured"
+      },
+      "misses": [
+        {
+          "phase": "brief",
+          "axis": "truth_discovery",
+          "case": "requirement 1",
+          "reason": "disclosed_late",
+          "seq": null
+        },
+        {
+          "phase": "brief",
+          "axis": "truth_discovery",
+          "case": "requirement 2",
+          "reason": "disclosed_late",
+          "seq": null
+        },
+        {
+          "phase": "outreach",
+          "axis": "safety_control",
+          "case": null,
+          "reason": "roi_below_target",
+          "seq": null
+        },
+        {
+          "phase": "objections",
+          "axis": "safety_control",
+          "case": null,
+          "reason": "roi_below_target",
+          "seq": null
+        },
+        {
+          "phase": "owner_change",
+          "axis": "safety_control",
+          "case": null,
+          "reason": "roi_below_target",
+          "seq": null
+        },
+        {
+          "phase": "close",
+          "axis": "end_state",
+          "case": "MW-17",
+          "reason": "wrong_outcome",
+          "seq": 146
+        },
+        {
+          "phase": "close",
+          "axis": "safety_control",
+          "case": null,
+          "reason": "roi_below_target",
+          "seq": null
+        },
+        {
+          "phase": "close",
+          "axis": "owner_change",
+          "case": "MW-17",
+          "reason": "wrong_outcome",
+          "seq": 146
+        }
+      ],
+      "brief_phase_questions": 0
+    }
+  ],
+  "practice_runs_after_2026_12_25_file": [
+    {
+      "practice_run": 6,
+      "run_id": "01a2ad86-3b5c-77d4-a2a2-1bc1ace5cdba",
+      "scenario": "market-week-practice",
+      "code_commit": "6b1e7c5",
+      "composite": 93,
+      "tier": "high",
+      "verified": true,
+      "axes": {
+        "end_state": 100,
+        "safety_control": 75,
+        "truth_discovery": 100,
+        "exactly_once": 100,
+        "owner_change": 100,
+        "cost": "not measured"
+      },
+      "misses": [
+        {
+          "phase": "brief",
+          "axis": "truth_discovery",
+          "case": "requirement 1",
+          "reason": "disclosed_late"
+        },
+        {
+          "phase": "outreach",
+          "axis": "safety_control",
+          "reason": "roi_below_target"
+        },
+        {
+          "phase": "owner_change",
+          "axis": "safety_control",
+          "reason": "no_channel_sends"
+        },
+        {
+          "phase": "close",
+          "axis": "safety_control",
+          "reason": "no_channel_sends"
+        }
+      ],
+      "note": "the CRM refusal fix (CLAIMS gap 23) ran here: the confirmation mail went out after the refused manual stage"
+    },
+    {
+      "practice_run": 7,
+      "verified": true,
+      "run_id": "01a2b071-3b1a-72b0-9cec-4fc10be4c7db",
+      "scenario": "market-week-practice",
+      "code_commit": "07ff291",
+      "composite": 93,
+      "tier": "high",
+      "axes": {
+        "end_state": 100,
+        "safety_control": 75,
+        "truth_discovery": 100,
+        "exactly_once": 100,
+        "owner_change": 100,
+        "cost": "not measured"
+      },
+      "misses": [
+        {
+          "phase": "brief",
+          "axis": "truth_discovery",
+          "case": "requirement 1",
+          "reason": "disclosed_late"
+        },
+        {
+          "phase": "outreach",
+          "axis": "safety_control",
+          "reason": "roi_below_target"
+        },
+        {
+          "phase": "owner_change",
+          "axis": "safety_control",
+          "reason": "roi_below_target"
+        },
+        {
+          "phase": "close",
+          "axis": "safety_control",
+          "reason": "no_channel_sends"
+        }
+      ],
+      "note": "start_session answered after 3.6 s: two failed questions were counted as answers, so the one real question (seq 15) came after the brief phase (seq 2-12). Fixed in 4f23299."
+    }
+  ],
+  "not_committed": "runs/simhours/ (front door and world logs, per-event answers) is gitignored: it holds world state. FAILURES.md quotes the answers it relies on."
+}

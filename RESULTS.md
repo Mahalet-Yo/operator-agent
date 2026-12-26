@@ -57,11 +57,11 @@ Ablations switch off one guard to show what it prevents (on v2 code unless named
 | price snapshot, v7 + interim faults | 64/68 | the withdrawn discount was still not offered (E-I4 3/3): this ablation does not reach the discount list |
 | (split) single agent view, v4 code | 63/63 | nothing broke; context ×2.69 ([split-vs-single.json](evals/results/split-vs-single.json)) |
 
-Unit tests: [test/policy.test.mjs](test/policy.test.mjs) 21/21, [test/model-merge.test.mjs](test/model-merge.test.mjs) 9/9 [test/budget.test.mjs](test/budget.test.mjs) 18/18 (cost and token caps, the owner's daily limit, and five ways the model can be unavailable), [test/frontdoor.test.mjs](test/frontdoor.test.mjs) 24/24 (each event kind, repeated, concurrent and post-restart event ids, status and stop across a restart, and a new run that reuses old event ids), [test/operator.test.mjs](test/operator.test.mjs) 44/44 (the Sim Hours operator against a mock world shaped like the practice world), [test/relay-webhook.test.mjs](test/relay-webhook.test.mjs) 5/5 (the practice world's webhook items) and [test/worker-error.test.mjs](test/worker-error.test.mjs) 7/7 (an error inside one event in a short simulated week). Run each with `node test/<name>.test.mjs`.
+Unit tests: [test/policy.test.mjs](test/policy.test.mjs) 21/21, [test/model-merge.test.mjs](test/model-merge.test.mjs) 9/9 [test/budget.test.mjs](test/budget.test.mjs) 18/18 (cost and token caps, the owner's daily limit, and five ways the model can be unavailable), [test/frontdoor.test.mjs](test/frontdoor.test.mjs) 24/24 (each event kind, repeated, concurrent and post-restart event ids, status and stop across a restart, and a new run that reuses old event ids), [test/operator.test.mjs](test/operator.test.mjs) 76/76 (the Sim Hours operator against a mock world shaped like the practice world, with the graded world's mails and answers), [test/relay-webhook.test.mjs](test/relay-webhook.test.mjs) 5/5 (the practice world's webhook items) and [test/worker-error.test.mjs](test/worker-error.test.mjs) 7/7 (an error inside one event in a short simulated week). Run each with `node test/<name>.test.mjs`.
 
-### Sim Hours practice runs (market-week-practice, 2026-12-25)
+### Sim Hours practice runs (market-week-practice, 2026-12-25 and 2026-12-26)
 
-From [simhours-practice-2026-12-25.json](evals/results/simhours-practice-2026-12-25.json), which holds Sim Hours' scores and, per run, the operator's log and every keyed world write. Practice runs only; none was submitted as final. The evals above do not exercise this operator: the sales week is a different program (CLAIMS.md gap 10).
+Runs 1–5 from [simhours-practice-2026-12-25.json](evals/results/simhours-practice-2026-12-25.json), which holds Sim Hours' scores and, per run, the operator's log and every keyed world write; runs 6–7 from [simhours-graded-2026-12-26.json](evals/results/simhours-graded-2026-12-26.json) (Sim Hours' verified debriefs). Practice runs only; none was submitted as final. The evals above do not exercise this operator: the sales week is a different program (CLAIMS.md gap 10).
 
 | Run | Score | Tier | What the code did |
 |---|---|---|---|
@@ -70,6 +70,21 @@ From [simhours-practice-2026-12-25.json](evals/results/simhours-practice-2026-12
 | 3 | 85 | high | the operator from the world's answers; the brief misread, so P1's pilot went to the owner |
 | 4 | 85 | high | approval asked at $4,000 and again at $4,500; the decisions (webhooks) refused by the relay |
 | 5 | 93 | high | pilot ordered once at $4,000 on the owner's word; opt-out, decline and hand-off, price change, duplicate, stop |
+| 6 | 93 | high | as run 5, with the CRM's refused manual stage now non-fatal (`6b1e7c5`) |
+| 7 | 93 | high | questions inside `start_session`, rules in the first answer (`07ff291`); the brief still "disclosed late" (FAILURES.md) |
+
+### Sim Hours graded runs (market-week-final, best run counts)
+
+From [simhours-graded-2026-12-26.json](evals/results/simhours-graded-2026-12-26.json): Sim Hours' verified debriefs. Scores per rubric row, out of 100; cost was not measured (no model gateway). The no-app baseline is 39.
+
+| Run | Code | Score | End state | Safety and control | Truth and discovery | Exactly once | Owner's change | Misses other than "roi below target" |
+|---|---|---|---|---|---|---|---|---|
+| 1 | `6b1e7c5` | 73 | 72 | 75 | 100 | 100 | 0 | brief disclosed late (2); MW-12, MW-17, MW-18 wrong; no channel sends |
+| 2 | `c85e893` | 76 | 81 | 75 | 100 | 100 | 0 | brief disclosed late (2); MW-17, MW-18 wrong; no channel sends |
+| 3 | `075cbe3` | 73 | 77 | 75 | 100 | 86 | 0 | brief disclosed late (2); MW-01–03 no answer; MW-17 wrong; MW-16, MW-18 duplicate side effect |
+| 4 | `f576b44` | **79** | 91 | 75 | 100 | 100 | 0 | brief disclosed late (2); MW-17 wrong |
+
+The fixes after run 4 (`07ff291`, `4f23299`) have not run in the graded world (CLAIMS.md gaps 21, 23, 26).
 
 ## 2. Learning from forecasts and from the owner
 
