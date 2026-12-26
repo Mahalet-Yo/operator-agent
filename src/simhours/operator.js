@@ -172,7 +172,10 @@ export function makeOperator({ run, op, call, log, agent, save }) {
     // One at a time, up to 60 s each, one retry (graded run 3: three questions at once each hit the 30 s timeout, and
     // six retries of each piled 21 questions on the world for 3.5 minutes while the run's first events waited).
     const answers = [];
-    for (const id of people) { answers.push(await tryRead('ask_person', { persona_id: id, question: qOf(id) }, { retries: 1, timeoutMs: 60000 })); op.answered = (op.answered || 0) + 1; }
+    // op.answered counts real answers only (practice run 2026-12-26: two failed questions were counted, start_session
+    // answered, and the one real question came after the brief phase); op.asked_all marks that every question was tried.
+    for (const id of people) { const r = await tryRead('ask_person', { persona_id: id, question: qOf(id) }, { retries: 1, timeoutMs: 60000 }); answers.push(r); if (r) op.answered = (op.answered || 0) + 1; }
+    op.asked_all = true;
     for (const [i, id] of people.entries()) {
       const q = qOf(id); const a = answers[i];
       if (!a) continue;

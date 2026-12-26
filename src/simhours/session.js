@@ -58,8 +58,8 @@ export async function start(a) {
     // the first two owner-side people (ops, finance; about 20 s each) have answered; the rest goes on in the background.
     const op = state.sessions[a.run_id].op; const t0 = Date.now(); const waitMs = Number(process.env.START_WAIT_MS || 50000);
     let settled = false; ready.finally(() => { settled = true; });
-    while (!settled && (op.answered || 0) < 2 && Date.now() - t0 < waitMs) await new Promise((r) => setTimeout(r, 250));
-    log('frontdoor.jsonl', { run_id: a.run_id, start_waited_ms: Date.now() - t0, answered: op.answered || 0 });
+    while (!settled && !op.asked_all && (op.answered || 0) < 2 && Date.now() - t0 < waitMs) await new Promise((r) => setTimeout(r, 250));
+    log('frontdoor.jsonl', { run_id: a.run_id, start_waited_ms: Date.now() - t0, answered: op.answered || 0, asked_all: !!op.asked_all });
   } else {
     world = null;
     log('errors.jsonl', { where: 'start_session', run_id: a.run_id, error: 'no world url or token' });
