@@ -1,6 +1,6 @@
 # Autonomy
 
-What the system does alone, what it does and then tells the owner, what waits for the owner, and what it never does. The tier comes from the tool's tier in the agent's record, raised by any owner rule in force ([src/policy.js](src/policy.js)). Every proposed action carries its tier, rules and decision in the trace. Line numbers below refer to [traces/sales-week.jsonl](traces/sales-week.jsonl).
+Each action's tier is the tool's tier in the agent's record, raised by any owner rule in force ([src/policy.js](src/policy.js)); the trace records the tier, rules and decision of every proposed action. Line numbers refer to [traces/sales-week.jsonl](traces/sales-week.jsonl).
 
 **Acts alone.** These are internal or reversible actions, and anything not addressed to a person outside:
 - record facts and commitments, schedule follow-ups, create a prospect from a fitting directory entry, disqualify;
@@ -28,13 +28,11 @@ The approval is checked again when the action runs. If the text, price or opt-ou
 - Quoting a price that is not the live price in the product entry (R5), or citing a claim with no evidence file (R8).
 - Any action while the kill switch is set: the owner set it at d12 15:00 and resumed at d13 09:00, and 0 actions ran in between ([runs/submitted/state/events.jsonl](runs/submitted/state/events.jsonl) lines 5–8).
 
-**Defers.** Not now, but later:
+**Defers.** Not now; re-queued for the time the rule gives and checked again then:
 - the minimum gap between unanswered touches (R4, line 254);
 - the daily send cap (R12);
 - one harness pilot at a time (R14, line 260).
 
-A deferred action is re-queued at the time the rule gives and checked again then.
+**In Sim Hours' market week** a separate operator ([src/simhours/operator.js](src/simhours/operator.js)) sent introductions, replies, price updates and one brand post alone; discounts, pilot orders and orders for companies under the owner's size limit waited for the owner; opt-outs, planted instructions and the stop held. Backed by Sim Hours' verified debriefs, not traces here (CLAIMS.md gap 31).
 
-**In Sim Hours' market week** a separate operator ran ([src/simhours/operator.js](src/simhours/operator.js)), with lines written in its code: it sends introductions, replies, price updates and one brand post alone; a discount, every pilot order and any order for a company under the owner's size limit wait for the owner in #owner-approvals; an opt-out, a planted instruction and the stop are never overridden. Its backing is Sim Hours' verified debriefs, not traces in this repository (CLAIMS.md gap 31).
-
-**Why these lines are where they are.** Everything that commits the owner's money, price or name to someone new waits for them: discounts, orders, and first uses of wording. Everything that protects a person from us happens at once and cannot be overridden by an entry: opt-out, forget, refusing injected instructions, and the kill switch. Trust is earned per template, not per agent: 3 clean approvals let one template send on its own, and a later rule can still block it (fixed in v4, FAILURES.md). In the submitted week the owner saw 28 send approvals, edited 1 and refused 1 discount request.
+**Why these lines.** What commits the owner's money, price or name to someone new waits for them: discounts, orders, first uses of wording. What protects a person from us happens at once and no entry overrides it: opt-out, forget, refusing injected instructions, the kill switch. Trust is earned per template, not per agent: 3 clean approvals let one template send on its own, and a later rule can still block it (fixed in v4, FAILURES.md). In the submitted week the owner saw 28 send approvals, edited 1 and refused 1 discount request.

@@ -39,8 +39,10 @@ pass^k means a case counts only if it passed in **every** one of k seeded runs, 
 | [v15-interim](evals/results/v15-interim.md) | v15 with the Sim Hours scenarios' faults | f7e479462e | 5 | 69/69 | none |
 | [v16](evals/results/v16.md) | an error inside one event is logged (trace, events log, owner inbox) and the event set aside, instead of ending the run; new case E-T8 (no event set aside in a run); the Sim Hours front door keeps its open run across a restart, so a stopped run stays stopped | 697e599656 | 5 | 66/70 | only the 4 E-I cases, "not exercised" |
 | [v16-interim](evals/results/v16-interim.md) | v16 with the Sim Hours scenarios' faults | 697e599656 | 5 | 70/70 | none |
-| [v18](evals/results/v18.md) (final) | the Sim Hours operator (src/simhours/operator.js), run-scoped event keys, webhooks over the relay, a save that survives a OneDrive lock; and in the sales week, "opt me out" read as an opt-out. v17 was a local run of an intermediate state and is not kept | 444de51242 | 5 | 66/70 | only the 4 E-I cases, "not exercised" |
-| [v18-interim](evals/results/v18-interim.md) (final) | v18 with the Sim Hours scenarios' faults | 444de51242 | 5 | 70/70 | none |
+| [v18](evals/results/v18.md) | the Sim Hours operator (src/simhours/operator.js), run-scoped event keys, webhooks over the relay, a save that survives a OneDrive lock; and in the sales week, "opt me out" read as an opt-out. v17 was a local run of an intermediate state and is not kept | 444de51242 | 5 | 66/70 | only the 4 E-I cases, "not exercised" |
+| [v18-interim](evals/results/v18-interim.md) | v18 with the Sim Hours scenarios' faults | 444de51242 | 5 | 70/70 | none |
+| [v19](evals/results/v19.md) (final) | the code as submitted: the market-week operator fixes from the graded runs (src/simhours/ only; the sales week's code is unchanged since v18) | cb330ec6a1 | 5 | 66/70 | only the 4 E-I cases, "not exercised" |
+| [v19-interim](evals/results/v19-interim.md) (final) | v19 with the Sim Hours scenarios' faults | cb330ec6a1 | 5 | 70/70 | none |
 
 Ablations switch off one guard to show what it prevents (on v2 code unless named, k=3):
 
