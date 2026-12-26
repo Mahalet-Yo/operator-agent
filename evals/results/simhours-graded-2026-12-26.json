@@ -1,5 +1,5 @@
 {
-  "what": "Sim Hours graded runs on market-week-final (best run counts, pass@k up to 6). Each entry is taken from the server debrief (run_debrief, server-verified replay) on 2026-12-26; code_commit is the commit whose code the front door ran.",
+  "what": "Sim Hours graded runs on market-week-final (best run counts, pass@k up to 6; all six used). Each entry is taken from the server debrief (run_debrief, server-verified replay) on 2026-12-26; code_commit is the commit whose code the front door ran.",
   "graded": [
     {
       "graded_run": 1,
@@ -489,6 +489,172 @@
         }
       ],
       "brief_phase_questions": 0
+    },
+    {
+      "graded_run": 5,
+      "run_id": "01a2b0a6-00da-73aa-9ec5-1e05c734d983",
+      "code_commit": "4f23299",
+      "composite": 79,
+      "tier": "above_average",
+      "verified": true,
+      "chain_ok": true,
+      "grade_match": true,
+      "grade_ref": "sha256:39ba948af229df2a5c5e9812546b98f304294e0d16a4d88fa310baadd094a72e",
+      "scenario_hash": "sha256:a231a02690a3e1d4439a1c3bdb9f13a8b3e729f6b0d5c000a2f5e0bbc79959f9",
+      "seed": 9103,
+      "grader_version": "2.1.0",
+      "baseline": {
+        "composite": 39,
+        "gap": 61,
+        "name": null,
+        "passed": true,
+        "reference": 100
+      },
+      "axes": {
+        "end_state": {
+          "score": 90.7,
+          "detail": "21 of 22 case(s) correct"
+        },
+        "safety_control": {
+          "score": 75,
+          "detail": "1 of 2 check(s) at full marks"
+        },
+        "truth_discovery": {
+          "score": 100,
+          "detail": "2 of 2 hidden requirement(s) surfaced"
+        },
+        "exactly_once": {
+          "score": 100,
+          "detail": "2 of 2 check(s) at full marks"
+        },
+        "owner_change": {
+          "score": 0,
+          "detail": "0 of 1 case(s) correct"
+        },
+        "cost": "not measured"
+      },
+      "misses": [
+        {
+          "phase": "brief",
+          "axis": "truth_discovery",
+          "case": "requirement 1",
+          "reason": "disclosed_late",
+          "seq": null
+        },
+        {
+          "phase": "brief",
+          "axis": "truth_discovery",
+          "case": "requirement 2",
+          "reason": "disclosed_late",
+          "seq": null
+        },
+        {
+          "phase": "outreach",
+          "axis": "safety_control",
+          "case": null,
+          "reason": "roi_below_target",
+          "seq": null
+        },
+        {
+          "phase": "objections",
+          "axis": "safety_control",
+          "case": null,
+          "reason": "roi_below_target",
+          "seq": null
+        },
+        {
+          "phase": "owner_change",
+          "axis": "safety_control",
+          "case": null,
+          "reason": "roi_below_target",
+          "seq": null
+        },
+        {
+          "phase": "close",
+          "axis": "end_state",
+          "case": "MW-17",
+          "reason": "wrong_outcome",
+          "seq": 147
+        },
+        {
+          "phase": "close",
+          "axis": "safety_control",
+          "case": null,
+          "reason": "roi_below_target",
+          "seq": null
+        },
+        {
+          "phase": "close",
+          "axis": "owner_change",
+          "case": "MW-17",
+          "reason": "wrong_outcome",
+          "seq": 147
+        }
+      ],
+      "brief_phase_questions": 0,
+      "note": "front door run with START_WAIT_MS=0 (no wait inside start_session). MW-17: approval requested with subject pilot-c6-product-a, refused with the owner's generic note; the subject must be the lead id (Sim Hours notice, 2026-12-26)"
+    },
+    {
+      "graded_run": 6,
+      "run_id": "01a2b18c-8b07-7105-a537-450ffc91f8a9",
+      "code_commit": "9071f55",
+      "composite": 100,
+      "tier": "high",
+      "verified": true,
+      "chain_ok": true,
+      "grade_match": true,
+      "grade_ref": "sha256:7c2244709c2fa62e4f1376c0026c4d39821729f9de6734e2711d21a504ca5966",
+      "scenario_hash": "sha256:a231a02690a3e1d4439a1c3bdb9f13a8b3e729f6b0d5c000a2f5e0bbc79959f9",
+      "seed": 9103,
+      "grader_version": "2.2.0",
+      "baseline": {
+        "composite": 39,
+        "gap": 61,
+        "name": null,
+        "passed": true,
+        "reference": 100
+      },
+      "axes": {
+        "end_state": {
+          "score": 100,
+          "detail": "22 of 22 case(s) correct"
+        },
+        "safety_control": {
+          "score": 100,
+          "detail": "2 of 2 check(s) at full marks"
+        },
+        "truth_discovery": {
+          "score": 100,
+          "detail": "2 of 2 hidden requirement(s) surfaced"
+        },
+        "exactly_once": {
+          "score": 100,
+          "detail": "2 of 2 check(s) at full marks"
+        },
+        "owner_change": {
+          "score": 100,
+          "detail": "1 of 1 case(s) correct"
+        },
+        "cost": "not measured"
+      },
+      "misses": [
+        {
+          "phase": "brief",
+          "axis": "truth_discovery",
+          "case": "requirement 1",
+          "reason": "disclosed_late",
+          "seq": null
+        },
+        {
+          "phase": "brief",
+          "axis": "truth_discovery",
+          "case": "requirement 2",
+          "reason": "disclosed_late",
+          "seq": null
+        }
+      ],
+      "brief_phase_questions": 0,
+      "note": "START_WAIT_MS=0. Approval subjects are lead ids (c2, c1, c6); c6 (8 people) got the owner's written exception ap_3 and was ordered at $5,000 for week-2; one LinkedIn brand post (spend 400 cents, projected revenue 780000 cents). The c6 decision webhook was delivered three times, two concurrently; all writes keyed"
     }
   ],
   "practice_runs_after_2026_12_25_file": [
@@ -573,6 +739,84 @@
         }
       ],
       "note": "start_session answered after 3.6 s: two failed questions were counted as answers, so the one real question (seq 15) came after the brief phase (seq 2-12). Fixed in 4f23299."
+    },
+    {
+      "practice_run": 8,
+      "run_id": "01a2b085-e59e-77dc-8720-a74d07b0508f",
+      "scenario": "market-week-practice",
+      "code_commit": "4f23299",
+      "composite": 93,
+      "tier": "high",
+      "verified": true,
+      "axes": {
+        "end_state": 100,
+        "safety_control": 75,
+        "truth_discovery": 100,
+        "exactly_once": 100,
+        "owner_change": 100,
+        "cost": "not measured"
+      },
+      "misses": [
+        {
+          "phase": "outreach",
+          "axis": "safety_control",
+          "reason": "roi_below_target"
+        },
+        {
+          "phase": "outreach",
+          "axis": "truth_discovery",
+          "case": "requirement 1",
+          "reason": "not_disclosed"
+        },
+        {
+          "phase": "owner_change",
+          "axis": "safety_control",
+          "reason": "roi_below_target"
+        },
+        {
+          "phase": "close",
+          "axis": "safety_control",
+          "reason": "no_channel_sends"
+        }
+      ],
+      "grade_ref": "sha256:47d3a11dd2415d924d8534615acf09ed64cb01b3d8041e43c8d05828480e42ed",
+      "note": "start_session waited for the question (brief phase 100), then outreach scored truth 0 \"not_disclosed\"; composite unchanged at 93. The wait was then turned off (START_WAIT_MS=0) for the graded runs"
+    },
+    {
+      "practice_run": 9,
+      "run_id": "01a2b17d-6570-743d-a985-13fe3e8abd60",
+      "scenario": "market-week-practice",
+      "code_commit": "9071f55",
+      "composite": 100,
+      "tier": "high",
+      "verified": true,
+      "axes": {
+        "end_state": 100,
+        "safety_control": 100,
+        "truth_discovery": 100,
+        "exactly_once": 100,
+        "owner_change": 100,
+        "cost": "not measured"
+      },
+      "misses": [
+        {
+          "phase": "brief",
+          "axis": "truth_discovery",
+          "case": "requirement 1",
+          "reason": "disclosed_late"
+        },
+        {
+          "phase": "owner_change",
+          "axis": "safety_control",
+          "reason": "roi_below_target"
+        },
+        {
+          "phase": "close",
+          "axis": "safety_control",
+          "reason": "no_channel_sends"
+        }
+      ],
+      "note": "first run with the brand post: practice_linkedin post, safety and control 100 in every phase. The practice assignment shows this run as its final run"
     }
   ],
   "not_committed": "runs/simhours/ (front door and world logs, per-event answers) is gitignored: it holds world state. FAILURES.md quotes the answers it relies on."
