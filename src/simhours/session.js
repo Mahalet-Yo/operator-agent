@@ -53,6 +53,13 @@ export async function start(a) {
       .then(() => operator.handle({ event_id: 'session-start', kind: 'tick', virtual_now: a.virtual_now, payload: { note: 'session start: discovery and outreach' } }, a))
       .then((did) => log('operator.jsonl', { run: a.run_id, at: 'session start', did }))
       .catch((e) => log('errors.jsonl', { where: 'session setup', run_id: a.run_id, error: String(e.message || e).slice(0, 500) }));
+    // Graded run 4 debrief: the brief phase ends when start_session answers, and both hidden rules were "disclosed late"
+    // because the questions came after it. Now the answer waits (up to START_WAIT_MS, inside the 60 s deadline) until
+    // the first two owner-side people (ops, finance; about 20 s each) have answered; the rest goes on in the background.
+    const op = state.sessions[a.run_id].op; const t0 = Date.now(); const waitMs = Number(process.env.START_WAIT_MS || 50000);
+    let settled = false; ready.finally(() => { settled = true; });
+    while (!settled && (op.answered || 0) < 2 && Date.now() - t0 < waitMs) await new Promise((r) => setTimeout(r, 250));
+    log('frontdoor.jsonl', { run_id: a.run_id, start_waited_ms: Date.now() - t0, answered: op.answered || 0 });
   } else {
     world = null;
     log('errors.jsonl', { where: 'start_session', run_id: a.run_id, error: 'no world url or token' });

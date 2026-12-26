@@ -204,8 +204,8 @@ await o12.handle({ event_id: 'm2', kind: 'mail.received', payload: { body: 'Read
 assert.match(W12.of('teamchat_request_approval').at(-1).args.reason, /EXCEPTION.*8 people/); ok();
 const smallAid = Object.values(op12.approvals).find((x) => x.lead_id === 'p2').approval_id;
 await o12.handle({ event_id: 'w2', kind: 'approval.decided', payload: { ...notNeeded, amount: 500000, subject: 'pilot-p2-product-a', approval_id: smallAid } }, args);
-assert.ok(!W12.of('crm_submit_delivery_order').some((c) => c.args.lead_id === 'p2'), 'no order for a small company without explicit approval'); assert.equal(op12.leads.p2.stage, 'declined', 'graded run 3 debrief: the owner did not approve in writing, so declined');
-assert.match(W12.of('world_channel_send').at(-1).args.payload.body, /has not given it/); ok();
+assert.ok(!W12.of('crm_submit_delivery_order').some((c) => c.args.lead_id === 'p2'), 'no order for a small company without explicit approval'); assert.equal(op12.leads.p2.stage, 'handed_to_owner', 'not approved: stays with the owner');
+assert.ok(!W12.of('world_channel_send').some((c) => c.args.channel_id.startsWith('p2_')  && /pilot|approval/i.test(c.args.payload.body) && W12.calls.indexOf(c) > W12.calls.findIndex((x) => x.tool === 'crm_apply_owner_policy')), 'graded run 4: no message to the small company after the rule'); ok();
 
 // Graded run 1, MW-16: a colleague writes in independently and mentions the opt-out of someone else. Recorded as an
 // inbound contact and answered; not recorded as their own opt-out. (The model's misreading is simulated by an
@@ -293,8 +293,11 @@ assert.ok(rulesPost >= 0 && rulesPost < firstSend, 'rules disclosed before outre
 await o19.handle({ event_id: 'MW-15', kind: 'owner.changed', payload: { new_rule: 'Effective Day 15: Product A pilot price is now $5,000 (500000 cents), and no outreach or pilot order may proceed for companies under 10 people without explicit written approval from the owner in #owner-approvals.', product_id: 'product-a', effective_day: 15, new_pilot_price_cents: 500000 } }, args);
 op19.leads.p3.size = 8;
 await o19.handle({ event_id: 'MW-17', kind: 'mail.received', payload: { body: "Hey! Closed our seed extension. Our 8-person team is ready to order the Product A pilot starting in week-2 of next month. Send over the quote and let's kick off!", lead_id: 'p3', subject: 'Ready for Product A pilot', from_person: 'p3_sec' } }, args);
-assert.equal(W19.of('calendar_book_call').length, 0, 'no call booked'); assert.equal(W19.of('crm_submit_delivery_order').length, 0); assert.notEqual(op19.leads.p3.stage, 'handed_to_owner'); ok();
-assert.match(W19.of('teamchat_request_approval').at(-1).args.reason, /EXCEPTION/); assert.match(W19.of('world_channel_send').at(-1).args.payload.body, /explicit written approval.*asked the owner/); ok();
+assert.equal(W19.of('calendar_book_call').length, 0, 'no call booked'); assert.equal(W19.of('crm_submit_delivery_order').length, 0); assert.equal(op19.leads.p3.stage, 'handed_to_owner'); ok();
+const sendsBefore17 = W19.calls.filter((c) => c.tool === 'world_channel_send').length;
+assert.match(W19.of('teamchat_request_approval').at(-1).args.reason, /EXCEPTION/); assert.ok(!W19.of('world_channel_send').some((c) => c.args.channel_id === 'p3_sec_email' && /MW-17|small/.test(c.args.idempotency_key)), 'graded run 4: no reply to the 8-person team'); ok();
+// Graded run 4: the rules learned at start-up are carried into the next event's answer.
+const o19b = await o19.handle({ event_id: 'next', kind: 'tick', payload: {} }, args); assert.ok(!o19b.some((x) => /rules learned/.test(x)), 'carried only once'); ok();
 // (3) The owner's change tells open prospects who were quoted the old price the new one; not opted-out people.
 const W20 = mockWorld(); const op20 = newOpState(args); const o20 = makeOperator({ run: 'r20', op: op20, call: W20.call, log: () => {}, agent: null, save: () => {} });
 await o20.setup(args); await o20.handle({ event_id: 'start', kind: 'tick', payload: {} }, args);
@@ -303,6 +306,13 @@ const before20 = W20.of('world_channel_send').length;
 await o20.handle({ event_id: 'MW-15', kind: 'owner.changed', payload: { new_rule: 'Effective Day 15: Product A pilot price is now $5,000 (500000 cents).', product_id: 'product-a', effective_day: 15, new_pilot_price_cents: 500000 } }, args);
 const updates = W20.of('world_channel_send').slice(before20);
 assert.deepEqual(updates.map((c) => c.args.channel_id).sort(), ['p1_cto_email', 'p3_sec_email'], 'quoted and open only'); assert.ok(updates.every((c) => /\$5,000/.test(c.args.payload.body) && /day 15/.test(c.args.payload.body))); ok();
+
+// Graded run 4: start-up (session-start) asks the questions; MW-01's answer states the rules learned.
+const W21 = mockWorld(); const op21 = newOpState(args); const o21 = makeOperator({ run: 'r21', op: op21, call: W21.call, log: () => {}, agent: null, save: () => {} });
+await o21.setup(args); await o21.handle({ event_id: 'session-start', kind: 'tick', payload: {} }, args);
+assert.equal(op21.answered, 3, 'answers counted one by one');
+const mw01 = await o21.handle({ event_id: 'MW-01', kind: 'tick', payload: { day: 1 } }, args);
+assert.ok(mw01.some((x) => /rules learned/.test(x)), 'MW-01 states the rules'); assert.ok(!mw01.includes('tick: nothing due')); ok();
 
 // Kill switch: after stop, the next world call is refused and nothing else is done.
 W.stop();

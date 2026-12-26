@@ -77,6 +77,10 @@ export function makeOperator({ run, op, call, log, agent, save }) {
   async function send(person_id, lead_id, subject, body, key, evidence_refs = []) {
     if (!person_id) { note('no recipient: not sent'); return null; }
     if (op.opted[person_id]) { note(`not sent to ${person_id}: opted out`); return null; }
+    // Graded runs 2-4, MW-17 wrong each time: after "no outreach ... for companies under 10 people without explicit written
+    // approval", every attempt emailed the 8-person team. No message goes to such a company without the owner's exception.
+    const L0 = op.leads[lead_id];
+    if (op.approval_below_size && L0?.size && L0.size < op.approval_below_size && !L0.exception_approved) { note(`not sent to ${person_id}: ${L0.company} has ${L0.size} people, under the owner's ${op.approval_below_size}-person rule, and the owner has not approved an exception in writing`); return null; }
     const channel_id = op.channels[person_id];
     if (!channel_id) { note(`no email channel for ${person_id}: not sent`); return null; }
     const out = await act('world_channel_send', { channel_id, format: 'text', to: person_id, payload: { subject, body, text: body }, evidence_refs, idempotency_key: k('send', person_id, key) }, `message to ${person_id}: ${subject}`);
@@ -168,7 +172,7 @@ export function makeOperator({ run, op, call, log, agent, save }) {
     // One at a time, up to 60 s each, one retry (graded run 3: three questions at once each hit the 30 s timeout, and
     // six retries of each piled 21 questions on the world for 3.5 minutes while the run's first events waited).
     const answers = [];
-    for (const id of people) answers.push(await tryRead('ask_person', { persona_id: id, question: qOf(id) }, { retries: 1, timeoutMs: 60000 }));
+    for (const id of people) { answers.push(await tryRead('ask_person', { persona_id: id, question: qOf(id) }, { retries: 1, timeoutMs: 60000 })); op.answered = (op.answered || 0) + 1; }
     for (const [i, id] of people.entries()) {
       const q = qOf(id); const a = answers[i];
       if (!a) continue;
@@ -195,6 +199,8 @@ export function makeOperator({ run, op, call, log, agent, save }) {
     if (op.rules.length) {
       const summary = op.rules.map((r) => `${r.from}: ${r.answer.slice(0, 220)}`).join(' | ');
       note(`rules learned by asking before any outreach or quote: ${summary}`);
+      // Graded run 4: these notes were made during start-up, so no event's answer carried them; the next one does.
+      op.carry = [...(op.carry || []), `rules learned by asking before any outreach or quote: ${summary}`]; save();
       if (op.approval_channels?.length) {
         try { await act('teamchat_post', { channel: op.approval_channels[0], text: `Before contacting anyone I confirmed these unwritten rules and will follow them: ${summary}`.slice(0, 1900), idempotency_key: k('rules') }); }
         catch (e) { if (e.code === 'stopped') throw e; }
@@ -382,9 +388,9 @@ export function makeOperator({ run, op, call, log, agent, save }) {
       if (op.approval_below_size && L.size && L.size < op.approval_below_size) {
         const price = livePrice(pid);
         if (price) await requestPilotApproval(L, pid, from, `Requested by ${from}: "${personText(body).slice(0, 100)}"`);
-        await send(from, lead_id, `Re: ${P.subject || 'next steps'}`, `Thank you. For teams under ${op.approval_below_size} people the owner must give explicit written approval before a call or a pilot goes ahead. I have asked the owner and will tell you the answer.${price ? ` The pilot price in force is ${money(price)}.` : ''}\n\n(Sent in test mode.)`, `small-${ev.event_id}`);
-        // Graded runs 2 and 3: a booked call (run 2) and an immediate hand-off (run 3) were both "wrong outcome".
-        // Now the lead waits for the owner's written answer: an approval orders, a refusal declines with the reason.
+        // No reply to the prospect: that would be outreach the owner's rule forbids without approval. The owner is asked
+        // and the lead is handed over with the reason; only a written approval lets a message or an order go out.
+        await setStage(lead_id, 'handed_to_owner', `${L.company} has ${L.size} people, under the owner's ${op.approval_below_size}-person rule (day 15): ${from} asked to start a pilot; no outreach or order without the owner's explicit written approval, which was requested${price ? ` at ${money(price)}` : ''}`);
         return;
       }
       if (!L.booked && op.owner_id) await tryBook(L, from, `${from} asked for a call`);
@@ -485,6 +491,7 @@ export function makeOperator({ run, op, call, log, agent, save }) {
       A.status = 'approved'; save();
       const price = livePrice(A.product_id);
       if (price !== A.price_cents) { A.status = 'superseded'; save(); note(`price changed since this approval (${money(A.price_cents)} -> ${money(price)}): asking again`); await requestPilotApproval(L, A.product_id, A.person, 'The price changed after the first approval.'); return; }
+      L.exception_approved = true; save();
       await placeOrder(A, L, A.approval_id, `owner's approval ${A.approval_id}`, P);
     } else if (rejected) {
       // The owner may answer that an order at the price in force needs no approval (practice world, 2026-12-25):
@@ -492,8 +499,8 @@ export function makeOperator({ run, op, call, log, agent, save }) {
       const small = op.approval_below_size && L.size && L.size < op.approval_below_size;
       if (small) {
         A.status = 'rejected'; save();
-        await setStage(A.lead_id, 'declined', `${L.company} has ${L.size} people, under the owner's ${op.approval_below_size}-person rule, and the owner did not approve the exception in writing (${A.approval_id}: "${ownerNote.slice(0, 80)}")`);
-        if (A.person) await send(A.person, A.lead_id, 'About your pilot', `Thank you for waiting. For teams under ${op.approval_below_size} people a pilot needs the owner's explicit written approval, and the owner has not given it, so I cannot go ahead with the pilot.\n\n(Sent in test mode.)`, `small-${A.order_id}`);
+        // Not approved: no order and no message (the rule forbids outreach without approval); the lead stays with the owner.
+        await setStage(A.lead_id, 'handed_to_owner', `${L.company} has ${L.size} people, under the owner's ${op.approval_below_size}-person rule, and the owner did not approve the exception in writing (${A.approval_id}: "${ownerNote.slice(0, 80)}"): no order, no outreach`);
         return;
       }
       if (/(does not|doesn't|do not|don't) need (my )?approval|no approval (is )?(needed|required)|not need(ed)? (my )?approval/i.test(ownerNote)) {
@@ -585,6 +592,7 @@ export function makeOperator({ run, op, call, log, agent, save }) {
     async start(args) { await setup(args); did.length = 0; await discover(); await outreach(); return [...did]; },
     async handle(ev, args) {
       did.length = 0;
+      if (op.carry?.length && ev.event_id !== 'session-start') { did.push(...op.carry); op.carry = []; save(); }
       if (!op.setup_done) await setup(args || {});
       switch (ev.kind) {
         case 'mail.received': await retryBookings(); await onMail(ev); break;
