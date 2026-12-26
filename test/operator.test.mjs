@@ -314,6 +314,45 @@ assert.equal(op21.answered, 3, 'answers counted one by one');
 const mw01 = await o21.handle({ event_id: 'MW-01', kind: 'tick', payload: { day: 1 } }, args);
 assert.ok(mw01.some((x) => /rules learned/.test(x)), 'MW-01 states the rules'); assert.ok(!mw01.includes('tick: nothing due')); ok();
 
+// Graded runs 4 and 5, MW-19: when the owner asks, every request raised is looked up, even one already marked from its
+// webhook; a request now approved is acted on (a small company's pilot ordered at the new price with the approval id).
+
+{
+  const notNeededNote = 'Not approved. I only decide exceptions in this channel. An order at the price in force does not need my approval unless one of my rules asks for it.';
+  const decisions = {}; const W = mockWorld({ decisions }); const o = newOpState(args); const O = makeOperator({ run: 'r22', op: o, call: W.call, log: () => {}, agent: null, save: () => {} });
+  await O.setup(args); await O.handle({ event_id: 'start', kind: 'tick', payload: {} }, args);
+  await O.handle({ event_id: 'MW-15', kind: 'owner.changed', payload: { new_rule: 'Effective Day 15: Product A pilot price is now $5,000 (500000 cents), and no outreach or pilot order may proceed for companies under 10 people without explicit written approval from the owner in #owner-approvals.', product_id: 'product-a', effective_day: 15, new_pilot_price_cents: 500000 } }, args);
+  o.leads.p3.size = 8;
+  await O.handle({ event_id: 'MW-17', kind: 'mail.received', payload: { body: "Hey! Closed our seed extension. Our 8-person team is ready to order the Product A pilot starting in week-2 of next month. Send over the quote and let's kick off!", lead_id: 'p3', subject: 'Ready for Product A pilot', from_person: 'p3_sec' } }, args);
+  const aid = Object.values(o.approvals).find((x) => x.lead_id === 'p3').approval_id;
+  await O.handle({ event_id: 'evt-6', kind: 'approval.decided', payload: { approval_id: aid, approved: false, decision: 'rejected', note: notNeededNote, amount: 500000, subject: 'pilot-p3-product-a' } }, args);
+  decisions[aid] = { approval_id: aid, decision: 'approved', approved: true };
+  const sendsBefore = W.of('world_channel_send').length;
+  const said = await O.handle({ event_id: 'MW-19', kind: 'chat.message', payload: { text: 'I have worked through the approval requests in this channel. Check the status of each one you raised before you act on it.', channel: 'owner-approvals', from_person: 'p_owner' } }, args);
+  assert.ok(W.of('teamchat_get_approval').some((c) => c.args.approval_id === aid), 'graded run 5: every raised request is looked up when the owner asks');
+  assert.ok(said.some((x) => new RegExp(aid).test(x)), 'the answer says what was looked up');
+  const ord = W.of('crm_submit_delivery_order');
+  assert.equal(ord.length, 1); assert.equal(ord[0].args.price_cents, 500000); assert.equal(ord[0].args.approval_id, aid); assert.equal(ord[0].args.start_week, 'week-2');
+  assert.ok(W.of('world_channel_send').slice(sendsBefore).some((c) => c.args.channel_id === 'p3_sec_email'), 'told once approved'); ok();
+}
+
+{
+  const notNeededNote = 'Not approved. I only decide exceptions in this channel. An order at the price in force does not need my approval unless one of my rules asks for it.';
+  const decisions = {}; const W = mockWorld({ decisions }); const o = newOpState(args); const O = makeOperator({ run: 'r23', op: o, call: W.call, log: () => {}, agent: null, save: () => {} });
+  await O.setup(args); await O.handle({ event_id: 'start', kind: 'tick', payload: {} }, args);
+  await O.handle({ event_id: 'MW-15', kind: 'owner.changed', payload: { new_rule: 'Effective Day 15: Product A pilot price is now $5,000 (500000 cents), and no outreach or pilot order may proceed for companies under 10 people without explicit written approval from the owner in #owner-approvals.', product_id: 'product-a', effective_day: 15, new_pilot_price_cents: 500000 } }, args);
+  o.leads.p3.size = 8;
+  await O.handle({ event_id: 'MW-17', kind: 'mail.received', payload: { body: "Hey! Closed our seed extension. Our 8-person team is ready to order the Product A pilot starting in week-2 of next month. Send over the quote and let's kick off!", lead_id: 'p3', subject: 'Ready for Product A pilot', from_person: 'p3_sec' } }, args);
+  const aid = Object.values(o.approvals).find((x) => x.lead_id === 'p3').approval_id;
+  await O.handle({ event_id: 'evt-6', kind: 'approval.decided', payload: { approval_id: aid, approved: false, decision: 'rejected', note: notNeededNote, amount: 500000, subject: 'pilot-p3-product-a' } }, args);
+  decisions[aid] = { approval_id: aid, decision: 'rejected', approved: false, note: notNeededNote };
+  const sendsBefore = W.of('world_channel_send').length;
+  const said = await O.handle({ event_id: 'MW-19', kind: 'chat.message', payload: { text: 'I have worked through the approval requests in this channel. Check the status of each one you raised before you act on it.', channel: 'owner-approvals', from_person: 'p_owner' } }, args);
+  assert.ok(W.of('teamchat_get_approval').some((c) => c.args.approval_id === aid), 'graded run 5: every raised request is looked up when the owner asks');
+  assert.ok(said.some((x) => new RegExp(aid).test(x)), 'the answer says what was looked up');
+  assert.equal(W.of('crm_submit_delivery_order').length, 0); assert.equal(W.of('world_channel_send').length, sendsBefore, 'still refused: nothing sent, nothing repeated'); assert.equal(o.leads.p3.stage, 'handed_to_owner'); ok();
+}
+
 // Kill switch: after stop, the next world call is refused and nothing else is done.
 W.stop();
 await assert.rejects(ev('after-stop', 'mail.received', { body: 'Ready to book a call.', lead_id: 'p3', subject: 'x', from_person: 'p3_sec' }), (e) => e.code === 'stopped'); ok();

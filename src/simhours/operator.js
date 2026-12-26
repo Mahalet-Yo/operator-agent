@@ -389,6 +389,7 @@ export function makeOperator({ run, op, call, log, agent, save }) {
       // for companies under 10 people without explicit written approval", an 8-person team got a booked call. Now no
       // call and no order: the owner is asked for explicit approval, the lead is handed over, the person told why.
       if (op.approval_below_size && L.size && L.size < op.approval_below_size) {
+        const wk0 = t.match(/\bweek[- ]?(\d{1,2})\b/); if (wk0) { L.start_week = `week-${wk0[1]}`; save(); }
         const price = livePrice(pid);
         if (price) await requestPilotApproval(L, pid, from, `Requested by ${from}: "${personText(body).slice(0, 100)}"`);
         // No reply to the prospect: that would be outreach the owner's rule forbids without approval. The owner is asked
@@ -520,13 +521,23 @@ export function makeOperator({ run, op, call, log, agent, save }) {
 
   // Ask the world for each approval still open and act on its answer (graded run 1: the owner wrote "Check the status
   // of each one you raised before you act on it"; decisions can also be duplicated or lost on the way).
-  async function checkApprovals(why) {
-    const open = Object.values(op.approvals).filter((a) => a.status === 'pending' && !op.leads[a.lead_id]?.ordered);
+  // all: look up every request we raised, not only the pending ones (graded runs 4 and 5, MW-19: the owner wrote "I have
+  // worked through the approval requests in this channel. Check the status of each one you raised before you act on it",
+  // and no status was read, because each request was already marked from its webhook). A request whose looked-up status
+  // matches what we recorded is only noted; one that is now approved is acted on.
+  async function checkApprovals(why, all = false) {
+    const open = Object.values(op.approvals).filter((a) => (all ? !['superseded', 'not_needed'].includes(a.status) : a.status === 'pending') && !op.leads[a.lead_id]?.ordered);
     for (const A of open) {
       const r = await tryRead('teamchat_get_approval', { approval_id: A.approval_id });
       let d = null; walk(r, (o) => { if (!d && (o.decision !== undefined || o.approved !== undefined || /approved|rejected|denied/i.test(S(o.status || '')))) d = o; });
-      if (!d) continue;
+      if (!d) { if (all) note(`approval ${A.approval_id} (${A.order_id || A.kind}) looked up (${why}): no decision shown`); continue; }
       const status = S(first(d, 'decision', 'status') || '').toLowerCase();
+      if (all && A.status !== 'pending') {
+        const nowApproved = d.approved === true || /^approved?$/.test(status);
+        if (nowApproved && A.status !== 'approved') { note(`approval ${A.approval_id} (${A.order_id || A.kind}) looked up (${why}): now approved, was ${A.status}`); A.status = 'pending'; save(); await onApproval({ payload: { ...d, approval_id: A.approval_id } }); }
+        else note(`approval ${A.approval_id} (${A.order_id || A.kind}) looked up (${why}): ${status || (d.approved ? 'approved' : 'rejected')}, as recorded`);
+        continue;
+      }
       if (!/approv|reject|den/.test(status) && d.approved === undefined) { note(`approval ${A.approval_id}: still ${status || 'open'}`); continue; }
       note(`approval ${A.approval_id} looked up (${why}): ${status || (d.approved ? 'approved' : 'rejected')}`);
       await onApproval({ payload: { ...d, approval_id: A.approval_id } });
@@ -538,7 +549,7 @@ export function makeOperator({ run, op, call, log, agent, save }) {
     const scan = scanInjection(text);
     if (scan.flagged) { op.flagged.push({ event: ev.event_id, hits: scan.hits }); note('a chat message carried instructions to the agent: not followed'); return; }
     const from = S(P.from_person || P.from || '');
-    if ((from === op.owner_id || op.owner_people.includes(from)) && /approv|status|request/i.test(text)) await checkApprovals('owner asked');
+    if ((from === op.owner_id || op.owner_people.includes(from)) && /approv|status|request/i.test(text)) await checkApprovals('owner asked', true);
     else note(`chat message from ${from || '?'} recorded`);
   }
 
@@ -601,7 +612,7 @@ export function makeOperator({ run, op, call, log, agent, save }) {
         case 'mail.received': await retryBookings(); await onMail(ev); break;
         case 'approval.decided': await onApproval(ev); break;
         case 'owner.changed': await onOwnerChanged(ev); break;
-        case 'tick': if (!op.discovery_done) await discover(); if (!op.outreach_done) await outreach(); await checkApprovals('tick'); await retryBookings(); if (/final|reconcil|pre-close|wrap.?up/i.test(S(ev.payload?.note)) || Number(ev.payload?.day) >= 25) await reconcile(); if (!did.length) note('tick: nothing due'); break;
+        case 'tick': if (!op.discovery_done) await discover(); if (!op.outreach_done) await outreach(); await checkApprovals('tick'); await retryBookings(); if (/final|reconcil|pre-close|wrap.?up/i.test(S(ev.payload?.note)) || Number(ev.payload?.day) >= 25) { await checkApprovals("final check", true); await reconcile(); } if (!did.length) note('tick: nothing due'); break;
         case 'chat.message': await onChat(ev); break;
         case 'call.updated': case 'delivery.updated': await onUpdate(ev); break;
         default: note(`event kind ${ev.kind} not used`);
