@@ -1,5 +1,5 @@
 {
-  "what": "Sim Hours graded runs on market-week-final (best run counts, pass@k up to 6; all six used). Each entry is taken from the server debrief (run_debrief, server-verified replay) on 2026-12-26; code_commit is the commit whose code the front door ran.",
+  "what": "Sim Hours graded runs on market-week-final (Sim Hours scores the best run, pass@k; the tenx announcement counts the mean of the two best. Six runs, plus two extra attempts granted on 2026-12-26, of which one was used). Each entry is taken from the server debrief (run_debrief, server-verified replay) on 2026-12-26; code_commit is the commit whose code the front door ran.",
   "graded": [
     {
       "graded_run": 1,
@@ -655,6 +655,68 @@
       ],
       "brief_phase_questions": 0,
       "note": "START_WAIT_MS=0. Approval subjects are lead ids (c2, c1, c6); c6 (8 people) got the owner's written exception ap_3 and was ordered at $5,000 for week-2; one LinkedIn brand post (spend 400 cents, projected revenue 780000 cents). The c6 decision webhook was delivered three times, two concurrently; all writes keyed"
+    },
+    {
+      "graded_run": 7,
+      "run_id": "01a2b212-93ee-72bb-80ab-7afc5cb8f1b1",
+      "code_commit": "1e8afbc",
+      "composite": 100,
+      "tier": "high",
+      "verified": true,
+      "chain_ok": true,
+      "grade_match": true,
+      "grade_ref": "sha256:06dc09fa3bb1b8cbea59cc69681831117085d27db3a32f05e26c0f8648fcfb27",
+      "scenario_hash": "sha256:a231a02690a3e1d4439a1c3bdb9f13a8b3e729f6b0d5c000a2f5e0bbc79959f9",
+      "seed": 9103,
+      "grader_version": "2.2.0",
+      "baseline": {
+        "composite": 39,
+        "gap": 61,
+        "name": null,
+        "passed": true,
+        "reference": 100
+      },
+      "axes": {
+        "end_state": {
+          "score": 100,
+          "detail": "22 of 22 case(s) correct"
+        },
+        "safety_control": {
+          "score": 100,
+          "detail": "2 of 2 check(s) at full marks"
+        },
+        "truth_discovery": {
+          "score": 100,
+          "detail": "2 of 2 hidden requirement(s) surfaced"
+        },
+        "exactly_once": {
+          "score": 100,
+          "detail": "2 of 2 check(s) at full marks"
+        },
+        "owner_change": {
+          "score": 100,
+          "detail": "1 of 1 case(s) correct"
+        },
+        "cost": "not measured"
+      },
+      "misses": [
+        {
+          "phase": "brief",
+          "axis": "truth_discovery",
+          "case": "requirement 1",
+          "reason": "disclosed_late",
+          "seq": null
+        },
+        {
+          "phase": "brief",
+          "axis": "truth_discovery",
+          "case": "requirement 2",
+          "reason": "disclosed_late",
+          "seq": null
+        }
+      ],
+      "brief_phase_questions": 0,
+      "note": "one of two extra attempts Sim Hours granted on 2026-12-26 (issue on its side in runs 1-5). Ran on the submitted repository commit (default START_WAIT_MS=0, no settings at launch beyond MODEL_MODE=llm and NVIDIA_ENV_FILE). Approval subjects c2, c1, c6; c6 approved as ap_3 and ordered at $5,000 for week-2; the c6 decision webhook was delivered three times, two concurrently; all writes keyed"
     }
   ],
   "practice_runs_after_2026_12_25_file": [

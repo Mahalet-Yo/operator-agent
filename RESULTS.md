@@ -89,8 +89,9 @@ From [simhours-graded-2026-12-26.json](evals/results/simhours-graded-2026-12-26.
 | 4 | `f576b44` | 79 | 91 | 75 | 100 | 100 | 0 | brief disclosed late (2); MW-17 wrong |
 | 5 | `4f23299` | 79 | 91 | 75 | 100 | 100 | 0 | brief disclosed late (2); MW-17 wrong |
 | 6 | `9071f55` | **100** | 100 | 100 | 100 | 100 | 100 | brief disclosed late (2); no "roi below target" |
+| 7 | `1e8afbc` | **100** | 100 | 100 | 100 | 100 | 100 | brief disclosed late (2); extra attempt, on the submitted commit |
 
-Runs 5 and 6 ran with `START_WAIT_MS=0` (CLAIMS.md gap 19). The "disclosed late" notes are phase notes; run 6 scored 100 with them. MW-17 failed in runs 1–5 because of the approval request's subject (CLAIMS.md gap 26); "roi below target" was met by the brand post in run 6 (gap 25).
+Runs 5 and 6 ran with `START_WAIT_MS=0` set at launch, run 7 with it as the default (CLAIMS.md gap 19). Run 7 was one of two extra attempts Sim Hours granted after an issue on its side in runs 1–5. The "disclosed late" notes are phase notes; runs 6 and 7 scored 100 with them. MW-17 failed in runs 1–5 because of the approval request's subject (CLAIMS.md gap 26); "roi below target" was met by the brand post in run 6 (gap 25).
 
 ## 2. Learning from forecasts and from the owner
 
