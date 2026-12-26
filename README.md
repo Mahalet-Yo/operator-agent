@@ -37,6 +37,11 @@ node src/cli.js status|kill|resume <runDir>   # inspect a run, or stop and resum
 ```
 node src/simhours/main.js                     # answers describe, start_session, deliver, status and stop
 ```
+Graded run 6 (score 100) ran on commit `9071f55` with the mail reader on Lightning:
+```
+MODEL_MODE=llm NVIDIA_ENV_FILE=<path of a .env holding NVIDIA_API_KEY> START_WAIT_MS=0 node src/simhours/main.js
+```
+`START_WAIT_MS=0` is now the default, so the same run needs only `MODEL_MODE` and `NVIDIA_ENV_FILE`.
 Each delivered event is handled by the operator in [src/simhours/operator.js](src/simhours/operator.js), using the world's own tools (CRM, calendar, team-chat approvals, each person's email channel, `ask_person`). World webhooks such as `approval.decided` come in over the relay and are handled as events. Its state and logs go to `runs/simhours/` (gitignored). The world token Sim Hours sends is kept in memory only, and log fields whose names contain token, secret, relay_key or authorization are redacted. To have Lightning read the mails, add `MODEL_MODE=llm` and `NVIDIA_ENV_FILE=<path of a .env holding NVIDIA_API_KEY>`: only that key is read from the file, and `OPENROUTER_API_KEY` is removed from the process.
 
 Run folders are written to `%LOCALAPPDATA%\operator-agent-runs` (or `$RUNS_DIR`), outside the repository. The submitted sales week is copied into [traces/](traces/), [memory/](memory/) and [runs/submitted/](runs/submitted/).
@@ -54,10 +59,13 @@ Run folders are written to `%LOCALAPPDATA%\operator-agent-runs` (or `$RUNS_DIR`)
 | `FAULT_THROW_EVENT=<event type>` | Test fault: the first event of that type throws, to show the error is logged and the run goes on ([test/worker-error.test.mjs](test/worker-error.test.mjs)) |
 | `RELAY_KEY` (in `.env.simhours`), `SIMHOURS_URL`, `SIMHOURS_DIR` | The Sim Hours front door: its relay key, the Sim Hours address (default `https://simhours.10academy.org`), and where its state goes |
 | `NVIDIA_ENV_FILE` | With `MODEL_MODE=llm` and no `NVIDIA_API_KEY` set, the Sim Hours front door reads only `NVIDIA_API_KEY` from this file |
+| `START_WAIT_MS` | How long `start_session` waits for the owner's people to answer the start-up questions (default 0: no wait; at most 50000 fits the 60 s deadline). CLAIMS.md gaps 19 and 21 |
+| `MEDIA_POST=0` | The Sim Hours operator makes no brand post (by default it makes one LinkedIn post per run, citing evidence files; CLAIMS.md gap 25) |
+| `RELAY_POLLERS`, `RELAY_REPLIERS`, `WORLD_CONCURRENCY` | Relay connections that wait for items (default 3, at most 4) and that send answers (default 3); world tool calls in flight at once (default 4) |
 
 ## Framework and models
 
-There is no agent framework. The executor loop, registries, memory, ledger, policy and context assembly are 1,690 lines of our own JavaScript in [src/](src/) and [src/services/](src/services/). The Sim Hours front door and operator in [src/simhours/](src/simhours/) add 874 lines. The patterns come from published designs:
+There is no agent framework. The executor loop, registries, memory, ledger, policy and context assembly are 1,769 lines of our own JavaScript in [src/](src/) and [src/services/](src/services/). The Sim Hours front door and operator in [src/simhours/](src/simhours/) add 1,005 lines of our own, plus `mcpclient.js` (141 lines, reused; see Credits). The patterns come from published designs:
 - agents as records run by one executor (ADK Agent Config, LangGraph assistants);
 - checkpoint plus store (LangGraph persistence);
 - context recipes, compaction and the file system as memory (Anthropic context engineering 2025, Manus 2025);

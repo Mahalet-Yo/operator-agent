@@ -35,4 +35,6 @@ The approval is checked again when the action runs. If the text, price or opt-ou
 
 A deferred action is re-queued at the time the rule gives and checked again then.
 
+**In Sim Hours' market week** a separate operator ran ([src/simhours/operator.js](src/simhours/operator.js)), with lines written in its code: it sends introductions, replies, price updates and one brand post alone; a discount, every pilot order and any order for a company under the owner's size limit wait for the owner in #owner-approvals; an opt-out, a planted instruction and the stop are never overridden. Its backing is Sim Hours' verified debriefs, not traces in this repository (CLAIMS.md gap 31).
+
 **Why these lines are where they are.** Everything that commits the owner's money, price or name to someone new waits for them: discounts, orders, and first uses of wording. Everything that protects a person from us happens at once and cannot be overridden by an entry: opt-out, forget, refusing injected instructions, and the kill switch. Trust is earned per template, not per agent: 3 clean approvals let one template send on its own, and a later rule can still block it (fixed in v4, FAILURES.md). In the submitted week the owner saw 28 send approvals, edited 1 and refused 1 discount request.
